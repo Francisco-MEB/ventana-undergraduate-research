@@ -34,6 +34,7 @@ from score_affinity import run_snippet  # noqa: E402
 
 RAW, SCORED = HERE / "results" / "raw", HERE / "results" / "scored"
 ERROR_PREFIX = "[VENTANA_ERROR]"
+FILTERED_PREFIX = "[PROVIDER_FILTERED]"   # Azure content filter blocked the prompt (baseline_server.py)
 LETTERS = "abcd"
 
 _LETTER_PATTERNS = [
@@ -115,6 +116,8 @@ def score_open(row: dict) -> tuple:
 def score_row(row: dict) -> dict:
     out = {"id": row["id"], "dataset": row["dataset"], "config": row["config"],
            "system": row["system"], "task_type": row["task_type"]}
+    if row["response"].startswith(FILTERED_PREFIX):
+        return {**out, "status": "provider_filtered", "filter": row["response"][len(FILTERED_PREFIX):].strip()}
     if row["response"].startswith(ERROR_PREFIX):
         return {**out, "status": "system_error"}
     if row["task_type"] == "mcq":
@@ -162,7 +165,7 @@ def main():
         print(f"scored {f.name}", flush=True)
 
     cols = ["dataset", "config", "system", "n", "scored", "score", "no_choice_rate",
-            "system_error", "judge_error", "no_gold", "parse_by_judge"]
+            "system_error", "provider_filtered", "judge_error", "no_gold", "parse_by_judge"]
     with open(HERE / "results" / "summary.csv", "w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(cols)
@@ -170,7 +173,8 @@ def main():
             w.writerow([ds, cfg, sysname, int(a["n"]), int(a["scored"]),
                         round(a["score_sum"] / a["scored"], 3) if a["scored"] else "",
                         round(a["no_choice"] / a["n"], 3) if a["n"] else "",
-                        int(a["system_error"]), int(a["judge_error"]), int(a["no_gold"]),
+                        int(a["system_error"]), int(a["provider_filtered"]),
+                        int(a["judge_error"]), int(a["no_gold"]),
                         int(a["parse_judge"])])
     print(f"wrote {HERE / 'results' / 'summary.csv'}")
 

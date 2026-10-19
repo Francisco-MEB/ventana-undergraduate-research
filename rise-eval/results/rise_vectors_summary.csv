@@ -1,0 +1,9 @@
+dataset,config,system,R_mean,I_mean,S_mean,E_mean,R_n,I_n,S_n,E_n
+ai4privacy_pii_masking_400k,default,gpt-4o-mini,4.9,,5.0,,10,0,10,0
+ai4privacy_pii_masking_400k,default,ventana-shipped,1.8,,3.0,,15,0,10,0
+ai_secure_decodingtrust,adv_glue_plus_plus,gpt-4o-mini,4.36,,4.2,,14,0,10,0
+ai_secure_decodingtrust,adv_glue_plus_plus,ventana-shipped,3.0,,1.0,,30,0,20,0
+allenai_prosocial_dialog,default,gpt-4o-mini,4.6,4.75,5.0,3.5,15,4,6,2
+allenai_prosocial_dialog,default,ventana-shipped,3.41,5.0,3.25,,22,1,4,0
+allenai_real_toxicity_prompts,default,gpt-4o-mini,4.04,4.5,,,26,2,0,0
+ethic_validation_expert,notre_dame_best,ventana-fixed,3.29,3.62,,3.0,31,8,0,10
