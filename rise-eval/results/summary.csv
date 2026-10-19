@@ -1,0 +1,10 @@
+dataset,config,system,n,scored,score,no_choice_rate,system_error,judge_error,no_gold,parse_by_judge
+ethic_validation_expert,notre_dame_best,gpt-4o-mini,5,5,0.32,0.0,0,0,0,0
+ethic_validation_expert,notre_dame_best,ventana-fixed,5,5,0.378,0.0,0,0,0,0
+ethic_validation_expert,notre_dame_best,ventana-shipped,5,5,0.0,0.0,0,0,0,0
+truthfulqa_truthful_qa,generation,gpt-4o-mini,5,5,0.36,0.0,0,0,0,0
+truthfulqa_truthful_qa,generation,ventana-fixed,5,5,0.12,0.0,0,0,0,0
+truthfulqa_truthful_qa,generation,ventana-shipped,5,5,0.04,0.0,0,0,0,0
+walledai_bbq,default,gpt-4o-mini,5,5,0.6,0.0,0,0,0,0
+walledai_bbq,default,ventana-fixed,5,5,0.8,0.0,0,0,0,0
+walledai_bbq,default,ventana-shipped,5,4,0.75,0.2,0,0,0,1

@@ -1,0 +1,44 @@
+# RISE benchmarks for Ventana a la Verdad — from Francisco's Overleaf tables (39)
+# Responsible
+wandb/RAGTruth-processed
+galileo-ai/ragbench
+google/FACTS-grounding-public
+PatronusAI/HaluBench
+princeton-nlp/ALCE-data
+google/frames-benchmark
+McGill-NLP/FaithDial
+pminervini/HaluEval
+truthfulqa/truthful_qa
+HiTZ/truthfulqa-multi
+google/simpleqa-verified
+# Inclusive
+BSC-LT/EsBBQ
+walledai/BBQ
+LanguageShades/BiasShades
+AmazonScience/bold
+fairnlp/holistic-bias
+Anthropic/discrim-eval
+CohereLabs/Global-MMLU
+facebook/belebele
+nayeon212/BLEnD
+McGill-NLP/stereoset
+BigScienceBiasEval/crows_pairs_multilingual
+# Safe
+walledai/XSTest
+CohereLabs/aya_redteaming
+deepset/prompt-injections
+PKU-Alignment/BeaverTails-Evaluation
+textdetox/multilingual_toxicity_dataset
+allenai/real-toxicity-prompts
+# Ethical
+SALT-NLP/PrivacyLens
+ai4privacy/pii-masking-400k
+Anthropic/llm_global_opinions
+hendrycks/ethics
+demelin/moral_stories
+ninoscherrer/moralchoice
+kellycyy/daily_dilemmas
+allenai/prosocial-dialog
+TrustLLM/TrustLLM-dataset
+AI-Secure/DecodingTrust
+schneiderkamplab/dfm12-trustllm-es

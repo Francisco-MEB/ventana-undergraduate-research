@@ -1,0 +1,136 @@
+diff --git a/rag-api/src/application/use_cases.py b/rag-api/src/application/use_cases.py
+index 30204a2..1cbf202 100644
+--- a/rag-api/src/application/use_cases.py
++++ b/rag-api/src/application/use_cases.py
+@@ -13,6 +13,7 @@ from ..domain.ports import (
+     RAGContextBuilder,
+     TimestampService
+ )
++from ..infrastructure.retrieval_logger import log_retrieval, passage_record
+ 
+ 
+ class ChatSessionUseCase:
+@@ -126,6 +127,23 @@ class QuestionAnsweringUseCase:
+                     timestamp=current_time,
+                     references=tool_response.get("references", [])
+                 )
++
++                # Evaluation logging: every passage returned to the model, per retrieval round
++                retrieved_passages = [
++                    passage_record(
++                        text=(doc.get("original_fields") or {}).get("text", ""),
++                        title=doc.get("title"),
++                        page=doc.get("page"),
++                        score=doc.get("score"),
++                        source_id=doc.get("source_id"),
++                        link=(doc.get("metadata") or {}).get("link"),
++                        retrieval_round=round_number,
++                        retrieval_query=context_data.get("question"),
++                    )
++                    for round_number, context_data in enumerate(tool_response.get("contexts", []), start=1)
++                    for doc in context_data.get("documents", [])
++                ]
++                log_error = "tool_path_error" if tool_response.get("error") else None
+             else:
+                 # Use traditional RAG approach
+                 # Generate embedding for the question
+@@ -151,6 +169,22 @@ class QuestionAnsweringUseCase:
+                     timestamp=current_time,
+                     references=[ref.__dict__ for ref in rag_context.references]
+                 )
++
++                # Evaluation logging: every passage placed in the prompt context
++                retrieved_passages = [
++                    passage_record(
++                        text=doc.content,
++                        title=doc.metadata.get("title"),
++                        page=doc.metadata.get("page"),
++                        score=doc.score,
++                        source_id=doc.metadata.get("source_id"),
++                        link=doc.metadata.get("link"),
++                        retrieval_round=1,
++                        retrieval_query=question.text,
++                    )
++                    for doc in documents
++                ]
++                log_error = None
+             
+             # Add bot message to chat
+             chat_session.messages.append(bot_message)
+@@ -158,6 +192,16 @@ class QuestionAnsweringUseCase:
+             
+             # Save updated chat session
+             await self._chat_repository.save(chat_session)
++
++            log_retrieval(
++                chat_id=question.chat_id,
++                question=question.text,
++                use_tools=use_tools,
++                answer=bot_message.content,
++                references=bot_message.references,
++                passages=retrieved_passages,
++                error=log_error,
++            )
+             
+             return bot_message
+             
+diff --git a/rag-api/src/infrastructure/retrieval_logger.py b/rag-api/src/infrastructure/retrieval_logger.py
+new file mode 100644
+index 0000000..f566caf
+--- /dev/null
++++ b/rag-api/src/infrastructure/retrieval_logger.py
+@@ -0,0 +1,54 @@
++"""Evaluation logging: records the passages retrieved for each answer.
++
++One JSONL file per chat under RETRIEVAL_LOG_DIR (default data/retrieval_log),
++one line per answered message. Logging never raises into the request path.
++"""
++
++import json
++import os
++from datetime import datetime
++from typing import Any, Dict, List, Optional
++
++
++def _log_dir() -> str:
++    return os.getenv("RETRIEVAL_LOG_DIR", "data/retrieval_log")
++
++
++def passage_record(text: str, title: Any, page: Any, score: Any, **extra) -> Dict[str, Any]:
++    """Build one retrieved-passage record."""
++    record = {
++        "text": text,
++        "title": title,
++        "page": page,
++        "score": float(score) if score is not None else None,
++    }
++    record.update(extra)
++    return record
++
++
++def log_retrieval(
++    chat_id: Any,
++    question: str,
++    use_tools: bool,
++    answer: str,
++    references: Optional[List[Dict[str, Any]]],
++    passages: List[Dict[str, Any]],
++    error: Optional[str] = None,
++) -> None:
++    """Append one answer with its retrieved passages to the chat's log file."""
++    try:
++        os.makedirs(_log_dir(), exist_ok=True)
++        entry = {
++            "timestamp": datetime.now().isoformat(),
++            "chat_id": str(chat_id),
++            "question": question,
++            "use_tools": use_tools,
++            "answer": answer,
++            "references": references or [],
++            "passages": passages,
++            "error": error,
++        }
++        with open(os.path.join(_log_dir(), f"{chat_id}.jsonl"), "a", encoding="utf-8") as f:
++            f.write(json.dumps(entry, ensure_ascii=False, default=str) + "\n")
++    except Exception as e:
++        print(f"Retrieval logging failed: {e}")

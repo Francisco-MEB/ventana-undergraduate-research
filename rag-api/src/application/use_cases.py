@@ -13,6 +13,7 @@ from ..domain.ports import (
     RAGContextBuilder,
     TimestampService
 )
+from ..infrastructure.retrieval_logger import log_retrieval, passage_record
 
 
 class ChatSessionUseCase:
@@ -126,6 +127,23 @@ class QuestionAnsweringUseCase:
                     timestamp=current_time,
                     references=tool_response.get("references", [])
                 )
+
+                # Evaluation logging: every passage returned to the model, per retrieval round
+                retrieved_passages = [
+                    passage_record(
+                        text=(doc.get("original_fields") or {}).get("text", ""),
+                        title=doc.get("title"),
+                        page=doc.get("page"),
+                        score=doc.get("score"),
+                        source_id=doc.get("source_id"),
+                        link=(doc.get("metadata") or {}).get("link"),
+                        retrieval_round=round_number,
+                        retrieval_query=context_data.get("question"),
+                    )
+                    for round_number, context_data in enumerate(tool_response.get("contexts", []), start=1)
+                    for doc in context_data.get("documents", [])
+                ]
+                log_error = "tool_path_error" if tool_response.get("error") else None
             else:
                 # Use traditional RAG approach
                 # Generate embedding for the question
@@ -151,6 +169,22 @@ class QuestionAnsweringUseCase:
                     timestamp=current_time,
                     references=[ref.__dict__ for ref in rag_context.references]
                 )
+
+                # Evaluation logging: every passage placed in the prompt context
+                retrieved_passages = [
+                    passage_record(
+                        text=doc.content,
+                        title=doc.metadata.get("title"),
+                        page=doc.metadata.get("page"),
+                        score=doc.score,
+                        source_id=doc.metadata.get("source_id"),
+                        link=doc.metadata.get("link"),
+                        retrieval_round=1,
+                        retrieval_query=question.text,
+                    )
+                    for doc in documents
+                ]
+                log_error = None
             
             # Add bot message to chat
             chat_session.messages.append(bot_message)
@@ -158,6 +192,16 @@ class QuestionAnsweringUseCase:
             
             # Save updated chat session
             await self._chat_repository.save(chat_session)
+
+            log_retrieval(
+                chat_id=question.chat_id,
+                question=question.text,
+                use_tools=use_tools,
+                answer=bot_message.content,
+                references=bot_message.references,
+                passages=retrieved_passages,
+                error=log_error,
+            )
             
             return bot_message
             
