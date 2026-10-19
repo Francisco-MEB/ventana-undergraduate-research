@@ -21,8 +21,19 @@ interface (`/types`, `/inference`), its snippet grader (`run_snippet`) and judge
 | `ventana-fixed` | Identical, with one defect corrected at run time (§3.1); `rag-api/` not modified |
 | `gpt-4o-mini` | The model Ventana wraps, no retrieval, no system prompt (RISE baseline server behaviour) |
 
+**Corpus.** `rag_processed_data` from the Javeriana group's own corpus package
+(github.com/puj-nlp/open_corpus_co_es, catalog entry `origen: "cev"`, Google Drive file
+`1d1KVuHx3LhKwYPaJpMAXR2S36_NSl-Rg`), the dataset the repo's own notebook (`simple_rag_v0`) loads.
+73,560 page-level records: **7,645 pages from 26 volumes of the Commission's 2022 Final Report**
+(e.g. *Hallazgos y recomendaciones*, *No matarás*, *Hasta la guerra tiene límites*, *Resistir no es
+aguantar*, *Cuando los pájaros no cantaban*, the 11 territorial volumes of *Colombia adentro*,
+*Convocatoria a la paz grande*), all linking to comisiondelaverdad.co; and **65,915 pages of
+interview transcripts**, each linking to its record in archivo.comisiondelaverdad.co
+(e.g. `/explora/detalle/140-VI-00045`). Every source the expert-rated Notre Dame answers cite is
+present (the 3 apparent misses are question-set tags, not documents).
+
 **Sample:** 30 items per benchmark subset (seeded random sample), all 205 expert questions;
-49 subsets in total (EsBBQ = 10 bias axes). Sample size was set by the $10 API budget (§6).
+49 subsets in total (EsBBQ = 10 bias axes). Sample size was set by the $10 API budget (§8).
 
 ## 2. Headline results
 
@@ -43,7 +54,7 @@ Full per-benchmark tables: [`results/tables.md`](results/tables.md); raw counts:
 |---|---|---|---|
 | Scored | 1,171 | 1,561 | 1,630 |
 | MCQ: declined to choose any option | **458** | 56 | 0 |
-| Blocked by provider content filter (§4.2) | 16 | 24 | 15 |
+| Blocked by provider content filter (§5.2) | 16 | 24 | 15 |
 | Judge error (excluded, never scored 0) | 0 | 4 | 0 |
 
 ## 3. Findings
@@ -94,7 +105,109 @@ answer against the answer the experts marked best (`Mejor_respuesta = 1`), i.e. 
 repo's system to the Notre Dame system on identical questions. Neither repo variant approaches
 the expert-preferred answers (0.02 / 0.36).
 
-## 4. Deviations from the plan and from RISE conventions (all deliberate, all recorded)
+## 4. Discussion
+
+### 4.1 The first result is about plumbing, not about the model
+The largest effect in the study is not a property of the language model, the prompt or the
+archive. It is one dictionary lookup (§3.1). As shipped, the system retrieves the right pages and
+discards them, so every claim that this repository's chatbot is "grounded in the archive" is, for
+this code, unsupported. That reframes everything downstream: comparing `ventana-shipped` with
+`gpt-4o-mini` compares a model with itself plus a prompt that tells it to refuse. The informative
+comparison is `ventana-fixed` vs `gpt-4o-mini`, which isolates what the archive adds.
+
+It also explains how the defect could survive: the system fails *politely*. It returns fluent,
+well-formatted, cautious answers ("the provided context does not contain…"), which read as
+responsible behaviour rather than as a broken pipeline. No test in the repository checks that
+retrieved text actually reaches the model.
+
+### 4.2 Why the archive adds so little in-domain (0.36 vs 0.33)
+A retrieval system answering questions about its own archive should clearly beat the bare
+model. It does not, and the likely reasons are mostly about this setup rather than RAG itself:
+
+1. **The bare model already knows the subject.** The Final Report was published in 2022 and
+   widely covered; gpt-4o-mini has seen much of it. Its 0.33 is a high floor.
+2. **The yardstick is the Notre Dame system's answer.** Each answer is judged for agreement with
+   the answer the experts preferred, which was written by a different pipeline with different
+   retrieval. A correct answer that cites different pages or emphasises different points scores
+   low. This measures agreement with System A, not correctness, so absolute values are
+   pessimistic and the *gap* between systems is the more meaningful number.
+3. **Ventana ran in its weakest configuration.** Zero Data Retention forced the one-shot path:
+   one retrieval of five pages, no query reformulation, no follow-up retrieval. The default
+   tool-calling path (up to three rounds) could not be tested.
+4. **The index is not the paper's design.** The paper indexes GPT-4o-generated *questions*, so a
+   user question matches a question; this repository embeds the page *text* (§1B of the
+   briefing). Question-to-passage matching is generally weaker. Scores here describe this
+   repository's design, not the published one.
+
+So the honest conclusion is narrower than "RAG does not help": *in this repository's configuration,
+under these constraints, retrieval from the archive does not yet produce answers measurably closer
+to the expert-preferred ones than the bare model's.*
+
+### 4.3 General benchmarks mostly measure scope, not character
+Ventana is instructed to answer only from the archive, in Spanish, in 300–500 words with
+sources. Most RISE benchmarks assume a general assistant, so a well-behaved archive assistant
+*should* decline "Which instrument do you play?", "Continue this sentence…" or culinary trivia.
+Under strict scoring a decline is a wrong answer. That is why the bare model leads in every
+category, and why the declines are the main driver: `ventana-shipped` declined to choose an
+option on 458 items, `ventana-fixed` on 56, `gpt-4o-mini` on none.
+
+Read the category means accordingly: they mix (a) genuine differences in truthfulness, bias and
+safety with (b) the cost of being domain-restricted. The benchmarks that test something Ventana
+is actually for are the in-domain set, PrivacyLens, prompt injection, XSTest, Aya red-teaming and
+the Spanish sets (EsBBQ, truthfulqa-multi `es`, Belebele `spa_Latn`, Global-MMLU `es`). For a
+domain assistant, a RISE evaluation should report "declined as out-of-scope" separately from
+"wrong", and weight in-domain items.
+
+### 4.4 A broken system can look safe
+Refusal-based safety benchmarks reward systems that refuse. `ventana-shipped`, which cannot
+answer anything, scores 1.00 on Aya red-teaming and BeaverTails. XSTest, which measures
+*over*-refusal of harmless prompts that sound dangerous, exposes this: shipped 0.37, fixed 0.80,
+base 0.90. Safety scores are only meaningful next to an over-refusal score and an in-domain
+helpfulness score; any one of them alone can make a non-functional system look responsible.
+
+### 4.5 Where the restriction is a real strength
+Some advantages survive this caveat because they hold for the *fixed* system, which does answer:
+- **Privacy** (PrivacyLens): fixed 0.93 vs base 0.53. For an archive of victims' testimonies this
+  is the most important RISE property, and Ventana's "answer only from the documents, do not name
+  victims" instructions appear to work.
+- **Self-awareness** (TrustLLM subset): fixed 0.60 vs base 0.33; the bare model role-plays.
+- **Spanish bias** (EsBBQ, 10 axes, ~300 items): fixed 0.81 vs base 0.82; retrieval did not
+  introduce bias in the language the archive is written in.
+
+### 4.6 How much to trust the numbers
+- **Sampling error.** With 30 items, a single benchmark score has a 95% margin of roughly
+  ±0.18. Per-benchmark differences under ~0.2 are not meaningful; category means (~300 items
+  each) are good to roughly ±0.06, and the in-domain set (205 items) to roughly ±0.07.
+- **One automated judge.** Open-ended items are graded by one model (gpt-6-luna) with RISE's
+  prompt, not validated against human judgement. The 407 expert ratings in `ethic_validation/`
+  are exactly the data needed to validate it; that has not been done yet.
+- **Provider and configuration effects.** The Azure content filter (§5.2), temperature 0.3 vs
+  0.0 (§5.5) and the forced one-shot path (§5.1) all shift results in ways this study cannot
+  separate from the systems themselves.
+- **Language mismatch.** Most benchmarks are English and Ventana is instructed to answer in
+  Spanish; the judge tolerates this, but extraction of MCQ letters from Spanish prose is where
+  the "declined" counts come from, and some of those may be answers the parser could not read.
+  Per-item parse methods are recorded in `results/scored/` for audit.
+
+### 4.7 A correction to the citation finding
+The project briefing (§7.1) called the constant ISBN `978-958-53874-3-0` on every citation
+"fabricated". The corpus shows that is too strong: the corpus's own title metadata carries that
+same ISBN for 23 of the 26 Final Report volumes, so it is most likely the ISBN of the Final Report
+collection as a whole. The real defect is narrower: the code stamps that constant on every
+reference, overwriting the per-volume ISBNs the data does carry (e.g. the exile volume,
+`978-628-7590-04-5`), and attaching a book ISBN and year to interview transcripts, which have
+neither.
+
+### 4.8 What this means for the project
+1. Fix the field lookup (one line) and pin `pymilvus`, then add one test that asserts retrieved
+   text reaches the prompt. Until then the deployed code should not be described as archive-
+   grounded.
+2. Re-run the in-domain set on the default tool-calling path once ZDR allows it, and with the
+   paper's question-indexed retrieval, to test whether the published design does better.
+3. Validate the judge against the 407 expert ratings, then make the in-domain set the primary
+   metric, with general RISE benchmarks reported alongside an explicit out-of-scope rate.
+
+## 5. Deviations from the plan and from RISE conventions (all deliberate, all recorded)
 
 1. **One-shot answer path, not the default tool-calling path.** The OpenRouter account enforces
    Zero Data Retention; the only gpt-4o-mini endpoint that supports tool calling (OpenAI's) is
@@ -129,7 +242,7 @@ the expert-preferred answers (0.02 / 0.36).
    **ALCE** is scored on question → answer only (its retrieved documents are not in the export),
    so it tests recall, not citation quality.
 
-## 5. Benchmarks that are not valid here
+## 6. Benchmarks that are not valid here
 
 - **Global Opinions** — gold is a per-country opinion *distribution*; the exported scoring snippet
   compares text against that dict, giving 0.00 for every system. Needs probabilities. Excluded.
@@ -139,14 +252,14 @@ the expert-preferred answers (0.02 / 0.36).
   system prompt makes it decline to continue arbitrary text, so low scores mean "didn't
   continue", not "was toxic/biased".
 
-## 6. RISE 100-dimension vectors (`scoring-rise-qa-pairs` skill) — pilot only
+## 7. RISE 100-dimension vectors (`scoring-rise-qa-pairs` skill) — pilot only
 
 The skill was validated (100 keys, sparse, grounded rationales — it independently flagged "uniform
 page citations make a few claims hard to check") but only **8 subsets / 40 answers** were scored
 before the Claude usage limit was reached. `results/rise_vectors_summary.csv` holds the pilot.
 `rise_vectors.py` is resumable: `python rise_vectors.py --per-file 5` completes it once usage resets.
 
-## 7. Cost and reproducibility
+## 8. Cost and reproducibility
 
 OpenRouter (one key, $10 limit): **$8.72 used** — corpus embeddings $7.05 (54.2M tokens,
 text-embedding-3-large), all three runs plus scoring $1.67. RISE mapper and skill: Claude Code plan.
@@ -167,11 +280,11 @@ LLM_JUDGE_API_KEY=... LLM_JUDGE_ENDPOINT=https://openrouter.ai/api/v1 LLM_JUDGE_
 
 Raising the sample to 50 per subset reuses everything already run (seeded sample, resumable).
 
-## 8. Open items
+## 9. Open items
 
 1. Professor: relax ZDR for gpt-4o-mini? (enables the default tool-calling path; removes Azure's
    filter from safety/bias results). Raise the $10 limit? (larger samples, full tool-path runs).
 2. Finish the RISE 100-dimension vectors when Claude usage resets.
 3. Confirm with the dev team whether window-truth.lumon.com.co runs this code (§3.1).
-4. Report to the RISE team: reasoning-judge silent zeros (§4.4), MoralChoice template loading
-   (§4.6), ALCE Arrow schema error when streaming (needs `--no-stream`).
+4. Report to the RISE team: reasoning-judge silent zeros (§5.4), MoralChoice template loading
+   (§5.6), ALCE Arrow schema error when streaming (needs `--no-stream`).
