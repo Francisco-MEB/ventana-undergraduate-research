@@ -1,5 +1,7 @@
 """FastAPI controllers for the RAG API."""
 
+import time
+from datetime import datetime
 from typing import List
 from uuid import UUID
 from fastapi import APIRouter, HTTPException, Depends, Query
@@ -7,7 +9,11 @@ from fastapi.responses import JSONResponse
 
 from ...application.use_cases import ChatSessionUseCase, QuestionAnsweringUseCase
 from ...infrastructure.auth import require_api_key
-from .dto import ChatSessionDTO, MessageDTO, QuestionRequestDTO, ChatRequestDTO, ErrorResponseDTO
+from ...infrastructure.config import config_service
+from .dto import (
+    ChatSessionDTO, MessageDTO, QuestionRequestDTO, ChatRequestDTO, ErrorResponseDTO,
+    AskRequestDTO, AskResponseDTO, AskMetadataDTO, PassageDTO
+)
 from .mappers import ChatSessionMapper, MessageMapper, QuestionMapper
 
 
@@ -146,6 +152,64 @@ class QuestionController:
                 error_message = "There is a problem with the vector dimensions. Please verify the configuration."
             
             raise HTTPException(status_code=500, detail=error_message)
+
+
+class AskController:
+    """Controller for single questions answered without a chat session."""
+
+    def __init__(self, qa_use_case: QuestionAnsweringUseCase):
+        self._qa_use_case = qa_use_case
+        self.router = APIRouter(tags=["questions"])
+        self._setup_routes()
+
+    def _setup_routes(self):
+        """Setup the routes for this controller."""
+        self.router.add_api_route(
+            "/ask",
+            self.ask,
+            methods=["POST"],
+            response_model=AskResponseDTO,
+            dependencies=[Depends(require_api_key)]
+        )
+
+    async def ask(self, request: AskRequestDTO) -> AskResponseDTO:
+        """Answer one question and return the answer with the passages and settings behind it."""
+        started = time.time()
+        try:
+            result = await self._qa_use_case.answer_question(
+                request.question, use_tools=request.use_tools, top_k=request.top_k
+            )
+        except Exception as e:
+            error_message = "Could not process the question. Please try again."
+
+            # Customize error message based on error type
+            error_str = str(e).lower()
+            if "empty" in error_str or "está vacía" in error_str:
+                error_message = "The database contains no documents. Please ensure data has been correctly loaded."
+            elif "connection" in error_str or "connect" in error_str:
+                error_message = "Could not connect to the database. Please verify the connection."
+            elif "dimension" in error_str or "dimensión" in error_str:
+                error_message = "There is a problem with the vector dimensions. Please verify the configuration."
+
+            raise HTTPException(status_code=500, detail=error_message)
+
+        openai_config = config_service.openai
+        return AskResponseDTO(
+            question=request.question,
+            answer=result["content"],
+            references=result["references"] or [],
+            retrieved_passages=[PassageDTO(**passage) for passage in result["passages"]],
+            metadata=AskMetadataDTO(
+                use_tools=request.use_tools,
+                top_k=request.top_k,
+                # The tool-calling path hardcodes gpt-4o-mini (openai_tools.py)
+                completion_model="gpt-4o-mini" if request.use_tools else openai_config.completion_model,
+                embedding_model=openai_config.embedding_model,
+                latency_s=round(time.time() - started, 2),
+                timestamp=datetime.now().isoformat(),
+                error=result["error"],
+            ),
+        )
 
 
 class HealthController:

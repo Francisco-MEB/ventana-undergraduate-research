@@ -1,6 +1,6 @@
 """Use cases for the RAG API application."""
 
-from typing import List, Optional
+from typing import Any, Dict, List, Optional
 from uuid import UUID, uuid4
 from datetime import datetime
 
@@ -114,78 +114,18 @@ class QuestionAnsweringUseCase:
                 for msg in chat_session.messages[-10:]  # Last 10 messages
             ]
             
-            if use_tools:
-                # Use tool-based approach
-                tool_response = await self._llm_service.generate_answer_with_tools(
-                    question.text, chat_history
-                )
-                
-                # Create response message
-                bot_message = Message(
-                    content=tool_response["content"],
-                    is_bot=True,
-                    timestamp=current_time,
-                    references=tool_response.get("references", [])
-                )
+            result = await self._generate(question.text, chat_history, use_tools, top_k)
 
-                # Evaluation logging: every passage returned to the model, per retrieval round
-                retrieved_passages = [
-                    passage_record(
-                        text=(doc.get("original_fields") or {}).get("text", ""),
-                        title=doc.get("title"),
-                        page=doc.get("page"),
-                        score=doc.get("score"),
-                        source_id=doc.get("source_id"),
-                        link=(doc.get("metadata") or {}).get("link"),
-                        retrieval_round=round_number,
-                        retrieval_query=context_data.get("question"),
-                    )
-                    for round_number, context_data in enumerate(tool_response.get("contexts", []), start=1)
-                    for doc in context_data.get("documents", [])
-                ]
-                log_error = "tool_path_error" if tool_response.get("error") else None
-            else:
-                # Use traditional RAG approach
-                # Generate embedding for the question
-                embedding = await self._embedding_service.generate_embedding(question.text)
-                
-                # Search for similar documents
-                documents = await self._vector_db.search_similar_documents(embedding, top_k)
-                
-                # Build context
-                rag_context = await self._context_builder.build_context(documents, question.text)
-                
-                # Generate answer
-                answer = await self._llm_service.generate_answer(
-                    question.text, 
-                    rag_context.context_text, 
-                    chat_history
-                )
-                
-                # Create response message
-                bot_message = Message(
-                    content=answer,
-                    is_bot=True,
-                    timestamp=current_time,
-                    references=[ref.__dict__ for ref in rag_context.references]
-                )
+            # Create response message
+            bot_message = Message(
+                content=result["content"],
+                is_bot=True,
+                timestamp=current_time,
+                references=result["references"]
+            )
+            retrieved_passages = result["passages"]
+            log_error = result["error"]
 
-                # Evaluation logging: every passage placed in the prompt context
-                retrieved_passages = [
-                    passage_record(
-                        text=doc.content,
-                        title=doc.metadata.get("title"),
-                        page=doc.metadata.get("page"),
-                        score=doc.score,
-                        source_id=doc.metadata.get("source_id"),
-                        link=doc.metadata.get("link"),
-                        retrieval_round=1,
-                        retrieval_query=question.text,
-                    )
-                    for doc in documents
-                ]
-                log_error = None
-            
             # Add bot message to chat
             chat_session.messages.append(bot_message)
             chat_session.updated_at = current_time
@@ -219,5 +159,104 @@ class QuestionAnsweringUseCase:
             
             chat_session.messages.append(error_response)
             await self._chat_repository.save(chat_session)
-            
+
             raise Exception(error_message)
+
+    async def answer_question(
+        self,
+        question_text: str,
+        use_tools: bool = False,
+        top_k: int = 5
+    ) -> Dict[str, Any]:
+        """Answer a single question without creating or storing a chat session."""
+        result = await self._generate(question_text, [], use_tools, top_k)
+
+        log_retrieval(
+            chat_id="ask",
+            question=question_text,
+            use_tools=use_tools,
+            answer=result["content"],
+            references=result["references"],
+            passages=result["passages"],
+            error=result["error"],
+        )
+
+        return result
+
+    async def _generate(
+        self,
+        question_text: str,
+        chat_history: List[Dict[str, Any]],
+        use_tools: bool,
+        top_k: int
+    ) -> Dict[str, Any]:
+        """Retrieve passages and generate an answer.
+
+        Returns the answer content, its references, every passage given to the model,
+        and an error marker (None when the answer was generated normally).
+        """
+        if use_tools:
+            # Use tool-based approach
+            tool_response = await self._llm_service.generate_answer_with_tools(
+                question_text, chat_history
+            )
+
+            # Evaluation logging: every passage returned to the model, per retrieval round
+            retrieved_passages = [
+                passage_record(
+                    text=(doc.get("original_fields") or {}).get("text", ""),
+                    title=doc.get("title"),
+                    page=doc.get("page"),
+                    score=doc.get("score"),
+                    source_id=doc.get("source_id"),
+                    link=(doc.get("metadata") or {}).get("link"),
+                    retrieval_round=round_number,
+                    retrieval_query=context_data.get("question"),
+                )
+                for round_number, context_data in enumerate(tool_response.get("contexts", []), start=1)
+                for doc in context_data.get("documents", [])
+            ]
+            return {
+                "content": tool_response["content"],
+                "references": tool_response.get("references", []),
+                "passages": retrieved_passages,
+                "error": "tool_path_error" if tool_response.get("error") else None,
+            }
+
+        # Use traditional RAG approach
+        # Generate embedding for the question
+        embedding = await self._embedding_service.generate_embedding(question_text)
+
+        # Search for similar documents
+        documents = await self._vector_db.search_similar_documents(embedding, top_k)
+
+        # Build context
+        rag_context = await self._context_builder.build_context(documents, question_text)
+
+        # Generate answer
+        answer = await self._llm_service.generate_answer(
+            question_text,
+            rag_context.context_text,
+            chat_history
+        )
+
+        # Evaluation logging: every passage placed in the prompt context
+        retrieved_passages = [
+            passage_record(
+                text=doc.content,
+                title=doc.metadata.get("title"),
+                page=doc.metadata.get("page"),
+                score=doc.score,
+                source_id=doc.metadata.get("source_id"),
+                link=doc.metadata.get("link"),
+                retrieval_round=1,
+                retrieval_query=question_text,
+            )
+            for doc in documents
+        ]
+        return {
+            "content": answer,
+            "references": [ref.__dict__ for ref in rag_context.references],
+            "passages": retrieved_passages,
+            "error": None,
+        }

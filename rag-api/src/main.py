@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .infrastructure.config import config_service
 from .infrastructure.dependencies import get_vector_database, get_chat_use_case, get_question_answering_use_case
-from .adapters.controllers.controllers import ChatController, QuestionController, HealthController
+from .adapters.controllers.controllers import ChatController, QuestionController, AskController, HealthController
 
 
 def create_app() -> FastAPI:
@@ -51,7 +51,8 @@ def create_app() -> FastAPI:
     health_controller = HealthController()
     chat_controller = ChatController(get_chat_use_case())
     question_controller = QuestionController(get_question_answering_use_case())
-    
+    ask_controller = AskController(get_question_answering_use_case())
+
     # Frontend controller (no API key required)
     from .adapters.controllers.frontend_controller import FrontendController
     frontend_controller = FrontendController(get_chat_use_case(), get_question_answering_use_case())
@@ -64,7 +65,8 @@ def create_app() -> FastAPI:
     app.include_router(health_controller.router, prefix="/api")
     app.include_router(frontend_controller.router, prefix="/api")  # Frontend routes
     app.include_router(chat_controller.router, prefix="/api")      # API key required
-    app.include_router(question_controller.router, prefix="/api")  # API key required  
+    app.include_router(question_controller.router, prefix="/api")  # API key required
+    app.include_router(ask_controller.router, prefix="/api")       # API key required
     app.include_router(admin_controller.router, prefix="/api")     # API key required
     
     # Verify system configuration on startup
