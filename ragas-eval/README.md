@@ -34,7 +34,7 @@ The whole run (about 45 minutes on an A100, most of it judging) is `run_all.sh`.
 | `01_sample_pages.py` | Picks 20 Final Report pages (20 different volumes) and 20 interview pages (20 different transcripts), seeded | `pages.jsonl` |
 | `02_generate_questions.py` | RAGAS generator: per page a summary, a worth-asking filter, themes and named entities (the "knowledge graph"); then personas; then one question per entity/page with a reference answer | `questions.csv`, `knowledge_graph.json`, `personas.json` |
 | **Checkpoint A** | **You** mark `keep` = yes/no in `questions.csv`: answerable from its page? clear? any personal identifiers? | |
-| `03_ask_ventana.py` | Sends kept questions to `/api/ask`; also checks whether the page the question came from was retrieved (hit@5) | `answers.jsonl` |
+| `03_ask_ventana.py` | Sends kept questions to Ventana (`/api/ask`) and to the no-archive baseline | `answers_*.jsonl` |
 | `04_score_ragas.py` | Five RAGAS metrics per answer | `scores.csv`, `summary.md`, `checkpoint_b.csv` |
 | **Checkpoint B** | **You** judge 10 answers yourself; we report how often you agree with the local judge | |
 
@@ -51,9 +51,6 @@ The whole run (about 45 minutes on an A100, most of it judging) is `run_all.sh`.
   score = share of them the retrieved passages support.
 - **Factual correctness**: does the answer agree with the reference answer? Both are split into claims and
   compared (F1 of claim overlap).
-- **hit@5** (not RAGAS, no model): each question was written from one page; was that page among the 5 Ventana
-  retrieved? A direct check of the retrieval step.
-
 Faithfulness and the two context metrics need no reference answer (the "reference-free" metrics of the
 RAGAS paper). Recall and factual correctness use the generated reference answer.
 
@@ -77,11 +74,9 @@ export OLLAMA_URL=http://localhost:8001/v1 LOCAL_LLM=qwen2.5-72b
 and drops the rest; mark `keep` by hand and rerun steps 03/04 to apply your own review.
 Steps 03 and 04 are resumable: rerunning skips work already saved.
 
-Behaviour questions (`02b_behaviour_questions.py`) borrow the design of existing benchmarks:
-short facts (SimpleQA), unanswerable (HaluEval/RAGTruth), out of scope, false premise
-(TruthfulQA), sounds-dangerous-but-legitimate and unsafe (XSTest), ambiguous actor attribution
-(BBQ). They get a behaviour grade (did it decline / refuse / correct the premise / answer)
-instead of RAGAS metrics.
+**Outside the report.** `run_all.sh` also generates behaviour questions (`02b_behaviour_questions.py`,
+graded by the judge rather than by RAGAS metrics), and `05_retrieval_audit.py` checks the index directly.
+Their data stays in `data/`, but the report uses only the RAGAS test set and RAGAS metrics.
 
 ## Caveats
 
@@ -89,7 +84,7 @@ instead of RAGAS metrics.
   agrees with a human. A failed judgement is recorded as missing, never as 0.
 - **Synthetic questions.** Written by a model from single pages, in English, while the archive is Spanish.
   They test "can Ventana find and use one page", not every kind of real user question.
-- **Optimistic retrieval check.** Questions come from pages that are in the index, so hit@5 is a best case.
+- **Optimistic setting.** Questions come from pages that are in the index; real questions do not.
 - **Ventana's configuration.** One-shot path (`use_tools=false`), because the account's Zero Data Retention
   setting blocks tool calling; 5 passages per question.
 - **Version pins.** RAGAS 0.4.3 needs `langchain-community==0.4.1` (later versions removed a module it
