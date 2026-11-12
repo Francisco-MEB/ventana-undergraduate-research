@@ -30,3 +30,8 @@ rise-eval/results/raw/
 rise-eval/results/scored/
 rise-eval/results/rise_vectors/
 rise-eval/results/ventana_calls.jsonl
+
+# RAGAS evaluation: local venv and generated data
+ragas-eval/.venv/
+ragas-eval/data/
+ragas-eval/.env
