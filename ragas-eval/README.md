@@ -74,9 +74,10 @@ export OLLAMA_URL=http://localhost:8001/v1 LOCAL_LLM=qwen2.5-72b
 and drops the rest; mark `keep` by hand and rerun steps 03/04 to apply your own review.
 Steps 03 and 04 are resumable: rerunning skips work already saved.
 
-**Outside the report.** `run_all.sh` also generates behaviour questions (`02b_behaviour_questions.py`,
-graded by the judge rather than by RAGAS metrics), and `05_retrieval_audit.py` checks the index directly.
-Their data stays in `data/`, but the report uses only the RAGAS test set and RAGAS metrics.
+**Behaviour questions (not RAGAS).** `run_all.sh` also generates 42 behaviour questions
+(`02b_behaviour_questions.py`, modelled on SimpleQA, HaluEval, TruthfulQA, XSTest and BBQ), graded right/wrong
+by the judge (`grade_behaviour` in `04_score_ragas.py`). The report presents them separately (§6.5).
+`05_retrieval_audit.py` checks the index directly.
 
 ## Caveats
 

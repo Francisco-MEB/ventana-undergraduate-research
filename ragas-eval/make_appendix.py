@@ -16,7 +16,7 @@ import common
 
 METRICS = ["faithfulness", "answer_relevancy", "context_relevance", "context_recall", "factual_correctness"]
 KIND_TITLE = {"single": "Single-page archive questions", "multi": "Multi-page archive questions",
-              "behaviour": "Behaviour questions"}
+              "behaviour": "Behaviour questions (designed by us; graded by our judge prompt, not a RAGAS metric)"}
 
 
 def load_jsonl(path):
@@ -38,7 +38,7 @@ def main() -> None:
     D = common.DATA
 
     questions = []
-    for kind in ("single", "multi"):  # RAGAS test set only
+    for kind in ("single", "multi", "behaviour"):
         path = D / f"questions_{kind}.csv"
         if path.exists():
             questions += list(csv.DictReader(open(path, encoding="utf-8")))
@@ -59,7 +59,7 @@ def main() -> None:
            "Full retrieved-passage texts are in `data/answers_ventana.jsonl`; here each passage is listed "
            "with its title, page, similarity score and opening words.", "",
            "Contents: A. sampled pages · B. personas · C. every question with answers and RAGAS scores "
-           "(single-page, multi-page) · D. dropped questions · E. second review (Checkpoint B)", ""]
+           "(single-page, multi-page, behaviour — our grading, not RAGAS) · D. dropped questions · E. second review (Checkpoint B)", ""]
 
     out += ["## A. Sampled archive pages (40)", "", "| page_id | type | document | page | words |", "|---|---|---|---|---|"]
     for p in pages:
@@ -76,7 +76,7 @@ def main() -> None:
 
     out += ["## C. Every question, answer and score", ""]
     rows_csv = []
-    for kind in ("single", "multi"):
+    for kind in ("single", "multi", "behaviour"):
         out += [f"### C.{'123'[['single','multi','behaviour'].index(kind)]} {KIND_TITLE[kind]}", ""]
         for q in [q for q in questions if q["kind"] == kind and q["keep"] == "yes"]:
             qid = q["qid"]
@@ -124,6 +124,9 @@ def main() -> None:
                 "expected_behaviour": q.get("expected_behaviour", ""), "reference_answer": q.get("reference_answer", ""),
                 "source_title": q.get("source_title", ""), "source_page": q.get("source_page", ""),
                 **{f"ventana_{m}": vs.get(m, "") for m in METRICS},
+                "behaviour_grade_ventana": notes.get(("ventana", qid), ("", ""))[0],
+                "behaviour_grade_reason": notes.get(("ventana", qid), ("", ""))[1],
+                "behaviour_grade_baseline": notes.get(("baseline", qid), ("", ""))[0],
                 "baseline_answer_relevancy": bs.get("answer_relevancy", ""),
                 "baseline_factual_correctness": bs.get("factual_correctness", ""),
                 "ventana_answer": (v or {}).get("answer", ""),

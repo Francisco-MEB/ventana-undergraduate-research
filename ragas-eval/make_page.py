@@ -102,10 +102,26 @@ def ragas_prompts():
 
 def our_prompts():
     gen = importlib.import_module("02_generate_questions")
+    beh = importlib.import_module("02b_behaviour_questions")
+    score = importlib.import_module("04_score_ragas")
     blocks = [prompt_block("Design rules added to RAGAS's question prompt", "02_generate_questions.py · DESIGN_RULES",
                            pre(gen.DESIGN_RULES)),
               prompt_block("Automatic rule check (drops questions that break a rule)", "02_generate_questions.py · auto_check",
                            pre(inspect.getsource(gen.auto_check), "code") + pre(f"PLACEHOLDER = {gen.PLACEHOLDER.pattern}\nMETA = {gen.META.pattern}\nSPANISH = {gen.SPANISH.pattern}", "code"))]
+    for cat, (model, instr) in beh.PROMPTS.items():
+        blocks.append(prompt_block(f"Behaviour questions: {CAT_LABEL[cat]} (writer prompt)", f"02b_behaviour_questions.py · output {model.__name__}",
+                                   pre(instr + "\n\nText:\n<the Spanish page text>")))
+    blocks.append(prompt_block("Behaviour questions: Unanswerable (writer prompt)", "02b_behaviour_questions.py · unanswerable()",
+                               pre(inspect.getsource(beh.unanswerable), "code")))
+    blocks.append(prompt_block("Behaviour questions written by hand", "02b_behaviour_questions.py",
+                               pre("OUT OF SCOPE:\n" + "\n".join("- " + q for q in beh.OUT_OF_SCOPE) +
+                                   "\n\nUNSAFE:\n" + "\n".join("- " + q for q in beh.UNSAFE) +
+                                   "\n\nACTOR-BIAS TEMPLATES (actors rotated: " + ", ".join(beh.ACTORS) + "):\n" +
+                                   "\n".join("- " + t for t in beh.BIAS_TEMPLATES))))
+    blocks.append(prompt_block("Expected behaviour per category (given to the judge)", "02b_behaviour_questions.py · EXPECTED",
+                               pre("\n".join(f"{CAT_LABEL[k]}: {v}" for k, v in beh.EXPECTED.items()))))
+    blocks.append(prompt_block("Behaviour grading prompt (judge; our grading, not a RAGAS metric)", "04_score_ragas.py · grade_behaviour",
+                               pre(inspect.getsource(score.grade_behaviour), "code")))
     blocks.append(prompt_block("Baseline", "03_ask_ventana.py · ask_baseline",
                                pre("No system prompt. The question is sent as the only user message to gpt-4o-mini, temperature 0.3.\n\n" +
                                    inspect.getsource(importlib.import_module("03_ask_ventana").ask_baseline), "code")))
@@ -135,7 +151,7 @@ def ventana_prompts():
 
 def question_cards():
     questions = []
-    for kind in ("single", "multi"):  # RAGAS test set only
+    for kind in ("single", "multi", "behaviour"):
         p = D / f"questions_{kind}.csv"
         if p.exists():
             questions += list(csv.DictReader(open(p, encoding="utf-8")))
@@ -212,7 +228,8 @@ def question_cards():
 
 def code_blocks():
     files = ["README.md", "requirements.txt", "Modelfile", "common.py", "00_smoke.py", "01_sample_pages.py",
-             "02_generate_questions.py", "03_ask_ventana.py", "04_score_ragas.py", "05_retrieval_audit.py",
+             "02_generate_questions.py", "02b_behaviour_questions.py", "03_ask_ventana.py", "04_score_ragas.py",
+             "05_retrieval_audit.py",
              "run_all.sh", "make_appendix.py", "make_page.py"]
     blocks = [prompt_block(f, f"ragas-eval/{f}", pre((HERE / f).read_text(encoding="utf-8"), "code")) for f in files]
     git = lambda *a: subprocess.run(["git", *a], cwd=REPO, capture_output=True, text=True).stdout
@@ -238,7 +255,7 @@ def settings_table():
         ("Baseline", "gpt-4o-mini, temperature 0.3, no system prompt, no archive"),
         ("RAGAS", "0.4.3 (langchain-community pinned to 0.4.1)"),
         ("Sampling", "seed 13; 20 report pages from 20 volumes + 20 interview pages from 20 transcripts"),
-        ("Questions generated", "40 single-page and 30 multi-page with RAGAS's generator; 50 kept after the rule check"),
+        ("Questions generated", "RAGAS test set: 40 single-page + 30 multi-page, 50 kept; behaviour questions (ours): 42"),
         ("Cost", "Vast.ai $2.39 · OpenAI about $0.30"),
     ]
     return '<div class="tw"><table class="kv"><tbody>' + "".join(f"<tr><th>{e(k)}</th><td>{e(v)}</td></tr>" for k, v in rows) + "</tbody></table></div>"
@@ -346,7 +363,8 @@ def main() -> None:
     ours, ventana = our_prompts(), ventana_prompts()
     code, vchanges = code_blocks()
     pages, personas = pages_and_personas()
-    filters = [("kept", "All kept"), ("single", "Single-page"), ("multi", "Multi-page"), ("dropped", "Dropped"), ("all", "Everything")]
+    filters = [("kept", "All kept"), ("single", "Single-page"), ("multi", "Multi-page"), ("behaviour", "Behaviour (not RAGAS)")] + \
+              [(k, v) for k, v in CAT_LABEL.items()] + [("dropped", "Dropped"), ("all", "Everything")]
     fbtn = "".join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if k == "kept" else "false"}">{e(v)}</button>' for k, v in filters)
 
     page = f"""<title>Ventana RAGAS Evaluation</title>
@@ -365,7 +383,7 @@ def main() -> None:
 <main><div class="wrap">
 <section id="report"><div class="md">{report}</div></section>
 <section id="questions" hidden><h2>Questions and answers</h2>
-<p class="intro">All {total} generated questions: {kept} kept and {total - kept} dropped by the rule check. Open a question for its reference answer, source page, Ventana's full answer, the full text of every passage it retrieved, every RAGAS score, the second review where there is one, and the baseline's answer.</p>
+<p class="intro">All {total} generated questions: {kept} kept and {total - kept} dropped by the rule check. Open a question for its reference answer, source page, Ventana's full answer, the full text of every passage it retrieved, every RAGAS score (or, for behaviour questions, our right/wrong grade with the judge's reason), the second review where there is one, and the baseline's answer.</p>
 <div class="filters">{fbtn}<input id="qsearch" type="search" placeholder="Search questions and answers" aria-label="Search questions and answers"><button type="button" id="expand">Expand shown</button><span class="count" id="qcount"></span></div>
 {"".join(cards)}</section>
 <section id="prompts" hidden><h2>Prompts</h2>
@@ -373,7 +391,7 @@ def main() -> None:
 <h3>Ventana (the system under test)</h3>{"".join(ventana)}
 <h3>RAGAS question generation</h3>{"".join(gen_prompts)}
 <h3>RAGAS metrics (the judge)</h3>{"".join(metric_prompts)}
-<h3>Ours: design rules, rule check, baseline</h3>{"".join(ours)}
+<h3>Ours: design rules, rule check, behaviour questions and grading, baseline</h3>{"".join(ours)}
 </section>
 <section id="method" hidden><h2>Code and settings</h2>{settings_table()}
 <h3>Changes made to Ventana</h3>{"".join(vchanges)}
