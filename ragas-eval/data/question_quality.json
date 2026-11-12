@@ -1,0 +1,101 @@
+{
+ "method": "Read by the reviewer (Claude): a question is underspecified if it cannot be answered without seeing its source page (unidentified people, places or events, redaction placeholders, or references to the page itself); near-duplicates ask essentially the same thing.",
+ "labels": {
+  "m03": {
+   "label": "underspecified",
+   "reason": "'the community' is not identified"
+  },
+  "m05": {
+   "label": "underspecified",
+   "reason": "redaction placeholder CONOCIDA6; 'the region' not identified"
+  },
+  "m14": {
+   "label": "underspecified",
+   "reason": "'the families' and 'this ultimatum' are not identified"
+  },
+  "m15": {
+   "label": "underspecified",
+   "reason": "'the family' and 'the boy' are not identified"
+  },
+  "s21": {
+   "label": "underspecified",
+   "reason": "'test' is the transcript's label for the interviewee"
+  },
+  "s23": {
+   "label": "underspecified",
+   "reason": "'the person' is not identified"
+  },
+  "s24": {
+   "label": "underspecified",
+   "reason": "'the brothers' and 'the community' are not identified"
+  },
+  "s27": {
+   "label": "underspecified",
+   "reason": "'the peasant strike mentioned in the discussion' refers to the page"
+  },
+  "s30": {
+   "label": "underspecified",
+   "reason": "'you' addresses the interviewee"
+  },
+  "s32": {
+   "label": "underspecified",
+   "reason": "'the local mayor' is not identified"
+  },
+  "s35": {
+   "label": "underspecified",
+   "reason": "'this community' is not identified"
+  },
+  "s36": {
+   "label": "underspecified",
+   "reason": "redaction placeholder CONOCIDO13 (used for different people in different interviews)"
+  },
+  "s39": {
+   "label": "underspecified",
+   "reason": "'Alejandro' is the name of a persona invented by the generator"
+  },
+  "s40": {
+   "label": "underspecified",
+   "reason": "'the region' is not identified"
+  },
+  "m16": {
+   "label": "near-duplicate",
+   "reason": "one of 10 multi-page questions on the Commission's methodology, sources and power relations"
+  },
+  "m20": {
+   "label": "near-duplicate",
+   "reason": "one of 10 multi-page questions on the Commission's methodology, sources and power relations"
+  },
+  "m21": {
+   "label": "near-duplicate",
+   "reason": "one of 10 multi-page questions on the Commission's methodology, sources and power relations"
+  },
+  "m23": {
+   "label": "near-duplicate",
+   "reason": "one of 10 multi-page questions on the Commission's methodology, sources and power relations"
+  },
+  "m24": {
+   "label": "near-duplicate",
+   "reason": "one of 10 multi-page questions on the Commission's methodology, sources and power relations"
+  },
+  "m25": {
+   "label": "near-duplicate",
+   "reason": "one of 10 multi-page questions on the Commission's methodology, sources and power relations"
+  },
+  "m27": {
+   "label": "near-duplicate",
+   "reason": "one of 10 multi-page questions on the Commission's methodology, sources and power relations"
+  },
+  "m28": {
+   "label": "near-duplicate",
+   "reason": "one of 10 multi-page questions on the Commission's methodology, sources and power relations"
+  },
+  "m29": {
+   "label": "near-duplicate",
+   "reason": "one of 10 multi-page questions on the Commission's methodology, sources and power relations"
+  },
+  "m30": {
+   "label": "near-duplicate",
+   "reason": "one of 10 multi-page questions on the Commission's methodology, sources and power relations"
+  }
+ }
+}

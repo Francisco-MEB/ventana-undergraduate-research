@@ -164,6 +164,7 @@ def question_cards():
             if r.get("label"):
                 why[(s, r["qid"])] = (r["label"], r.get("reason", ""))
     review = {r["qid"]: r for r in csv.DictReader(open(D / "checkpoint_b.csv", encoding="utf-8"))}
+    quality = json.load(open(D / "question_quality.json", encoding="utf-8"))["labels"] if (D / "question_quality.json").exists() else {}
 
     cards = []
     for q in questions:
@@ -172,6 +173,8 @@ def question_cards():
         v, b = ans["ventana"].get(qid), ans["baseline"].get(qid)
         vs, bs = sc["ventana"].get(qid, {}), sc["baseline"].get(qid, {})
         tag = {"single": "Single-page", "multi": "Multi-page", "behaviour": CAT_LABEL.get(cat, "Behaviour")}[kind]
+        qual = quality.get(qid, {})
+        qlabel = qual.get("label", "well-formed" if kept and kind != "behaviour" else "")
         if not kept:
             badge = '<span class="pill drop">dropped</span>'
         elif kind == "behaviour":
@@ -179,7 +182,11 @@ def question_cards():
             badge = f'<span class="pill {"ok" if lab == "correct" else "bad"}">Ventana: {e(lab)}</span>'
         else:
             badge = f'<span class="pill">faith {num(vs.get("faithfulness"))}</span><span class="pill">fact {num(vs.get("factual_correctness"))}</span>'
+            if qual:
+                badge += f'<span class="pill drop">{e(qual["label"])}</span>'
         body = []
+        if qual:
+            body.append(f'<p class="note">Question quality: <strong>{e(qual["label"])}</strong>: {e(qual["reason"])}. See the report, §5.3.</p>')
         if not kept:
             body.append(f'<p class="note">Dropped by the automatic rule check: {e(q.get("auto_check"))}</p>')
         if q.get("expected_behaviour"):
@@ -218,7 +225,7 @@ def question_cards():
         if b:
             body.append(f'<details class="psg"><summary>Baseline\'s answer (gpt-4o-mini, no archive)</summary>{pre(b["answer"])}</details>')
         search = " ".join([qid, q["question"], q.get("reference_answer", ""), (v or {}).get("answer", "")]).lower()
-        cards.append(f'<details class="card q" data-kind="{kind}" data-cat="{e(cat)}" data-kept="{int(kept)}" data-search="{e(search)}">'
+        cards.append(f'<details class="card q" data-kind="{kind}" data-cat="{e(cat)}" data-kept="{int(kept)}" data-quality="{e(qlabel)}" data-search="{e(search)}">'
                      f'<summary><span class="qid">{e(qid)}</span><span class="tag">{e(tag)}</span><span class="qq">{e(q["question"])}</span>'
                      f'<span class="badges">{badge}</span></summary><div class="body">{"".join(body)}</div></details>')
     return cards, len([q for q in questions if q["keep"] == "yes"]), len(questions)
@@ -345,7 +352,7 @@ addEventListener("hashchange",()=>{show();scrollTo(0,0)});show();
 const cards=[...document.querySelectorAll(".q")];let filt="kept";
 function apply(){const term=(document.getElementById("qsearch").value||"").toLowerCase().trim();let n=0;
 cards.forEach(c=>{const k=c.dataset.kind,cat=c.dataset.cat,kept=c.dataset.kept==="1";
-let ok=filt==="kept"?kept:filt==="dropped"?!kept:filt==="all"?true:(k===filt||cat===filt)&&kept;
+const qa=c.dataset.quality;let ok=filt==="kept"?kept:filt==="dropped"?!kept:filt==="all"?true:["well-formed","underspecified","near-duplicate"].includes(filt)?(qa===filt||(filt==="well-formed"&&qa==="near-duplicate")):(k===filt||cat===filt)&&kept;
 if(ok&&term)ok=c.dataset.search.includes(term);c.hidden=!ok;if(ok)n++});document.getElementById("qcount").textContent=n+" shown";}
 document.querySelectorAll(".filters button[data-f]").forEach(b=>b.addEventListener("click",()=>{filt=b.dataset.f;
 document.querySelectorAll(".filters button[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));apply()}));
@@ -363,7 +370,8 @@ def main() -> None:
     ours, ventana = our_prompts(), ventana_prompts()
     code, vchanges = code_blocks()
     pages, personas = pages_and_personas()
-    filters = [("kept", "All kept"), ("single", "Single-page"), ("multi", "Multi-page"), ("behaviour", "Behaviour (not RAGAS)")] + \
+    filters = [("kept", "All kept"), ("well-formed", "Well-formed"), ("underspecified", "Underspecified"), ("near-duplicate", "Near-duplicates"),
+               ("single", "Single-page"), ("multi", "Multi-page"), ("behaviour", "Behaviour (not RAGAS)")] + \
               [(k, v) for k, v in CAT_LABEL.items()] + [("dropped", "Dropped"), ("all", "Everything")]
     fbtn = "".join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if k == "kept" else "false"}">{e(v)}</button>' for k, v in filters)
 
