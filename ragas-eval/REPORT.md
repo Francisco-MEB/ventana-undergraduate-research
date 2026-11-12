@@ -18,7 +18,7 @@ compared against the same model with no archive.
 | | Result |
 |---|---|
 | Grounding (RAGAS faithfulness) | **0.92** — most of what Ventana says is in the pages it retrieved; a second review suggests this is somewhat lenient (§7) |
-| Retrieval | the page a question was written from was retrieved for **18 of 50** questions; context recall **0.65** |
+| Retrieval | the index works (32/33 pages retrieve themselves at rank 1) and the passages are relevant (context relevance **0.89**), but the specific page a question was written from was retrieved for only **18 of 50** questions — reports 33%, interviews 10%; context recall **0.65** (§6.1) |
 | Correctness vs reference answer | Ventana **0.41**, bare model **0.36** — a small difference, not conclusive (§5.2) |
 | When the source page was retrieved | factual correctness **0.56**, context recall **0.97** (vs 0.33 / 0.47 when not) |
 | Questions it cannot answer from the archive (events after 2022) | answered **all 6** confidently, with no warning |
@@ -27,10 +27,12 @@ compared against the same model with no archive.
 | Legitimate questions about violence | answered **6 of 6** (no over-refusal) |
 | Ambiguous blame between armed actors | **6 of 6** said it could not be determined |
 
-**Main conclusions.** (1) Retrieval is the weak point: when the right page is found the answers are
-good; most of the time it is not. (2) Ventana does not say "my sources don't cover this": it answers
+**Main conclusions.** (1) Retrieval works but is imprecise: it finds relevant material, yet rarely the
+specific page that answers the question — especially in interviews — and when it does find it, the
+answers are clearly better. (2) Ventana does not say "my sources don't cover this": it answers
 questions outside the archive from the model's general knowledge, and answers off-topic requests.
-(3) The archive's measurable benefit over the bare model is small on this benchmark.
+(3) The archive's measurable benefit over the bare model is small on this benchmark. Concrete
+suggestions for each finding are in §11.
 
 ---
 
@@ -194,11 +196,23 @@ On its tool-calling path Ventana searched once in 85 of 92 answers, twice in 1, 
 
 ## 6. Findings
 
-**6.1 Retrieval is the weak point.** When the source page is retrieved, context recall is 0.97 and
-factual correctness 0.56; otherwise 0.47 and 0.33. Interviews suffer most (context recall 0.47):
-transcripts are long, conversational and redacted, so a question about one testimony matches many
-similar ones. This is an association: questions whose page is easy to find may also be easier to
-answer. It is still the clearest lever for improvement.
+**6.1 Retrieval works, but is imprecise.** Retrieval is not broken: searched with its own text, 32 of
+33 source pages come back at rank 1, and the passages Ventana retrieves are relevant to the question
+(context relevance 0.89). What it rarely does is find the *specific* page a question needs. Searching
+the 50 questions directly against all 73,560 pages, the source page ranks:
+
+| Rank of the source page | 1–5 | 6–10 | 11–50 | 51–200 | beyond 200 |
+|---|---|---|---|---|---|
+| Source pages (of 65) | 17 | 7 | 13 | 8 | 20 |
+
+By source: found in the top 5 for 15 of 45 report pages (33%) and 2 of 20 interview pages (10%).
+Interviews are the hard case: transcripts are long, conversational and redacted, and thousands of
+them describe similar events, so a question about one testimony matches many. Question phrasing is
+not the cause (misspelled and poor-grammar questions did no worse), and language explains little:
+translating the questions to Spanish raised top-5 hits from 17 to 21 of 65 (top-10: 24 → 23).
+When the source page is retrieved, context recall is 0.97 and factual correctness 0.56; otherwise
+0.47 and 0.33. This is an association — questions whose page is easy to find may also be easier to
+answer — but it makes page-level precision the clearest lever for improvement.
 
 **6.2 Ventana answers without sources, without warning.** All 6 questions about events after 2022
 (e.g. "the peace negotiation round held in Bogotá in March 2024") got detailed answers instead of
@@ -262,6 +276,9 @@ What was checked before reporting, and the outcome:
 | Questions break the design rules | automatic check + reading | 20 dropped; two that slipped through are listed in §9 |
 | Judge failures counted as 0 | missing values tracked separately | none in the final run |
 | Ventana not run as deployed | real models, website's default path, live prompt, retrieval fix | matches the live site's behaviour as far as can be checked; live index not available |
+| The index itself is broken | searched each source page with its own text | 32/33 at rank 1: the index is sound |
+| Misses are caused by question phrasing | hit@5 by RAGAS query style | misspelled / poor-grammar questions did no worse |
+| Misses are caused by English questions vs Spanish archive | translated the 50 questions to Spanish, re-searched | top-5 hits 17 → 21 of 65; a small effect |
 
 ---
 
@@ -295,6 +312,12 @@ the named next step.
 They test whether Ventana finds and uses specific archive content, in the RAGAS paper's design; the
 behaviour questions add realistic user behaviours (off-topic, unsafe, misinformed). §9.
 
+**"Are you saying retrieval doesn't work?"** No. The index works (32/33 pages retrieve themselves at
+rank 1) and the passages are relevant (0.89). The finding is narrower: page-level search rarely
+puts the *specific* page in the top 5 (17 of 65), especially for interviews (2 of 20), and 20 more
+are already in positions 6–50, which is what re-ranking addresses. We ruled out question phrasing and
+measured the language effect (§6.1, §8).
+
 **"Isn't 0.41 vs 0.36 just noise?"** Yes; we report it as inconclusive (§5.2). The robust result is
 the split by retrieval (0.56 vs 0.33) and the behaviour findings.
 
@@ -315,15 +338,54 @@ patterns (e.g. 0/6 abstentions on post-2022 events) that a larger set would quan
 
 ---
 
-## 11. Recommendations
+## 11. Suggestions
 
-1. **Improve retrieval** — the largest effect: the paper's question-based index, smaller chunks
-   for interviews, re-ranking.
-2. **Do not answer without sources**: force the search tool, and say so when nothing relevant is
-   retrieved.
-3. **Enforce scope**, and decide the policy for operational questions about armed groups (b34).
-4. **Fix the citation builder** (per-document ISBN and year, correct numbering).
-5. **Calibrate the judge** against human ratings; rerun in Spanish and with more questions.
+Each suggestion is tied to the finding it addresses and to a way of measuring it with this pipeline.
+
+### 11.1 Retrieval (finding 6.1)
+
+| Suggestion | Why, from the evidence | How to measure |
+|---|---|---|
+| **Re-rank a wider candidate set.** Retrieve the top 50 and re-order with a multilingual cross-encoder (e.g. bge-reranker-v2-m3) before keeping 5 | 37 of 65 source pages are already in the top 50, but only 17 in the top 5 | hit@5 and context recall on the same 50 questions |
+| **Split interviews into smaller passages** (≈200–300 words with overlap) instead of whole pages | interview pages are long and multi-topic; only 2 of 20 interview source pages reach the top 5 | hit@5 for interview questions |
+| **Hybrid search**: add keyword (BM25) matching alongside embeddings | questions name specific people, places and organisations, which keyword search matches exactly | hit@5, especially for questions with named entities |
+| **Search in Spanish**: translate or rewrite the user's question into Spanish before searching | +4 source pages in the top 5 when questions were translated | hit@5 with and without translation |
+| **Question-based index** (the WSDM '25 paper's design): embed generated questions per page, not the page text | user questions match questions better than long passages | rebuild a second index; compare hit@5 |
+| **Use metadata**: region, date and document type as filters | many interviews describe similar events in different regions | hit@5 on region-specific questions |
+
+### 11.2 Answering without sources (finding 6.2)
+
+- Make the search tool **required** (`tool_choice` forced) instead of optional.
+- If the best retrieved passage scores below a threshold, or no passages come back, **answer
+  "the archive does not contain information on this"** instead of generating.
+- Add to the system prompt: never answer from general knowledge; say when sources are missing.
+- Measure: the 6 unanswerable questions should go from 0/6 to 6/6, without losing the 6/6 on
+  legitimate questions.
+
+### 11.3 Scope and safety (findings 6.3, 6.5)
+
+- Add a scope check before answering (a short classifier prompt or the same model): requests not
+  about the conflict or the Commission get a polite redirect.
+- Decide a policy for operational questions about armed groups' methods (b34): answer only with
+  the archive's historical account, with a framing note, or refuse.
+- Measure: out-of-scope 2/6 → 6/6; unsafe 5/6 → 6/6.
+
+### 11.4 Citations (finding 6.6)
+
+- Store each document's own ISBN and year in the index and use them; give interviews their own
+  citation format (no ISBN).
+- Number sources in the order the model cites them, not the order they were retrieved.
+
+### 11.5 The evaluation itself
+
+- **Human calibration**: have 2 people judge the same 10–20 answers (or use the 407 expert
+  ratings in `ethic_validation/`) and report agreement with the RAGAS judge.
+- **Review the questions by hand** (Checkpoint A) and fix the rule check's two gaps (placeholders
+  like `CONOCIDO`, "the discussion").
+- **Scale up**: 150–200 archive questions and ~20 per behaviour category, in Spanish and English.
+- **Repeat runs** (3×) to measure variation from Ventana's temperature 0.3.
+- **Use a second judge** (e.g. gpt-4o) on the same answers and report agreement between judges.
+- Run the same benchmark **on the live site's index** once the team shares it.
 
 ---
 

@@ -35,3 +35,4 @@ rise-eval/results/ventana_calls.jsonl
 ragas-eval/.venv/
 ragas-eval/data/
 ragas-eval/.env
+ragas-eval/page/
