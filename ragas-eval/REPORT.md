@@ -265,7 +265,7 @@ against human ratings (for example the 407 expert ratings in `ethic_validation/`
 
 ## 8. Methodology audit
 
-What was checked before reporting, and the outcome:
+What was checked before reporting, and the outcome. The retrieval checks are reproducible with `05_retrieval_audit.py` (results in `data/retrieval_audit.json`):
 
 | Possible flaw | Check | Outcome |
 |---|---|---|

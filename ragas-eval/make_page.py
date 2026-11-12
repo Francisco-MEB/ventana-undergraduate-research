@@ -231,6 +231,7 @@ def question_cards():
 def code_blocks():
     files = ["README.md", "requirements.txt", "Modelfile", "common.py", "00_smoke.py", "01_sample_pages.py",
              "02_generate_questions.py", "02b_behaviour_questions.py", "03_ask_ventana.py", "04_score_ragas.py",
+             "05_retrieval_audit.py",
              "run_all.sh", "make_appendix.py", "make_page.py"]
     blocks = [prompt_block(f, f"ragas-eval/{f}", pre((HERE / f).read_text(encoding="utf-8"), "code")) for f in files]
     git = lambda *a: subprocess.run(["git", *a], cwd=REPO, capture_output=True, text=True).stdout
