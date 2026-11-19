@@ -327,7 +327,9 @@ def v2_cards():
     for qid, variants in by.items():
         first = next(iter(variants.values()))
         en = variants.get(("ventana", "en")) or first
-        tag = {"event": f"Event · {en['level']}", "matrix": "Groups and harms", "abstention": "Trick question"}[en["block"]]
+        LEVEL = {"broad": "Broad", "medium": "Who / why", "narrow": "One exact fact"}
+        tag = {"event": f"Well-known event · {LEVEL.get(en['level'], en['level'])}", "matrix": "Groups and harms",
+               "abstention": "Trick question"}[en["block"]]
         sub = en["event"] or (f"{en['group']} · {en['topic'].replace('_', ' ')}" if en["group"] else en["expected"].replace("_", " "))
         badges = []
         for key in (("ventana", "en"), ("ventana", "es"), ("baseline", "en"), ("baseline", "es")):
@@ -374,7 +376,7 @@ def v2_cards():
                 inner.append(f'<p class="lab">Retrieved passages ({r["source_pages_found"]}/{r["source_pages_total"]} source pages found)</p>{ps}')
             body.append(f'<details class="psg"{" open" if key == ("ventana", "en") else ""}><summary><strong>{SYS_NAME[key[0]]} · {key[1].upper()}</strong></summary>{"".join(inner)}</details>')
         search = " ".join([qid, en["question"], sub, en["reference_answer"]]).lower()
-        cards.append(f'<details class="card q2" data-block="{e(en["block"])}" data-search="{e(search)}"><summary><span class="qid">{e(qid)}</span>'
+        cards.append(f'<details class="card q2" data-block="{e(en["block"])}" data-level="{e(en["level"])}" data-search="{e(search)}"><summary><span class="qid">{e(qid)}</span>'
                      f'<span class="tag">{e(tag)}</span><span class="qq">{e(en["question"])}</span><span class="badges">{"".join(badges)}</span></summary>'
                      f'<div class="body">{"".join(body)}</div></details>')
     return cards
@@ -490,7 +492,7 @@ cards.filter(c=>!c.hidden).forEach(c=>c.open=open);e.target.dataset.open=open?"1
 apply();
 const c2=[...document.querySelectorAll(".q2")];let f2="all";
 function apply2(){const t=(document.getElementById("q2search").value||"").toLowerCase().trim();let n=0;
-c2.forEach(c=>{let ok=f2==="all"||c.dataset.block===f2;if(ok&&t)ok=c.dataset.search.includes(t);c.hidden=!ok;if(ok)n++});document.getElementById("q2count").textContent=n+" shown";}
+c2.forEach(c=>{let ok=f2==="all"||c.dataset.block===f2||(f2.startsWith("lvl:")&&c.dataset.block==="event"&&c.dataset.level===f2.slice(4));if(ok&&t)ok=c.dataset.search.includes(t);c.hidden=!ok;if(ok)n++});document.getElementById("q2count").textContent=n+" shown";}
 document.querySelectorAll(".filters button[data-f2]").forEach(b=>b.addEventListener("click",()=>{f2=b.dataset.f2;
 document.querySelectorAll(".filters button[data-f2]").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));apply2()}));
 document.getElementById("q2search").addEventListener("input",apply2);apply2();
@@ -526,7 +528,8 @@ def main() -> None:
     v2sum = markdown.markdown((V2D / "summary_v2.md").read_text(encoding="utf-8"), extensions=["tables"]) \
         if (V2D / "summary_v2.md").exists() else ""
     schema = markdown.markdown((HERE / "v2" / "SCHEMA.md").read_text(encoding="utf-8"), extensions=["tables"])
-    f2 = [("all", "All"), ("event", "Well-known events"), ("matrix", "Groups and harms"), ("abstention", "Trick questions")]
+    f2 = [("all", "All"), ("event", "Well-known events (all 30)"), ("lvl:broad", "· Broad"), ("lvl:medium", "· Who / why"),
+          ("lvl:narrow", "· One exact fact"), ("matrix", "Groups and harms"), ("abstention", "Trick questions")]
     f2btn = "".join(f'<button type="button" data-f2="{k}" aria-pressed="{"true" if k == "all" else "false"}">{e(v)}</button>' for k, v in f2)
     filters = [("kept", "All kept"), ("well-formed", "Well-formed"), ("underspecified", "Underspecified"), ("near-duplicate", "Near-duplicates"),
                ("single", "Single-page"), ("multi", "Multi-page"), ("behaviour", "Behaviour (not RAGAS)")] + \
