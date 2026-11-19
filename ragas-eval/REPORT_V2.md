@@ -134,16 +134,27 @@ event in Chile in 1973 (the film *Machuca*).
 
 ## 5. Broad vs specific questions
 
-Each of the 10 events was asked three ways. Correct answers out of 10 (English):
+We picked 10 well-known events and wrote three questions about each, from general to specific. **Each question was
+asked on its own, in a new conversation** (not as a follow-up), so every question names its event in full.
 
-| Question type | Example | Ventana | Base model |
-|---|---|---|---|
-| Broad | "What happened in Bojayá in May 2002?" | 8 | 4 |
-| Who / why | "Who does the Commission hold responsible, and why?" | 8 | 4 |
-| One exact fact | "On what date did the bomb fall on the church?" | 5 | 3 |
+The three questions for Bojayá, as asked:
 
-Both get worse as questions get more specific. Being a famous event does not help Ventana's search: Machuca, Segovia
-and Naya are well known and all failed.
+| Question type | Question |
+|---|---|
+| Broad | "What happened in Bojayá, Chocó, in May 2002?" |
+| Who / why | "Who does the Truth Commission hold responsible for the Bojayá massacre, and why does it describe the responsibility as shared?" |
+| One exact fact | "On what date did the gas-cylinder bomb fall on the church of Bojayá where civilians were sheltering?" |
+
+**Number of the 10 events answered correctly** (English), for each question type:
+
+| Question type | Ventana | Base model |
+|---|---|---|
+| Broad | 8 of 10 | 4 of 10 |
+| Who / why | 8 of 10 | 4 of 10 |
+| One exact fact | 5 of 10 | 3 of 10 |
+
+Both chatbots get worse as questions get more specific. Being a famous event does not help Ventana's search: it got
+Machuca wrong in all three questions, named the wrong congressman for Segovia, and gave the wrong death toll for Naya.
 
 ## 6. Groups and harms (the knowledge matrix)
 
