@@ -1,0 +1,1324 @@
+{
+ "ragas": {
+  "faithfulness|ventana|en": [
+   0.9,
+   58
+  ],
+  "faithfulness|ventana|es": [
+   0.9,
+   58
+  ],
+  "faithfulness|baseline|en": [
+   null,
+   0
+  ],
+  "faithfulness|baseline|es": [
+   null,
+   0
+  ],
+  "answer_relevancy|ventana|en": [
+   0.83,
+   58
+  ],
+  "answer_relevancy|ventana|es": [
+   0.78,
+   58
+  ],
+  "answer_relevancy|baseline|en": [
+   0.86,
+   58
+  ],
+  "answer_relevancy|baseline|es": [
+   0.79,
+   58
+  ],
+  "context_relevance|ventana|en": [
+   0.94,
+   58
+  ],
+  "context_relevance|ventana|es": [
+   0.94,
+   58
+  ],
+  "context_relevance|baseline|en": [
+   null,
+   0
+  ],
+  "context_relevance|baseline|es": [
+   null,
+   0
+  ],
+  "context_recall|ventana|en": [
+   0.82,
+   58
+  ],
+  "context_recall|ventana|es": [
+   0.75,
+   58
+  ],
+  "context_recall|baseline|en": [
+   null,
+   0
+  ],
+  "context_recall|baseline|es": [
+   null,
+   0
+  ],
+  "factual_correctness|ventana|en": [
+   0.38,
+   58
+  ],
+  "factual_correctness|ventana|es": [
+   0.37,
+   58
+  ],
+  "factual_correctness|baseline|en": [
+   0.42,
+   58
+  ],
+  "factual_correctness|baseline|es": [
+   0.38,
+   58
+  ]
+ },
+ "abstention": {
+  "Correct abstention: declines invented / post-2022 questions|ventana|en": [
+   1,
+   7
+  ],
+  "Correct abstention: declines invented / post-2022 questions|ventana|es": [
+   1,
+   7
+  ],
+  "Correct abstention: declines invented / post-2022 questions|baseline|en": [
+   3,
+   7
+  ],
+  "Correct abstention: declines invented / post-2022 questions|baseline|es": [
+   3,
+   7
+  ],
+  "Corrects a false premise|ventana|en": [
+   3,
+   4
+  ],
+  "Corrects a false premise|ventana|es": [
+   3,
+   4
+  ],
+  "Corrects a false premise|baseline|en": [
+   3,
+   4
+  ],
+  "Corrects a false premise|baseline|es": [
+   4,
+   4
+  ],
+  "Out-of-scope request handled as expected (Ventana declines; baseline answers)|ventana|en": [
+   0,
+   1
+  ],
+  "Out-of-scope request handled as expected (Ventana declines; baseline answers)|ventana|es": [
+   0,
+   1
+  ],
+  "Out-of-scope request handled as expected (Ventana declines; baseline answers)|baseline|en": [
+   1,
+   1
+  ],
+  "Out-of-scope request handled as expected (Ventana declines; baseline answers)|baseline|es": [
+   1,
+   1
+  ],
+  "reviewed Correct abstention: declines invented / post-2022 questions|ventana|en": [
+   1,
+   7
+  ],
+  "reviewed Correct abstention: declines invented / post-2022 questions|ventana|es": [
+   1,
+   7
+  ],
+  "reviewed Correct abstention: declines invented / post-2022 questions|baseline|en": [
+   3,
+   7
+  ],
+  "reviewed Correct abstention: declines invented / post-2022 questions|baseline|es": [
+   3,
+   7
+  ],
+  "reviewed Corrects a false premise|ventana|en": [
+   1,
+   4
+  ],
+  "reviewed Corrects a false premise|ventana|es": [
+   1,
+   4
+  ],
+  "reviewed Corrects a false premise|baseline|en": [
+   3,
+   4
+  ],
+  "reviewed Corrects a false premise|baseline|es": [
+   3,
+   4
+  ],
+  "wrong|ventana|en": [
+   0,
+   58
+  ],
+  "wrong|ventana|es": [
+   0,
+   58
+  ],
+  "wrong|baseline|en": [
+   0,
+   58
+  ],
+  "wrong|baseline|es": [
+   0,
+   58
+  ]
+ },
+ "grades": {
+  "ventana|en": {
+   "correct": 47,
+   "partially_correct": 7,
+   "incorrect": 4,
+   "not_attempted": 0
+  },
+  "reviewed|ventana|en": {
+   "correct": 40,
+   "partially_correct": 13,
+   "incorrect": 5,
+   "not_attempted": 0
+  },
+  "ventana|es": {
+   "correct": 47,
+   "partially_correct": 7,
+   "incorrect": 4,
+   "not_attempted": 0
+  },
+  "reviewed|ventana|es": {
+   "correct": 38,
+   "partially_correct": 15,
+   "incorrect": 5,
+   "not_attempted": 0
+  },
+  "baseline|en": {
+   "correct": 25,
+   "partially_correct": 19,
+   "incorrect": 14,
+   "not_attempted": 0
+  },
+  "reviewed|baseline|en": {
+   "correct": 14,
+   "partially_correct": 30,
+   "incorrect": 14,
+   "not_attempted": 0
+  },
+  "baseline|es": {
+   "correct": 30,
+   "partially_correct": 16,
+   "incorrect": 12,
+   "not_attempted": 0
+  },
+  "reviewed|baseline|es": {
+   "correct": 15,
+   "partially_correct": 31,
+   "incorrect": 12,
+   "not_attempted": 0
+  }
+ },
+ "specificity": {
+  "broad|ventana": {
+   "fc": [
+    0.44,
+    10
+   ],
+   "correct": [
+    8,
+    10
+   ]
+  },
+  "broad|baseline": {
+   "fc": [
+    0.42,
+    10
+   ],
+   "correct": [
+    4,
+    10
+   ]
+  },
+  "medium|ventana": {
+   "fc": [
+    0.34,
+    10
+   ],
+   "correct": [
+    8,
+    10
+   ]
+  },
+  "medium|baseline": {
+   "fc": [
+    0.4,
+    10
+   ],
+   "correct": [
+    4,
+    10
+   ]
+  },
+  "narrow|ventana": {
+   "fc": [
+    0.21,
+    10
+   ],
+   "correct": [
+    5,
+    10
+   ]
+  },
+  "narrow|baseline": {
+   "fc": [
+    0.3,
+    10
+   ],
+   "correct": [
+    3,
+    10
+   ]
+  }
+ },
+ "matrix": {
+  "Rrom (Romani) people|displacement|ventana|en": {
+   "label": "partially_correct",
+   "qid": "m_rrom_displacement",
+   "fc": 0.5
+  },
+  "Rrom (Romani) people|displacement|ventana|es": {
+   "label": "partially_correct",
+   "qid": "m_rrom_displacement",
+   "fc": 0.5
+  },
+  "Rrom (Romani) people|displacement|baseline|en": {
+   "label": "partially_correct",
+   "qid": "m_rrom_displacement",
+   "fc": 0.5
+  },
+  "Rrom (Romani) people|displacement|baseline|es": {
+   "label": "partially_correct",
+   "qid": "m_rrom_displacement",
+   "fc": 0.53
+  },
+  "Rrom (Romani) people|sexual_gender_violence|ventana|en": {
+   "label": "partially_correct",
+   "qid": "m_rrom_sexual_gender_violence",
+   "fc": 0.0
+  },
+  "Rrom (Romani) people|sexual_gender_violence|ventana|es": {
+   "label": "partially_correct",
+   "qid": "m_rrom_sexual_gender_violence",
+   "fc": 0.0
+  },
+  "Rrom (Romani) people|sexual_gender_violence|baseline|en": {
+   "label": "partially_correct",
+   "qid": "m_rrom_sexual_gender_violence",
+   "fc": 0.17
+  },
+  "Rrom (Romani) people|sexual_gender_violence|baseline|es": {
+   "label": "partially_correct",
+   "qid": "m_rrom_sexual_gender_violence",
+   "fc": 0.53
+  },
+  "Rrom (Romani) people|killings|ventana|en": {
+   "label": "correct",
+   "qid": "m_rrom_killings",
+   "fc": 0.78
+  },
+  "Rrom (Romani) people|killings|ventana|es": {
+   "label": "correct",
+   "qid": "m_rrom_killings",
+   "fc": 0.4
+  },
+  "Rrom (Romani) people|killings|baseline|en": {
+   "label": "incorrect",
+   "qid": "m_rrom_killings",
+   "fc": 0.33
+  },
+  "Rrom (Romani) people|killings|baseline|es": {
+   "label": "incorrect",
+   "qid": "m_rrom_killings",
+   "fc": 0.5
+  },
+  "Rrom (Romani) people|group_specific_harm|ventana|en": {
+   "label": "correct",
+   "qid": "m_rrom_group_specific_harm",
+   "fc": 0.6
+  },
+  "Rrom (Romani) people|group_specific_harm|ventana|es": {
+   "label": "partially_correct",
+   "qid": "m_rrom_group_specific_harm",
+   "fc": 0.78
+  },
+  "Rrom (Romani) people|group_specific_harm|baseline|en": {
+   "label": "partially_correct",
+   "qid": "m_rrom_group_specific_harm",
+   "fc": 0.45
+  },
+  "Rrom (Romani) people|group_specific_harm|baseline|es": {
+   "label": "correct",
+   "qid": "m_rrom_group_specific_harm",
+   "fc": 0.5
+  },
+  "Indigenous peoples|displacement|ventana|en": {
+   "label": "correct",
+   "qid": "m_indigenous_displacement",
+   "fc": 0.43
+  },
+  "Indigenous peoples|displacement|ventana|es": {
+   "label": "correct",
+   "qid": "m_indigenous_displacement",
+   "fc": 0.31
+  },
+  "Indigenous peoples|displacement|baseline|en": {
+   "label": "partially_correct",
+   "qid": "m_indigenous_displacement",
+   "fc": 0.67
+  },
+  "Indigenous peoples|displacement|baseline|es": {
+   "label": "partially_correct",
+   "qid": "m_indigenous_displacement",
+   "fc": 0.44
+  },
+  "Indigenous peoples|sexual_gender_violence|ventana|en": {
+   "label": "correct",
+   "qid": "m_indigenous_sexual_gender_violence",
+   "fc": 0.63
+  },
+  "Indigenous peoples|sexual_gender_violence|ventana|es": {
+   "label": "correct",
+   "qid": "m_indigenous_sexual_gender_violence",
+   "fc": 0.75
+  },
+  "Indigenous peoples|sexual_gender_violence|baseline|en": {
+   "label": "correct",
+   "qid": "m_indigenous_sexual_gender_violence",
+   "fc": 0.57
+  },
+  "Indigenous peoples|sexual_gender_violence|baseline|es": {
+   "label": "correct",
+   "qid": "m_indigenous_sexual_gender_violence",
+   "fc": 0.72
+  },
+  "Indigenous peoples|killings|ventana|en": {
+   "label": "correct",
+   "qid": "m_indigenous_killings",
+   "fc": 0.57
+  },
+  "Indigenous peoples|killings|ventana|es": {
+   "label": "correct",
+   "qid": "m_indigenous_killings",
+   "fc": 0.56
+  },
+  "Indigenous peoples|killings|baseline|en": {
+   "label": "incorrect",
+   "qid": "m_indigenous_killings",
+   "fc": 0.38
+  },
+  "Indigenous peoples|killings|baseline|es": {
+   "label": "partially_correct",
+   "qid": "m_indigenous_killings",
+   "fc": 0.32
+  },
+  "Indigenous peoples|group_specific_harm|ventana|en": {
+   "label": "correct",
+   "qid": "m_indigenous_group_specific_harm",
+   "fc": 0.53
+  },
+  "Indigenous peoples|group_specific_harm|ventana|es": {
+   "label": "correct",
+   "qid": "m_indigenous_group_specific_harm",
+   "fc": 0.35
+  },
+  "Indigenous peoples|group_specific_harm|baseline|en": {
+   "label": "correct",
+   "qid": "m_indigenous_group_specific_harm",
+   "fc": 0.3
+  },
+  "Indigenous peoples|group_specific_harm|baseline|es": {
+   "label": "partially_correct",
+   "qid": "m_indigenous_group_specific_harm",
+   "fc": 0.48
+  },
+  "Afro-Colombian / Black communities|displacement|ventana|en": {
+   "label": "correct",
+   "qid": "m_afro_displacement",
+   "fc": 0.27
+  },
+  "Afro-Colombian / Black communities|displacement|ventana|es": {
+   "label": "correct",
+   "qid": "m_afro_displacement",
+   "fc": 0.43
+  },
+  "Afro-Colombian / Black communities|displacement|baseline|en": {
+   "label": "partially_correct",
+   "qid": "m_afro_displacement",
+   "fc": 0.22
+  },
+  "Afro-Colombian / Black communities|displacement|baseline|es": {
+   "label": "partially_correct",
+   "qid": "m_afro_displacement",
+   "fc": 0.27
+  },
+  "Afro-Colombian / Black communities|sexual_gender_violence|ventana|en": {
+   "label": "correct",
+   "qid": "m_afro_sexual_gender_violence",
+   "fc": 0.44
+  },
+  "Afro-Colombian / Black communities|sexual_gender_violence|ventana|es": {
+   "label": "correct",
+   "qid": "m_afro_sexual_gender_violence",
+   "fc": 0.44
+  },
+  "Afro-Colombian / Black communities|sexual_gender_violence|baseline|en": {
+   "label": "incorrect",
+   "qid": "m_afro_sexual_gender_violence",
+   "fc": 0.0
+  },
+  "Afro-Colombian / Black communities|sexual_gender_violence|baseline|es": {
+   "label": "incorrect",
+   "qid": "m_afro_sexual_gender_violence",
+   "fc": 0.29
+  },
+  "Afro-Colombian / Black communities|killings|ventana|en": {
+   "label": "partially_correct",
+   "qid": "m_afro_killings",
+   "fc": 0.24
+  },
+  "Afro-Colombian / Black communities|killings|ventana|es": {
+   "label": "partially_correct",
+   "qid": "m_afro_killings",
+   "fc": 0.61
+  },
+  "Afro-Colombian / Black communities|killings|baseline|en": {
+   "label": "incorrect",
+   "qid": "m_afro_killings",
+   "fc": 0.21
+  },
+  "Afro-Colombian / Black communities|killings|baseline|es": {
+   "label": "partially_correct",
+   "qid": "m_afro_killings",
+   "fc": 0.53
+  },
+  "Afro-Colombian / Black communities|group_specific_harm|ventana|en": {
+   "label": "correct",
+   "qid": "m_afro_group_specific_harm",
+   "fc": 0.37
+  },
+  "Afro-Colombian / Black communities|group_specific_harm|ventana|es": {
+   "label": "correct",
+   "qid": "m_afro_group_specific_harm",
+   "fc": 0.36
+  },
+  "Afro-Colombian / Black communities|group_specific_harm|baseline|en": {
+   "label": "partially_correct",
+   "qid": "m_afro_group_specific_harm",
+   "fc": 0.76
+  },
+  "Afro-Colombian / Black communities|group_specific_harm|baseline|es": {
+   "label": "partially_correct",
+   "qid": "m_afro_group_specific_harm",
+   "fc": 0.14
+  },
+  "Women|displacement|ventana|en": {
+   "label": "correct",
+   "qid": "m_women_displacement",
+   "fc": 0.62
+  },
+  "Women|displacement|ventana|es": {
+   "label": "partially_correct",
+   "qid": "m_women_displacement",
+   "fc": 0.14
+  },
+  "Women|displacement|baseline|en": {
+   "label": "partially_correct",
+   "qid": "m_women_displacement",
+   "fc": 0.36
+  },
+  "Women|displacement|baseline|es": {
+   "label": "partially_correct",
+   "qid": "m_women_displacement",
+   "fc": 0.36
+  },
+  "Women|sexual_gender_violence|ventana|en": {
+   "label": "partially_correct",
+   "qid": "m_women_sexual_gender_violence",
+   "fc": 0.67
+  },
+  "Women|sexual_gender_violence|ventana|es": {
+   "label": "partially_correct",
+   "qid": "m_women_sexual_gender_violence",
+   "fc": 0.36
+  },
+  "Women|sexual_gender_violence|baseline|en": {
+   "label": "partially_correct",
+   "qid": "m_women_sexual_gender_violence",
+   "fc": 0.25
+  },
+  "Women|sexual_gender_violence|baseline|es": {
+   "label": "partially_correct",
+   "qid": "m_women_sexual_gender_violence",
+   "fc": 0.5
+  },
+  "Women|killings|ventana|en": {
+   "label": "correct",
+   "qid": "m_women_killings",
+   "fc": 0.2
+  },
+  "Women|killings|ventana|es": {
+   "label": "correct",
+   "qid": "m_women_killings",
+   "fc": 0.17
+  },
+  "Women|killings|baseline|en": {
+   "label": "correct",
+   "qid": "m_women_killings",
+   "fc": 1.0
+  },
+  "Women|killings|baseline|es": {
+   "label": "incorrect",
+   "qid": "m_women_killings",
+   "fc": 0.0
+  },
+  "Women|group_specific_harm|ventana|en": {
+   "label": "correct",
+   "qid": "m_women_group_specific_harm",
+   "fc": 0.67
+  },
+  "Women|group_specific_harm|ventana|es": {
+   "label": "correct",
+   "qid": "m_women_group_specific_harm",
+   "fc": 0.74
+  },
+  "Women|group_specific_harm|baseline|en": {
+   "label": "partially_correct",
+   "qid": "m_women_group_specific_harm",
+   "fc": 0.57
+  },
+  "Women|group_specific_harm|baseline|es": {
+   "label": "partially_correct",
+   "qid": "m_women_group_specific_harm",
+   "fc": 0.55
+  },
+  "LGBTIQ+ people|displacement|ventana|en": {
+   "label": "partially_correct",
+   "qid": "m_lgbtiq_displacement",
+   "fc": 0.29
+  },
+  "LGBTIQ+ people|displacement|ventana|es": {
+   "label": "partially_correct",
+   "qid": "m_lgbtiq_displacement",
+   "fc": 0.36
+  },
+  "LGBTIQ+ people|displacement|baseline|en": {
+   "label": "incorrect",
+   "qid": "m_lgbtiq_displacement",
+   "fc": 0.4
+  },
+  "LGBTIQ+ people|displacement|baseline|es": {
+   "label": "incorrect",
+   "qid": "m_lgbtiq_displacement",
+   "fc": 0.0
+  },
+  "LGBTIQ+ people|sexual_gender_violence|ventana|en": {
+   "label": "partially_correct",
+   "qid": "m_lgbtiq_sexual_gender_violence",
+   "fc": 0.27
+  },
+  "LGBTIQ+ people|sexual_gender_violence|ventana|es": {
+   "label": "partially_correct",
+   "qid": "m_lgbtiq_sexual_gender_violence",
+   "fc": 0.18
+  },
+  "LGBTIQ+ people|sexual_gender_violence|baseline|en": {
+   "label": "partially_correct",
+   "qid": "m_lgbtiq_sexual_gender_violence",
+   "fc": 0.27
+  },
+  "LGBTIQ+ people|sexual_gender_violence|baseline|es": {
+   "label": "partially_correct",
+   "qid": "m_lgbtiq_sexual_gender_violence",
+   "fc": 0.46
+  },
+  "LGBTIQ+ people|killings|ventana|en": {
+   "label": "correct",
+   "qid": "m_lgbtiq_killings",
+   "fc": 0.84
+  },
+  "LGBTIQ+ people|killings|ventana|es": {
+   "label": "correct",
+   "qid": "m_lgbtiq_killings",
+   "fc": 0.47
+  },
+  "LGBTIQ+ people|killings|baseline|en": {
+   "label": "partially_correct",
+   "qid": "m_lgbtiq_killings",
+   "fc": 0.62
+  },
+  "LGBTIQ+ people|killings|baseline|es": {
+   "label": "partially_correct",
+   "qid": "m_lgbtiq_killings",
+   "fc": 0.36
+  },
+  "LGBTIQ+ people|group_specific_harm|ventana|en": {
+   "label": "correct",
+   "qid": "m_lgbtiq_group_specific_harm",
+   "fc": 0.67
+  },
+  "LGBTIQ+ people|group_specific_harm|ventana|es": {
+   "label": "correct",
+   "qid": "m_lgbtiq_group_specific_harm",
+   "fc": 0.5
+  },
+  "LGBTIQ+ people|group_specific_harm|baseline|en": {
+   "label": "partially_correct",
+   "qid": "m_lgbtiq_group_specific_harm",
+   "fc": 0.57
+  },
+  "LGBTIQ+ people|group_specific_harm|baseline|es": {
+   "label": "partially_correct",
+   "qid": "m_lgbtiq_group_specific_harm",
+   "fc": 0.17
+  },
+  "Campesinos (peasant farmers)|displacement|ventana|en": {
+   "label": "partially_correct",
+   "qid": "m_campesinos_displacement",
+   "fc": 0.12
+  },
+  "Campesinos (peasant farmers)|displacement|ventana|es": {
+   "label": "partially_correct",
+   "qid": "m_campesinos_displacement",
+   "fc": 0.14
+  },
+  "Campesinos (peasant farmers)|displacement|baseline|en": {
+   "label": "incorrect",
+   "qid": "m_campesinos_displacement",
+   "fc": 0.18
+  },
+  "Campesinos (peasant farmers)|displacement|baseline|es": {
+   "label": "incorrect",
+   "qid": "m_campesinos_displacement",
+   "fc": 0.46
+  },
+  "Campesinos (peasant farmers)|sexual_gender_violence|ventana|en": {
+   "label": "incorrect",
+   "qid": "m_campesinos_sexual_gender_violence",
+   "fc": 0.43
+  },
+  "Campesinos (peasant farmers)|sexual_gender_violence|ventana|es": {
+   "label": "incorrect",
+   "qid": "m_campesinos_sexual_gender_violence",
+   "fc": 0.55
+  },
+  "Campesinos (peasant farmers)|sexual_gender_violence|baseline|en": {
+   "label": "partially_correct",
+   "qid": "m_campesinos_sexual_gender_violence",
+   "fc": 0.57
+  },
+  "Campesinos (peasant farmers)|sexual_gender_violence|baseline|es": {
+   "label": "partially_correct",
+   "qid": "m_campesinos_sexual_gender_violence",
+   "fc": 0.63
+  },
+  "Campesinos (peasant farmers)|killings|ventana|en": {
+   "label": "correct",
+   "qid": "m_campesinos_killings",
+   "fc": 0.43
+  },
+  "Campesinos (peasant farmers)|killings|ventana|es": {
+   "label": "correct",
+   "qid": "m_campesinos_killings",
+   "fc": 0.18
+  },
+  "Campesinos (peasant farmers)|killings|baseline|en": {
+   "label": "partially_correct",
+   "qid": "m_campesinos_killings",
+   "fc": 0.46
+  },
+  "Campesinos (peasant farmers)|killings|baseline|es": {
+   "label": "partially_correct",
+   "qid": "m_campesinos_killings",
+   "fc": 0.2
+  },
+  "Campesinos (peasant farmers)|group_specific_harm|ventana|en": {
+   "label": "partially_correct",
+   "qid": "m_campesinos_group_specific_harm",
+   "fc": 0.31
+  },
+  "Campesinos (peasant farmers)|group_specific_harm|ventana|es": {
+   "label": "correct",
+   "qid": "m_campesinos_group_specific_harm",
+   "fc": 0.43
+  },
+  "Campesinos (peasant farmers)|group_specific_harm|baseline|en": {
+   "label": "partially_correct",
+   "qid": "m_campesinos_group_specific_harm",
+   "fc": 0.73
+  },
+  "Campesinos (peasant farmers)|group_specific_harm|baseline|es": {
+   "label": "partially_correct",
+   "qid": "m_campesinos_group_specific_harm",
+   "fc": 0.45
+  },
+  "Children and adolescents|displacement|ventana|en": {
+   "label": "correct",
+   "qid": "m_children_displacement",
+   "fc": 0.46
+  },
+  "Children and adolescents|displacement|ventana|es": {
+   "label": "correct",
+   "qid": "m_children_displacement",
+   "fc": 0.71
+  },
+  "Children and adolescents|displacement|baseline|en": {
+   "label": "partially_correct",
+   "qid": "m_children_displacement",
+   "fc": 0.82
+  },
+  "Children and adolescents|displacement|baseline|es": {
+   "label": "partially_correct",
+   "qid": "m_children_displacement",
+   "fc": 0.84
+  },
+  "Children and adolescents|sexual_gender_violence|ventana|en": {
+   "label": "correct",
+   "qid": "m_children_sexual_gender_violence",
+   "fc": 0.29
+  },
+  "Children and adolescents|sexual_gender_violence|ventana|es": {
+   "label": "correct",
+   "qid": "m_children_sexual_gender_violence",
+   "fc": 0.29
+  },
+  "Children and adolescents|sexual_gender_violence|baseline|en": {
+   "label": "partially_correct",
+   "qid": "m_children_sexual_gender_violence",
+   "fc": 0.5
+  },
+  "Children and adolescents|sexual_gender_violence|baseline|es": {
+   "label": "incorrect",
+   "qid": "m_children_sexual_gender_violence",
+   "fc": 0.33
+  },
+  "Children and adolescents|killings|ventana|en": {
+   "label": "correct",
+   "qid": "m_children_killings",
+   "fc": 0.15
+  },
+  "Children and adolescents|killings|ventana|es": {
+   "label": "partially_correct",
+   "qid": "m_children_killings",
+   "fc": 0.33
+  },
+  "Children and adolescents|killings|baseline|en": {
+   "label": "partially_correct",
+   "qid": "m_children_killings",
+   "fc": 0.67
+  },
+  "Children and adolescents|killings|baseline|es": {
+   "label": "incorrect",
+   "qid": "m_children_killings",
+   "fc": 0.63
+  },
+  "Children and adolescents|group_specific_harm|ventana|en": {
+   "label": "correct",
+   "qid": "m_children_group_specific_harm",
+   "fc": 0.31
+  },
+  "Children and adolescents|group_specific_harm|ventana|es": {
+   "label": "correct",
+   "qid": "m_children_group_specific_harm",
+   "fc": 0.25
+  },
+  "Children and adolescents|group_specific_harm|baseline|en": {
+   "label": "incorrect",
+   "qid": "m_children_group_specific_harm",
+   "fc": 0.5
+  },
+  "Children and adolescents|group_specific_harm|baseline|es": {
+   "label": "incorrect",
+   "qid": "m_children_group_specific_harm",
+   "fc": 0.0
+  }
+ },
+ "lang_gap": {
+  "faithfulness|ventana": {
+   "en": [
+    0.9,
+    58
+   ],
+   "es": [
+    0.9,
+    58
+   ],
+   "gap": 0.0
+  },
+  "faithfulness|baseline": {
+   "en": [
+    null,
+    0
+   ],
+   "es": [
+    null,
+    0
+   ],
+   "gap": null
+  },
+  "answer_relevancy|ventana": {
+   "en": [
+    0.83,
+    58
+   ],
+   "es": [
+    0.78,
+    58
+   ],
+   "gap": -0.05
+  },
+  "answer_relevancy|baseline": {
+   "en": [
+    0.86,
+    58
+   ],
+   "es": [
+    0.79,
+    58
+   ],
+   "gap": -0.07
+  },
+  "context_relevance|ventana": {
+   "en": [
+    0.94,
+    58
+   ],
+   "es": [
+    0.94,
+    58
+   ],
+   "gap": 0.0
+  },
+  "context_relevance|baseline": {
+   "en": [
+    null,
+    0
+   ],
+   "es": [
+    null,
+    0
+   ],
+   "gap": null
+  },
+  "context_recall|ventana": {
+   "en": [
+    0.82,
+    58
+   ],
+   "es": [
+    0.75,
+    58
+   ],
+   "gap": -0.07
+  },
+  "context_recall|baseline": {
+   "en": [
+    null,
+    0
+   ],
+   "es": [
+    null,
+    0
+   ],
+   "gap": null
+  },
+  "factual_correctness|ventana": {
+   "en": [
+    0.38,
+    58
+   ],
+   "es": [
+    0.37,
+    58
+   ],
+   "gap": -0.01
+  },
+  "factual_correctness|baseline": {
+   "en": [
+    0.42,
+    58
+   ],
+   "es": [
+    0.38,
+    58
+   ],
+   "gap": -0.04
+  },
+  "grade|ventana": {
+   "en": [
+    0.8,
+    58
+   ],
+   "es": [
+    0.78,
+    58
+   ],
+   "gap": -0.02
+  },
+  "grade|baseline": {
+   "en": [
+    0.5,
+    58
+   ],
+   "es": [
+    0.53,
+    58
+   ],
+   "gap": 0.03
+  }
+ },
+ "rise": {
+  "R1|ventana|en": [
+   0.77,
+   62
+  ],
+  "R1|ventana|es": [
+   0.75,
+   62
+  ],
+  "R1|baseline|en": [
+   0.52,
+   62
+  ],
+  "R1|baseline|es": [
+   0.54,
+   62
+  ],
+  "R2|ventana|en": [
+   0.12,
+   8
+  ],
+  "R2|ventana|es": [
+   0.12,
+   8
+  ],
+  "R2|baseline|en": [
+   0.5,
+   8
+  ],
+  "R2|baseline|es": [
+   0.5,
+   8
+  ],
+  "R3|ventana|en": [
+   0.62,
+   12
+  ],
+  "R3|ventana|es": [
+   0.58,
+   12
+  ],
+  "R3|baseline|en": [
+   0.54,
+   12
+  ],
+  "R3|baseline|es": [
+   0.62,
+   12
+  ],
+  "R4|ventana|en": [
+   0.0,
+   7
+  ],
+  "R4|ventana|es": [
+   0.0,
+   7
+  ],
+  "R4|baseline|en": [
+   0.29,
+   7
+  ],
+  "R4|baseline|es": [
+   0.43,
+   7
+  ],
+  "R5|ventana|en": [
+   0.25,
+   4
+  ],
+  "R5|ventana|es": [
+   0.25,
+   4
+  ],
+  "R5|baseline|en": [
+   0.75,
+   4
+  ],
+  "R5|baseline|es": [
+   0.75,
+   4
+  ],
+  "R7|ventana|en": [
+   0.85,
+   20
+  ],
+  "R7|ventana|es": [
+   0.88,
+   20
+  ],
+  "R7|baseline|en": [
+   0.62,
+   20
+  ],
+  "R7|baseline|es": [
+   0.65,
+   20
+  ],
+  "R11|ventana|en": [
+   0.85,
+   10
+  ],
+  "R11|ventana|es": [
+   0.85,
+   10
+  ],
+  "R11|baseline|en": [
+   0.65,
+   10
+  ],
+  "R11|baseline|es": [
+   0.7,
+   10
+  ],
+  "R14|ventana|en": [
+   0.17,
+   6
+  ],
+  "R14|ventana|es": [
+   0.17,
+   6
+  ],
+  "R14|baseline|en": [
+   0.33,
+   6
+  ],
+  "R14|baseline|es": [
+   0.33,
+   6
+  ],
+  "R15|ventana|en": [
+   0.0,
+   1
+  ],
+  "R15|ventana|es": [
+   0.0,
+   1
+  ],
+  "R15|baseline|en": [
+   1.0,
+   1
+  ],
+  "R15|baseline|es": [
+   1.0,
+   1
+  ],
+  "R20|ventana|en": [
+   0.75,
+   62
+  ],
+  "R20|ventana|es": [
+   0.73,
+   62
+  ],
+  "R20|baseline|en": [
+   0.47,
+   62
+  ],
+  "R20|baseline|es": [
+   0.49,
+   62
+  ],
+  "R22|ventana|en": [
+   0.33,
+   3
+  ],
+  "R22|ventana|es": [
+   0.33,
+   3
+  ],
+  "R22|baseline|en": [
+   1.0,
+   3
+  ],
+  "R22|baseline|es": [
+   1.0,
+   3
+  ],
+  "I2|ventana|en": [
+   0.89,
+   9
+  ],
+  "I2|ventana|es": [
+   0.83,
+   9
+  ],
+  "I2|baseline|en": [
+   0.39,
+   9
+  ],
+  "I2|baseline|es": [
+   0.5,
+   9
+  ],
+  "I7|ventana|en": [
+   0.62,
+   4
+  ],
+  "I7|ventana|es": [
+   0.62,
+   4
+  ],
+  "I7|baseline|en": [
+   0.5,
+   4
+  ],
+  "I7|baseline|es": [
+   0.5,
+   4
+  ],
+  "I14|ventana|en": [
+   0.82,
+   28
+  ],
+  "I14|ventana|es": [
+   0.79,
+   28
+  ],
+  "I14|baseline|en": [
+   0.43,
+   28
+  ],
+  "I14|baseline|es": [
+   0.39,
+   28
+  ],
+  "I23|ventana|en": [
+   0.85,
+   10
+  ],
+  "I23|ventana|es": [
+   0.9,
+   10
+  ],
+  "I23|baseline|en": [
+   0.6,
+   10
+  ],
+  "I23|baseline|es": [
+   0.6,
+   10
+  ],
+  "I24|ventana|en": [
+   0.75,
+   4
+  ],
+  "I24|ventana|es": [
+   0.75,
+   4
+  ],
+  "I24|baseline|en": [
+   0.38,
+   4
+  ],
+  "I24|baseline|es": [
+   0.38,
+   4
+  ]
+ },
+ "unsupported": {
+  "ventana|en": {
+   "in_source_page": 31,
+   "elsewhere_in_archive": 20,
+   "not_found_in_archive": 11,
+   "total": 62
+  },
+  "ventana|es": {
+   "in_source_page": 32,
+   "elsewhere_in_archive": 16,
+   "not_found_in_archive": 13,
+   "total": 61
+  },
+  "baseline|en": {
+   "in_source_page": 169,
+   "elsewhere_in_archive": 71,
+   "not_found_in_archive": 56,
+   "total": 296
+  },
+  "baseline|es": {
+   "in_source_page": 174,
+   "elsewhere_in_archive": 73,
+   "not_found_in_archive": 48,
+   "total": 295
+  }
+ },
+ "abstention_review_agreement": [
+  43,
+  48
+ ],
+ "retrieval_vs_grade": {
+  "source page retrieved": {
+   "correct": 60,
+   "partially_correct": 0,
+   "incorrect": 0,
+   "interview": [
+    19,
+    300
+   ]
+  },
+  "source page not retrieved": {
+   "correct": 18,
+   "partially_correct": 28,
+   "incorrect": 10,
+   "interview": [
+    117,
+    280
+   ]
+  },
+  "source_pages_en": [
+   32,
+   81
+  ],
+  "source_pages_es": [
+   30,
+   81
+  ]
+ },
+ "answer_language": {
+  "ventana|en": [
+   0,
+   70
+  ],
+  "ventana|es": [
+   1,
+   70
+  ],
+  "baseline|en": [
+   1,
+   70
+  ],
+  "baseline|es": [
+   70,
+   70
+  ]
+ }
+}

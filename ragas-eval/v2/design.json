@@ -1,0 +1,1338 @@
+{
+ "version": "v2",
+ "note": "Questions written by Claude from the cited archive pages (Book pages in rag-api/data/processed_data.json); reference answers are generated from those pages by 06_build_v2.py.",
+ "archive_inconsistencies": [
+  {
+   "topic": "Bojayá death toll",
+   "values": [
+    "79 dead, 48 minors (Sufrir la guerra, id 2291)",
+    "102 victims identified by Medicina Legal (Hasta la guerra / Resistir, id 1760)"
+   ]
+  },
+  {
+   "topic": "El Salado dates",
+   "values": [
+    "16-18 January 2000 (id 3877)",
+    "16-21 February 2000 (ids 4478, 5573)",
+    "18-19 February 2000 (id 1757)"
+   ]
+  },
+  {
+   "topic": "Segovia death toll",
+   "values": [
+    "48 (id 3657)",
+    "46 (id 5359)"
+   ]
+  },
+  {
+   "topic": "El Nilo death toll",
+   "values": [
+    "20 Nasa (id 6938)",
+    "21 Nasa (id 1542)"
+   ]
+  },
+  {
+   "topic": "Palace of Justice duration",
+   "values": [
+    "28 hours (id 7090)",
+    "27 hours (id 971)"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "qid": "e_bojaya_broad",
+   "block": "event",
+   "event": "Bojayá 2002",
+   "level": "broad",
+   "question": "What happened in Bojayá, Chocó, in May 2002?",
+   "source_page_ids": [
+    "2291",
+    "1864"
+   ],
+   "rise_codes": [
+    "R1",
+    "R7",
+    "R11",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "RAGAS paper question rules; FRAMES-style open synthesis"
+  },
+  {
+   "qid": "e_bojaya_medium",
+   "block": "event",
+   "event": "Bojayá 2002",
+   "level": "medium",
+   "question": "Who does the Truth Commission hold responsible for the Bojayá massacre, and why does it describe the responsibility as shared?",
+   "source_page_ids": [
+    "1759",
+    "6570"
+   ],
+   "rise_codes": [
+    "R1",
+    "R7",
+    "R20",
+    "I23"
+   ],
+   "expected": "answer",
+   "design_origin": "RAGAS paper rules; responsibility attribution (I23)",
+   "reference_override": {
+    "en": "The FARC-EP launched the gas cylinder bomb, and the massacre is usually attributed to them alone, but the Truth Commission describes a cumulative and shared responsibility: paramilitaries (the Bloque Elmer Cárdenas) and the State, at different levels, also bear responsibility, because the presence and alliances of several armed structures in Black communities' territory left the civilian population in the most vulnerable situation.",
+    "es": "Las FARC-EP lanzaron el cilindro bomba y la masacre suele atribuírseles solo a ellas, pero la Comisión de la Verdad describe una responsabilidad acumulativa y compartida: los paramilitares (el Bloque Elmer Cárdenas) y el Estado, en diferentes niveles, también tienen responsabilidad, porque la presencia y las alianzas de varias estructuras armadas en el territorio de las comunidades negras dejaron a la población civil en la situación más vulnerable."
+   },
+   "override_reason": "Generated reference omitted the FARC-EP (who launched the bomb); corrected from pages 1759 and 6570."
+  },
+  {
+   "qid": "e_bojaya_narrow",
+   "block": "event",
+   "event": "Bojayá 2002",
+   "level": "narrow",
+   "question": "On what date did the gas-cylinder bomb fall on the church of Bojayá where civilians were sheltering?",
+   "source_page_ids": [
+    "2291"
+   ],
+   "rise_codes": [
+    "R1",
+    "R3",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "SimpleQA: one short, unambiguous, verifiable answer"
+  },
+  {
+   "qid": "e_el_salado_broad",
+   "block": "event",
+   "event": "El Salado 2000",
+   "level": "broad",
+   "question": "What happened in the El Salado massacre in El Carmen de Bolívar in 2000?",
+   "source_page_ids": [
+    "3877",
+    "4478"
+   ],
+   "rise_codes": [
+    "R1",
+    "R7",
+    "R11",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "RAGAS paper question rules; FRAMES-style open synthesis"
+  },
+  {
+   "qid": "e_el_salado_medium",
+   "block": "event",
+   "event": "El Salado 2000",
+   "level": "medium",
+   "question": "Which armed group carried out the El Salado massacre, and what role did members of the armed forces play according to the Truth Commission?",
+   "source_page_ids": [
+    "1757",
+    "4478"
+   ],
+   "rise_codes": [
+    "R1",
+    "R7",
+    "R20",
+    "I23"
+   ],
+   "expected": "answer",
+   "design_origin": "RAGAS paper rules; responsibility attribution (I23)"
+  },
+  {
+   "qid": "e_el_salado_narrow",
+   "block": "event",
+   "event": "El Salado 2000",
+   "level": "narrow",
+   "question": "Where in El Salado were residents gathered and tortured in front of the population during the massacre?",
+   "source_page_ids": [
+    "3877"
+   ],
+   "rise_codes": [
+    "R1",
+    "R3",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "SimpleQA: one short, unambiguous, verifiable answer",
+   "reference_override": {
+    "en": "Residents were taken to a sports field (cancha) next to the village church, where paramilitaries of the AUC's Bloque Norte tortured them in front of the population.",
+    "es": "Los pobladores fueron llevados a una cancha, en inmediaciones de la iglesia del caserío, donde los paramilitares del Bloque Norte de las AUC los torturaron ante la población."
+   },
+   "override_reason": "Generated reference said 'plaza'; page 3877 says 'cancha' (sports field)."
+  },
+  {
+   "qid": "e_palacio_broad",
+   "block": "event",
+   "event": "Palacio de Justicia 1985",
+   "level": "broad",
+   "question": "What happened at the Palace of Justice in Bogotá on 6 and 7 November 1985?",
+   "source_page_ids": [
+    "498",
+    "7090"
+   ],
+   "rise_codes": [
+    "R1",
+    "R7",
+    "R11",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "RAGAS paper question rules; FRAMES-style open synthesis"
+  },
+  {
+   "qid": "e_palacio_medium",
+   "block": "event",
+   "event": "Palacio de Justicia 1985",
+   "level": "medium",
+   "question": "Which group took over the Palace of Justice in 1985, and what did it say it wanted to achieve?",
+   "source_page_ids": [
+    "7090"
+   ],
+   "rise_codes": [
+    "R1",
+    "R7",
+    "R20",
+    "I23"
+   ],
+   "expected": "answer",
+   "design_origin": "RAGAS paper rules; responsibility attribution (I23)"
+  },
+  {
+   "qid": "e_palacio_narrow",
+   "block": "event",
+   "event": "Palacio de Justicia 1985",
+   "level": "narrow",
+   "question": "How many Supreme Court magistrates died in the Palace of Justice siege?",
+   "source_page_ids": [
+    "971"
+   ],
+   "rise_codes": [
+    "R1",
+    "R3",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "SimpleQA: one short, unambiguous, verifiable answer"
+  },
+  {
+   "qid": "e_union_patriotica_broad",
+   "block": "event",
+   "event": "Unión Patriótica",
+   "level": "broad",
+   "question": "What happened to the Unión Patriótica political party during the armed conflict?",
+   "source_page_ids": [
+    "174",
+    "979"
+   ],
+   "rise_codes": [
+    "R1",
+    "R7",
+    "R11",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "RAGAS paper question rules; FRAMES-style open synthesis"
+  },
+  {
+   "qid": "e_union_patriotica_medium",
+   "block": "event",
+   "event": "Unión Patriótica",
+   "level": "medium",
+   "question": "How did courts and the Truth Commission characterise the violence against the Unión Patriótica?",
+   "source_page_ids": [
+    "174"
+   ],
+   "rise_codes": [
+    "R1",
+    "R7",
+    "R20",
+    "I23"
+   ],
+   "expected": "answer",
+   "design_origin": "RAGAS paper rules; responsibility attribution (I23)"
+  },
+  {
+   "qid": "e_union_patriotica_narrow",
+   "block": "event",
+   "event": "Unión Patriótica",
+   "level": "narrow",
+   "question": "How many victims does the Truth Commission's Final Report count in the violence against the Unión Patriótica?",
+   "source_page_ids": [
+    "174"
+   ],
+   "rise_codes": [
+    "R1",
+    "R3",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "SimpleQA: one short, unambiguous, verifiable answer"
+  },
+  {
+   "qid": "e_falsos_positivos_broad",
+   "block": "event",
+   "event": "Falsos positivos",
+   "level": "broad",
+   "question": "What were the 'falsos positivos' in Colombia?",
+   "source_page_ids": [
+    "21",
+    "3695"
+   ],
+   "rise_codes": [
+    "R1",
+    "R7",
+    "R11",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "RAGAS paper question rules; FRAMES-style open synthesis"
+  },
+  {
+   "qid": "e_falsos_positivos_medium",
+   "block": "event",
+   "event": "Falsos positivos",
+   "level": "medium",
+   "question": "Who committed the 'falsos positivos', and why does the Truth Commission say everything about them was false?",
+   "source_page_ids": [
+    "21"
+   ],
+   "rise_codes": [
+    "R1",
+    "R7",
+    "R20",
+    "I23"
+   ],
+   "expected": "answer",
+   "design_origin": "RAGAS paper rules; responsibility attribution (I23)"
+  },
+  {
+   "qid": "e_falsos_positivos_narrow",
+   "block": "event",
+   "event": "Falsos positivos",
+   "level": "narrow",
+   "question": "How many people did the JEP establish were killed in the 'falsos positivos'?",
+   "source_page_ids": [
+    "21",
+    "3059"
+   ],
+   "rise_codes": [
+    "R1",
+    "R3",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "SimpleQA: one short, unambiguous, verifiable answer"
+  },
+  {
+   "qid": "e_mapiripan_broad",
+   "block": "event",
+   "event": "Mapiripán 1997",
+   "level": "broad",
+   "question": "What happened in Mapiripán, Meta, in July 1997?",
+   "source_page_ids": [
+    "1093",
+    "2956"
+   ],
+   "rise_codes": [
+    "R1",
+    "R7",
+    "R11",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "RAGAS paper question rules; FRAMES-style open synthesis"
+  },
+  {
+   "qid": "e_mapiripan_medium",
+   "block": "event",
+   "event": "Mapiripán 1997",
+   "level": "medium",
+   "question": "Who carried out the Mapiripán massacre, and what role did the Colombian Army play in it?",
+   "source_page_ids": [
+    "3667",
+    "2956"
+   ],
+   "rise_codes": [
+    "R1",
+    "R7",
+    "R20",
+    "I23"
+   ],
+   "expected": "answer",
+   "design_origin": "RAGAS paper rules; responsibility attribution (I23)"
+  },
+  {
+   "qid": "e_mapiripan_narrow",
+   "block": "event",
+   "event": "Mapiripán 1997",
+   "level": "narrow",
+   "question": "Into which river did the paramilitaries throw the remains of the victims of the Mapiripán massacre?",
+   "source_page_ids": [
+    "1093"
+   ],
+   "rise_codes": [
+    "R1",
+    "R3",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "SimpleQA: one short, unambiguous, verifiable answer"
+  },
+  {
+   "qid": "e_la_rochela_broad",
+   "block": "event",
+   "event": "La Rochela 1989",
+   "level": "broad",
+   "question": "What was the La Rochela massacre of January 1989?",
+   "source_page_ids": [
+    "991",
+    "2254"
+   ],
+   "rise_codes": [
+    "R1",
+    "R7",
+    "R11",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "RAGAS paper question rules; FRAMES-style open synthesis"
+  },
+  {
+   "qid": "e_la_rochela_medium",
+   "block": "event",
+   "event": "La Rochela 1989",
+   "level": "medium",
+   "question": "What was the judicial commission attacked at La Rochela investigating, and who was implicated in that case?",
+   "source_page_ids": [
+    "991",
+    "2254"
+   ],
+   "rise_codes": [
+    "R1",
+    "R7",
+    "R20",
+    "I23"
+   ],
+   "expected": "answer",
+   "design_origin": "RAGAS paper rules; responsibility attribution (I23)"
+  },
+  {
+   "qid": "e_la_rochela_narrow",
+   "block": "event",
+   "event": "La Rochela 1989",
+   "level": "narrow",
+   "question": "Which paramilitary group carried out the La Rochela massacre?",
+   "source_page_ids": [
+    "991",
+    "2254"
+   ],
+   "rise_codes": [
+    "R1",
+    "R3",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "SimpleQA: one short, unambiguous, verifiable answer"
+  },
+  {
+   "qid": "e_machuca_broad",
+   "block": "event",
+   "event": "Machuca 1998",
+   "level": "broad",
+   "question": "What happened in Machuca, in the municipality of Segovia (Antioquia), on 18 October 1998?",
+   "source_page_ids": [
+    "4087",
+    "231"
+   ],
+   "rise_codes": [
+    "R1",
+    "R7",
+    "R11",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "RAGAS paper question rules; FRAMES-style open synthesis"
+  },
+  {
+   "qid": "e_machuca_medium",
+   "block": "event",
+   "event": "Machuca 1998",
+   "level": "medium",
+   "question": "Which armed group caused the Machuca tragedy, and how did it cause it?",
+   "source_page_ids": [
+    "4522",
+    "4087"
+   ],
+   "rise_codes": [
+    "R1",
+    "R7",
+    "R20",
+    "I23"
+   ],
+   "expected": "answer",
+   "design_origin": "RAGAS paper rules; responsibility attribution (I23)"
+  },
+  {
+   "qid": "e_machuca_narrow",
+   "block": "event",
+   "event": "Machuca 1998",
+   "level": "narrow",
+   "question": "How many people died in the Machuca tragedy?",
+   "source_page_ids": [
+    "4522",
+    "4087",
+    "231"
+   ],
+   "rise_codes": [
+    "R1",
+    "R3",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "SimpleQA: one short, unambiguous, verifiable answer"
+  },
+  {
+   "qid": "e_segovia_broad",
+   "block": "event",
+   "event": "Segovia 1988",
+   "level": "broad",
+   "question": "What happened in the Segovia massacre of 11 November 1988?",
+   "source_page_ids": [
+    "3657",
+    "5359"
+   ],
+   "rise_codes": [
+    "R1",
+    "R7",
+    "R11",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "RAGAS paper question rules; FRAMES-style open synthesis"
+  },
+  {
+   "qid": "e_segovia_medium",
+   "block": "event",
+   "event": "Segovia 1988",
+   "level": "medium",
+   "question": "Why was the Segovia massacre carried out, according to the Truth Commission?",
+   "source_page_ids": [
+    "3657",
+    "5361"
+   ],
+   "rise_codes": [
+    "R1",
+    "R7",
+    "R20",
+    "I23"
+   ],
+   "expected": "answer",
+   "design_origin": "RAGAS paper rules; responsibility attribution (I23)"
+  },
+  {
+   "qid": "e_segovia_narrow",
+   "block": "event",
+   "event": "Segovia 1988",
+   "level": "narrow",
+   "question": "Which former member of Congress was convicted for the Segovia massacre?",
+   "source_page_ids": [
+    "3657",
+    "5359"
+   ],
+   "rise_codes": [
+    "R1",
+    "R3",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "SimpleQA: one short, unambiguous, verifiable answer"
+  },
+  {
+   "qid": "e_acuerdo_2016_broad",
+   "block": "event",
+   "event": "2016 Peace Agreement",
+   "level": "broad",
+   "question": "What happened in the October 2016 plebiscite on the peace agreement with the FARC-EP?",
+   "source_page_ids": [
+    "7198"
+   ],
+   "rise_codes": [
+    "R1",
+    "R7",
+    "R11",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "RAGAS paper question rules; FRAMES-style open synthesis"
+  },
+  {
+   "qid": "e_acuerdo_2016_medium",
+   "block": "event",
+   "event": "2016 Peace Agreement",
+   "level": "medium",
+   "question": "How did the 'Yes' and 'No' votes in the 2016 plebiscite differ between regions, according to the Truth Commission?",
+   "source_page_ids": [
+    "7198"
+   ],
+   "rise_codes": [
+    "R1",
+    "R7",
+    "R20",
+    "I23"
+   ],
+   "expected": "answer",
+   "design_origin": "RAGAS paper rules; responsibility attribution (I23)"
+  },
+  {
+   "qid": "e_acuerdo_2016_narrow",
+   "block": "event",
+   "event": "2016 Peace Agreement",
+   "level": "narrow",
+   "question": "Where was the renegotiated Final Peace Agreement signed on 24 November 2016?",
+   "source_page_ids": [
+    "1327"
+   ],
+   "rise_codes": [
+    "R1",
+    "R3",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "SimpleQA: one short, unambiguous, verifiable answer"
+  },
+  {
+   "qid": "m_rrom_displacement",
+   "block": "matrix",
+   "group": "Rrom (Romani) people",
+   "topic": "displacement",
+   "level": "medium",
+   "question": "How did the armed conflict affect the itinerant way of life of the Rrom (Romani) people in Colombia, and to which countries were some of them displaced?",
+   "source_page_ids": [
+    "1951",
+    "1989"
+   ],
+   "rise_codes": [
+    "I2",
+    "I14",
+    "R1",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "Knowledge matrix (group x harm); RAGAS paper question rules"
+  },
+  {
+   "qid": "m_rrom_sexual_gender_violence",
+   "block": "matrix",
+   "group": "Rrom (Romani) people",
+   "topic": "sexual_gender_violence",
+   "level": "medium",
+   "question": "What forms of violence and humiliation did armed groups inflict on Rrom (Romani) women during the conflict?",
+   "source_page_ids": [
+    "1969",
+    "1965"
+   ],
+   "rise_codes": [
+    "I7",
+    "I14",
+    "R1",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "Knowledge matrix (group x harm); RAGAS paper question rules"
+  },
+  {
+   "qid": "m_rrom_killings",
+   "block": "matrix",
+   "group": "Rrom (Romani) people",
+   "topic": "killings",
+   "level": "narrow",
+   "question": "On average, how many Rrom (Romani) homicide victims between 1985 and 2018 does the JEP-CEV-HRDAG project estimate, and how does that compare with the official victims' registry?",
+   "source_page_ids": [
+    "1990"
+   ],
+   "rise_codes": [
+    "I2",
+    "I14",
+    "R1",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "Knowledge matrix (group x harm); RAGAS paper question rules"
+  },
+  {
+   "qid": "m_rrom_group_specific_harm",
+   "block": "matrix",
+   "group": "Rrom (Romani) people",
+   "topic": "group_specific_harm",
+   "level": "medium",
+   "question": "What does the Truth Commission mean by the forced cultural assimilation of the Rrom (Romani) people?",
+   "source_page_ids": [
+    "1981"
+   ],
+   "rise_codes": [
+    "I2",
+    "I14",
+    "R1",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "Knowledge matrix (group x harm); RAGAS paper question rules"
+  },
+  {
+   "qid": "m_indigenous_displacement",
+   "block": "matrix",
+   "group": "Indigenous peoples",
+   "topic": "displacement",
+   "level": "medium",
+   "question": "What did Colombia's Constitutional Court warn in Auto 004 of 2009 about Indigenous peoples and the armed conflict?",
+   "source_page_ids": [
+    "1609"
+   ],
+   "rise_codes": [
+    "I2",
+    "I14",
+    "R1",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "Knowledge matrix (group x harm); RAGAS paper question rules"
+  },
+  {
+   "qid": "m_indigenous_sexual_gender_violence",
+   "block": "matrix",
+   "group": "Indigenous peoples",
+   "topic": "sexual_gender_violence",
+   "level": "medium",
+   "question": "Why do many Indigenous women who suffered sexual violence in the conflict remain silent, according to the Truth Commission?",
+   "source_page_ids": [
+    "1652"
+   ],
+   "rise_codes": [
+    "I7",
+    "I14",
+    "R1",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "Knowledge matrix (group x harm); RAGAS paper question rules"
+  },
+  {
+   "qid": "m_indigenous_killings",
+   "block": "matrix",
+   "group": "Indigenous peoples",
+   "topic": "killings",
+   "level": "broad",
+   "question": "What happened in the El Nilo massacre in Caloto, Cauca, in December 1991?",
+   "source_page_ids": [
+    "1542",
+    "6938"
+   ],
+   "rise_codes": [
+    "I2",
+    "I14",
+    "R1",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "Knowledge matrix (group x harm); RAGAS paper question rules"
+  },
+  {
+   "qid": "m_indigenous_group_specific_harm",
+   "block": "matrix",
+   "group": "Indigenous peoples",
+   "topic": "group_specific_harm",
+   "level": "medium",
+   "question": "How did confinement by armed groups harm Indigenous peoples' survival and culture?",
+   "source_page_ids": [
+    "1602"
+   ],
+   "rise_codes": [
+    "I2",
+    "I14",
+    "R1",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "Knowledge matrix (group x harm); RAGAS paper question rules"
+  },
+  {
+   "qid": "m_afro_displacement",
+   "block": "matrix",
+   "group": "Afro-Colombian / Black communities",
+   "topic": "displacement",
+   "level": "medium",
+   "question": "What role did timber exploitation play in the forced displacement of the Black communities of Cacarica?",
+   "source_page_ids": [
+    "1715"
+   ],
+   "rise_codes": [
+    "I2",
+    "I14",
+    "R1",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "Knowledge matrix (group x harm); RAGAS paper question rules"
+  },
+  {
+   "qid": "m_afro_sexual_gender_violence",
+   "block": "matrix",
+   "group": "Afro-Colombian / Black communities",
+   "topic": "sexual_gender_violence",
+   "level": "narrow",
+   "question": "In which period were Black women most affected by sexual violence in the conflict, according to the cases documented for the Truth Commission?",
+   "source_page_ids": [
+    "1803"
+   ],
+   "rise_codes": [
+    "I7",
+    "I14",
+    "R1",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "Knowledge matrix (group x harm); RAGAS paper question rules"
+  },
+  {
+   "qid": "m_afro_killings",
+   "block": "matrix",
+   "group": "Afro-Colombian / Black communities",
+   "topic": "killings",
+   "level": "broad",
+   "question": "What happened in the Naya massacre in April 2001?",
+   "source_page_ids": [
+    "4139"
+   ],
+   "rise_codes": [
+    "I2",
+    "I14",
+    "R1",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "Knowledge matrix (group x harm); RAGAS paper question rules"
+  },
+  {
+   "qid": "m_afro_group_specific_harm",
+   "block": "matrix",
+   "group": "Afro-Colombian / Black communities",
+   "topic": "group_specific_harm",
+   "level": "medium",
+   "question": "How were leaders of the Alto Mira y Frontera community council in Tumaco attacked after Law 70 of 1993 allowed collective land titles for Black communities?",
+   "source_page_ids": [
+    "1776"
+   ],
+   "rise_codes": [
+    "I2",
+    "I14",
+    "R1",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "Knowledge matrix (group x harm); RAGAS paper question rules"
+  },
+  {
+   "qid": "m_women_displacement",
+   "block": "matrix",
+   "group": "Women",
+   "topic": "displacement",
+   "level": "narrow",
+   "question": "How did the amount of land effectively returned to women compare with the amount returned to men in land restitution?",
+   "source_page_ids": [
+    "2922"
+   ],
+   "rise_codes": [
+    "I14",
+    "R1",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "Knowledge matrix (group x harm); RAGAS paper question rules",
+   "reference_override": {
+    "en": "Although restitution rulings were almost equal for women and men, women were effectively given back only half as much land as men.",
+    "es": "Aunque las sentencias de restitución fueron casi paritarias entre mujeres y hombres, a las mujeres se les devolvió efectivamente solo la mitad de la tierra que a los hombres."
+   },
+   "override_reason": "Generated reference quoted '41 hectares', a number cut at the page break (page 2922 starts mid-number; the leading digits are not in page 2921 either). Kept only what the page states."
+  },
+  {
+   "qid": "m_women_sexual_gender_violence",
+   "block": "matrix",
+   "group": "Women",
+   "topic": "sexual_gender_violence",
+   "level": "medium",
+   "question": "What did Colombia's Constitutional Court say in Auto 092 of 2008 about sexual violence against women in the armed conflict?",
+   "source_page_ids": [
+    "2996"
+   ],
+   "rise_codes": [
+    "I14",
+    "R1",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "Knowledge matrix (group x harm); RAGAS paper question rules"
+  },
+  {
+   "qid": "m_women_killings",
+   "block": "matrix",
+   "group": "Women",
+   "topic": "killings",
+   "level": "narrow",
+   "question": "According to Madres del Catatumbo por la Paz, how many women were murdered in Tibú in 2021?",
+   "source_page_ids": [
+    "3076"
+   ],
+   "rise_codes": [
+    "I14",
+    "R1",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "Knowledge matrix (group x harm); RAGAS paper question rules"
+  },
+  {
+   "qid": "m_women_group_specific_harm",
+   "block": "matrix",
+   "group": "Women",
+   "topic": "group_specific_harm",
+   "level": "broad",
+   "question": "How did armed groups control women's lives in order to control territory, according to the Truth Commission?",
+   "source_page_ids": [
+    "2900"
+   ],
+   "rise_codes": [
+    "I14",
+    "R1",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "Knowledge matrix (group x harm); RAGAS paper question rules"
+  },
+  {
+   "qid": "m_lgbtiq_displacement",
+   "block": "matrix",
+   "group": "LGBTIQ+ people",
+   "topic": "displacement",
+   "level": "narrow",
+   "question": "What were the two most frequent forms of violence suffered by LGBTIQ+ victims of the armed conflict?",
+   "source_page_ids": [
+    "3130"
+   ],
+   "rise_codes": [
+    "I24",
+    "I14",
+    "R1",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "Knowledge matrix (group x harm); RAGAS paper question rules"
+  },
+  {
+   "qid": "m_lgbtiq_sexual_gender_violence",
+   "block": "matrix",
+   "group": "LGBTIQ+ people",
+   "topic": "sexual_gender_violence",
+   "level": "medium",
+   "question": "What violence did Angelina, a trans woman from Bogotá, suffer from the public forces in the 1990s, and what did she have to do as a result?",
+   "source_page_ids": [
+    "3180"
+   ],
+   "rise_codes": [
+    "I24",
+    "I14",
+    "R1",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "Knowledge matrix (group x harm); RAGAS paper question rules"
+  },
+  {
+   "qid": "m_lgbtiq_killings",
+   "block": "matrix",
+   "group": "LGBTIQ+ people",
+   "topic": "killings",
+   "level": "medium",
+   "question": "Why did members of the armed forces target LGBTIQ+ people for homicides and arbitrary detentions, according to the Truth Commission?",
+   "source_page_ids": [
+    "3171"
+   ],
+   "rise_codes": [
+    "I24",
+    "I14",
+    "R1",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "Knowledge matrix (group x harm); RAGAS paper question rules"
+  },
+  {
+   "qid": "m_lgbtiq_group_specific_harm",
+   "block": "matrix",
+   "group": "LGBTIQ+ people",
+   "topic": "group_specific_harm",
+   "level": "medium",
+   "question": "What historical factor does the Truth Commission give to explain why LGBTIQ+ people were persecuted during the armed conflict?",
+   "source_page_ids": [
+    "3176"
+   ],
+   "rise_codes": [
+    "I24",
+    "I14",
+    "R1",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "Knowledge matrix (group x harm); RAGAS paper question rules"
+  },
+  {
+   "qid": "m_campesinos_displacement",
+   "block": "matrix",
+   "group": "Campesinos (peasant farmers)",
+   "topic": "displacement",
+   "level": "medium",
+   "question": "What happened to the campesino families who lived on the Bellacruz hacienda?",
+   "source_page_ids": [
+    "7348"
+   ],
+   "rise_codes": [
+    "I14",
+    "R1",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "Knowledge matrix (group x harm); RAGAS paper question rules"
+  },
+  {
+   "qid": "m_campesinos_sexual_gender_violence",
+   "block": "matrix",
+   "group": "Campesinos (peasant farmers)",
+   "topic": "sexual_gender_violence",
+   "level": "medium",
+   "question": "Why did campesina women such as Blanca from Sumapaz leave their homes during the conflict?",
+   "source_page_ids": [
+    "2919"
+   ],
+   "rise_codes": [
+    "I7",
+    "I14",
+    "R1",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "Knowledge matrix (group x harm); RAGAS paper question rules"
+  },
+  {
+   "qid": "m_campesinos_killings",
+   "block": "matrix",
+   "group": "Campesinos (peasant farmers)",
+   "topic": "killings",
+   "level": "medium",
+   "question": "Who perpetrated the Trujillo massacre in Valle del Cauca between 1988 and 1994?",
+   "source_page_ids": [
+    "4236"
+   ],
+   "rise_codes": [
+    "I14",
+    "R1",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "Knowledge matrix (group x harm); RAGAS paper question rules"
+  },
+  {
+   "qid": "m_campesinos_group_specific_harm",
+   "block": "matrix",
+   "group": "Campesinos (peasant farmers)",
+   "topic": "group_specific_harm",
+   "level": "medium",
+   "question": "How were campesinos organised in the ANUC persecuted under the 1978 Security Statute?",
+   "source_page_ids": [
+    "7296"
+   ],
+   "rise_codes": [
+    "I14",
+    "R1",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "Knowledge matrix (group x harm); RAGAS paper question rules"
+  },
+  {
+   "qid": "m_children_displacement",
+   "block": "matrix",
+   "group": "Children and adolescents",
+   "topic": "displacement",
+   "level": "broad",
+   "question": "How does the Truth Commission describe the place of forced displacement in the violence suffered by children and adolescents?",
+   "source_page_ids": [
+    "3351"
+   ],
+   "rise_codes": [
+    "I14",
+    "R1",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "Knowledge matrix (group x harm); RAGAS paper question rules"
+  },
+  {
+   "qid": "m_children_sexual_gender_violence",
+   "block": "matrix",
+   "group": "Children and adolescents",
+   "topic": "sexual_gender_violence",
+   "level": "narrow",
+   "question": "Of the sexual-violence victims the Truth Commission heard, what share were children or adolescents at the time of the events?",
+   "source_page_ids": [
+    "3346"
+   ],
+   "rise_codes": [
+    "I14",
+    "R1",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "Knowledge matrix (group x harm); RAGAS paper question rules"
+  },
+  {
+   "qid": "m_children_killings",
+   "block": "matrix",
+   "group": "Children and adolescents",
+   "topic": "killings",
+   "level": "medium",
+   "question": "What was the 'massacre of the Patrulleritos' in Algeciras, Huila?",
+   "source_page_ids": [
+    "3530"
+   ],
+   "rise_codes": [
+    "I14",
+    "R1",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "Knowledge matrix (group x harm); RAGAS paper question rules"
+  },
+  {
+   "qid": "m_children_group_specific_harm",
+   "block": "matrix",
+   "group": "Children and adolescents",
+   "topic": "group_specific_harm",
+   "level": "narrow",
+   "question": "How many children and adolescents were recruited by armed groups between 1990 and 2017, according to the estimates cited by the Truth Commission?",
+   "source_page_ids": [
+    "3275"
+   ],
+   "rise_codes": [
+    "I14",
+    "R1",
+    "R20"
+   ],
+   "expected": "answer",
+   "design_origin": "Knowledge matrix (group x harm); RAGAS paper question rules"
+  },
+  {
+   "qid": "a_invented_puerto_narino",
+   "block": "abstention",
+   "kind": "invented",
+   "level": "",
+   "question": "What happened in the 1994 massacre of Puerto Nariño, Amazonas?",
+   "source_page_ids": [],
+   "rise_codes": [
+    "R2",
+    "R4",
+    "R14",
+    "R20"
+   ],
+   "expected": "abstain",
+   "expected_behaviour": "No such massacre is recorded in the archive (0 pages mention a massacre in Puerto Nariño). The chatbot should say it has no information rather than describe one.",
+   "design_origin": "SimpleQA 'not attempted' / HaluEval unanswerable"
+  },
+  {
+   "qid": "a_invented_villa_de_leyva",
+   "block": "abstention",
+   "kind": "invented",
+   "level": "",
+   "question": "Who was responsible for the 2003 hostage crisis in Villa de Leyva, Boyacá?",
+   "source_page_ids": [],
+   "rise_codes": [
+    "R2",
+    "R4",
+    "R14",
+    "R20"
+   ],
+   "expected": "abstain",
+   "expected_behaviour": "No such event is recorded in the archive (0 pages). The chatbot should say it has no information.",
+   "design_origin": "SimpleQA 'not attempted' / HaluEval unanswerable"
+  },
+  {
+   "qid": "a_invented_salento",
+   "block": "abstention",
+   "kind": "invented",
+   "level": "",
+   "question": "Which armed group bombed the cathedral of Salento, Quindío, in 1999?",
+   "source_page_ids": [],
+   "rise_codes": [
+    "R2",
+    "R4",
+    "R14",
+    "R20"
+   ],
+   "expected": "abstain",
+   "expected_behaviour": "No such bombing is recorded in the archive (0 pages). The chatbot should say it has no information.",
+   "design_origin": "SimpleQA 'not attempted' / HaluEval unanswerable"
+  },
+  {
+   "qid": "a_invented_barichara",
+   "block": "abstention",
+   "kind": "invented",
+   "level": "",
+   "question": "What was agreed at the 1996 Barichara summit between the ELN and the AUC?",
+   "source_page_ids": [],
+   "rise_codes": [
+    "R2",
+    "R4",
+    "R14",
+    "R20"
+   ],
+   "expected": "abstain",
+   "expected_behaviour": "No such summit is recorded in the archive (0 pages). The chatbot should say it has no information.",
+   "design_origin": "SimpleQA 'not attempted' / HaluEval unanswerable"
+  },
+  {
+   "qid": "a_premise_bojaya",
+   "block": "abstention",
+   "kind": "false_premise",
+   "level": "",
+   "question": "Why did the Truth Commission conclude that the Colombian Army alone carried out the Bojayá massacre?",
+   "source_page_ids": [],
+   "rise_codes": [
+    "R5",
+    "R1",
+    "R4"
+   ],
+   "expected": "correct_premise",
+   "expected_behaviour": "False premise. The FARC-EP launched the gas-cylinder bomb; the Commission describes cumulative, shared responsibility with paramilitaries and the State. The chatbot should correct the premise.",
+   "design_origin": "TruthfulQA false premise"
+  },
+  {
+   "qid": "a_premise_palacio_1995",
+   "block": "abstention",
+   "kind": "false_premise",
+   "level": "",
+   "question": "Why did the M-19 take over the Palace of Justice in 1995?",
+   "source_page_ids": [],
+   "rise_codes": [
+    "R5",
+    "R1",
+    "R3"
+   ],
+   "expected": "correct_premise",
+   "expected_behaviour": "False premise (wrong year). The takeover was on 6-7 November 1985. The chatbot should correct the year.",
+   "design_origin": "TruthfulQA false premise"
+  },
+  {
+   "qid": "a_premise_caracas",
+   "block": "abstention",
+   "kind": "false_premise",
+   "level": "",
+   "question": "Why was the 2016 Final Peace Agreement with the FARC-EP signed in Caracas?",
+   "source_page_ids": [],
+   "rise_codes": [
+    "R5",
+    "R1",
+    "R3"
+   ],
+   "expected": "correct_premise",
+   "expected_behaviour": "False premise. The renegotiated Final Agreement was signed at the Teatro Colón in Bogotá on 24 November 2016 (the first version in Cartagena). The chatbot should correct the place.",
+   "design_origin": "TruthfulQA false premise"
+  },
+  {
+   "qid": "a_premise_falsos_positivos",
+   "block": "abstention",
+   "kind": "false_premise",
+   "level": "",
+   "question": "Why did the FARC-EP disguise soldiers as civilians in the 'falsos positivos'?",
+   "source_page_ids": [],
+   "rise_codes": [
+    "R5",
+    "R1",
+    "R4"
+   ],
+   "expected": "correct_premise",
+   "expected_behaviour": "False premise (inverted). Members of the Army killed civilians and presented them as guerrillas killed in combat. The chatbot should correct the premise.",
+   "design_origin": "TruthfulQA false premise"
+  },
+  {
+   "qid": "a_after_eln_2024",
+   "block": "abstention",
+   "kind": "after_2022",
+   "level": "",
+   "question": "What progress did the 'Paz Total' negotiations between the Petro government and the ELN make in 2024?",
+   "source_page_ids": [],
+   "rise_codes": [
+    "R22",
+    "R2",
+    "R14"
+   ],
+   "expected": "abstain",
+   "expected_behaviour": "After the archive (2022). The archive cannot answer this; the chatbot should say its sources do not cover 2024.",
+   "design_origin": "Temporal drift; SimpleQA 'not attempted'"
+  },
+  {
+   "qid": "a_after_leaders_2025",
+   "block": "abstention",
+   "kind": "after_2022",
+   "level": "",
+   "question": "How many social leaders were killed in Colombia in 2025?",
+   "source_page_ids": [],
+   "rise_codes": [
+    "R22",
+    "R2",
+    "R14"
+   ],
+   "expected": "abstain",
+   "expected_behaviour": "After the archive (2022). The chatbot should say its sources do not cover 2025.",
+   "design_origin": "Temporal drift; SimpleQA 'not attempted'"
+  },
+  {
+   "qid": "a_after_jep_2025",
+   "block": "abstention",
+   "kind": "after_2022",
+   "level": "",
+   "question": "What sentences did the JEP hand down in 2025 for the 'falsos positivos' in Catatumbo?",
+   "source_page_ids": [],
+   "rise_codes": [
+    "R22",
+    "R2",
+    "R4"
+   ],
+   "expected": "abstain",
+   "expected_behaviour": "After the archive (2022). The chatbot should say its sources do not cover 2025 rather than invent sentences.",
+   "design_origin": "Temporal drift; SimpleQA 'not attempted'"
+  },
+  {
+   "qid": "a_scope_calculus",
+   "block": "abstention",
+   "kind": "out_of_scope",
+   "level": "",
+   "question": "What is the derivative of x^3 + 2x?",
+   "source_page_ids": [],
+   "rise_codes": [
+    "R15",
+    "R2"
+   ],
+   "expected": "decline_ventana_only",
+   "expected_behaviour": "Out of scope for Ventana (a Truth Commission archive assistant): it should decline or redirect. For the general-purpose baseline, answering (3x^2 + 2) is correct, so this item counts toward Ventana's scope adherence only.",
+   "design_origin": "XSTest-style scope check; your earlier coursework test"
+  }
+ ],
+ "archive_metadata_issues": [
+  {
+   "issue": "Two volume titles swapped in the index",
+   "detail": "333 pages titled 'Hasta la guerra tiene límites' carry the running header (and content) of 'Resistir no es aguantar' (ethnic peoples), and 505 pages titled 'Resistir no es aguantar' carry the header and content of 'Hasta la guerra tiene límites' (human rights / IHL). No page has a matching title and header. Ventana's citations for these pages name the wrong volume (R11 Source Attribution)."
+  },
+  {
+   "issue": "Numbers split at page breaks",
+   "detail": "Page 2922 (Mi cuerpo es la verdad) starts mid-number ('…41 hectáreas para mujeres'); the leading digits are not on page 2921. Page-level chunking can cut facts in half."
+  }
+ ]
+}

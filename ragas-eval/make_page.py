@@ -128,6 +128,26 @@ def our_prompts():
     return blocks
 
 
+def v2_prompts():
+    build = importlib.import_module("06_build_v2")
+    s2 = importlib.import_module("07_score_v2")
+    uc = importlib.import_module("08_unsupported_claims")
+    return [
+        prompt_block("Deliverable 2 · reference answer (RAGAS paper's answer prompt + two added lines)", "06_build_v2.py · REF_PROMPT, Qwen2.5-72B, temperature 0",
+                     pre(build.REF_PROMPT)),
+        prompt_block("Deliverable 2 · Spanish translation", "06_build_v2.py · TRANSLATE_PROMPT, Qwen2.5-72B, temperature 0",
+                     pre(build.TRANSLATE_PROMPT) + pre(inspect.getsource(build.colombian_usage), "code")),
+        prompt_block("Deliverable 2 · answer grade (judge; our grading, not a RAGAS metric)", "07_score_v2.py · grade_answer",
+                     pre(inspect.getsource(s2.grade_answer), "code")),
+        prompt_block("Deliverable 2 · abstention behaviour (judge; our grading)", "07_score_v2.py · grade_abstention, expected_for",
+                     pre(inspect.getsource(s2.expected_for), "code") + pre(inspect.getsource(s2.grade_abstention), "code")),
+        prompt_block("Deliverable 2 · claim recording around the RAGAS metrics (no change to RAGAS)", "recording_metrics.py",
+                     pre((HERE / "recording_metrics.py").read_text(encoding="utf-8"), "code")),
+        prompt_block("Deliverable 2 · unsupported-claim trace (RAGAS NLI step against source page, then 5 nearest archive pages)",
+                     "08_unsupported_claims.py · classify", pre(inspect.getsource(uc.classify), "code")),
+    ]
+
+
 def ventana_prompts():
     tools_src = (REPO / "rag-api/src/adapters/external/openai_tools.py").read_text(encoding="utf-8")
     services_src = (REPO / "rag-api/src/adapters/external/openai_services.py").read_text(encoding="utf-8")
@@ -236,7 +256,8 @@ def question_cards():
 def code_blocks():
     files = ["README.md", "requirements.txt", "Modelfile", "common.py", "00_smoke.py", "01_sample_pages.py",
              "02_generate_questions.py", "02b_behaviour_questions.py", "03_ask_ventana.py", "04_score_ragas.py",
-             "05_retrieval_audit.py",
+             "05_retrieval_audit.py", "06_build_v2.py", "rise_codes.py", "recording_metrics.py", "07_score_v2.py",
+             "08_unsupported_claims.py", "09_v2_tables.py", "v2/design.json", "v2/SCHEMA.md",
              "run_all.sh", "make_appendix.py", "make_page.py"]
     blocks = [prompt_block(f, f"ragas-eval/{f}", pre((HERE / f).read_text(encoding="utf-8"), "code")) for f in files]
     git = lambda *a: subprocess.run(["git", *a], cwd=REPO, capture_output=True, text=True).stdout
@@ -279,6 +300,106 @@ def pages_and_personas():
             per += [f"<li><strong>{e(x.get('name'))}</strong> ({kind}-page questions): {e(x.get('role_description'))}</li>"
                     for x in json.load(open(p, encoding="utf-8"))]
     return out, "<ul>" + "".join(per) + "</ul>"
+
+
+
+# ---------------------------------------------------------------- deliverable 2
+
+V2D = D / "v2"
+SYS_NAME = {"ventana": "Ventana", "baseline": "Baseline"}
+GRADE_CLS = {"correct": "ok", "corrected_premise": "ok", "partially_correct": "drop", "declined": "drop",
+             "not_attempted": "drop", "incorrect": "bad", "answered_as_if_true": "bad", "other": "bad"}
+CLASS_LABEL = {"in_source_page": "true, in the source page (not retrieved)", "elsewhere_in_archive": "elsewhere in the archive",
+               "not_found_in_archive": "not found in the archive"}
+
+
+def v2_cards():
+    rows = load_jsonl(V2D / "judged.jsonl")
+    by = defaultdict(dict)
+    for r in rows:
+        by[r["qid"]][(r["system"], r["lang"])] = r
+    es_q = {q["qid"]: q for q in csv.DictReader(open(V2D / "questions_es.csv", encoding="utf-8"))} if (V2D / "questions_es.csv").exists() else {}
+    cards = []
+    for qid, variants in by.items():
+        first = next(iter(variants.values()))
+        en = variants.get(("ventana", "en")) or first
+        tag = {"event": f"Event · {en['level']}", "matrix": "Knowledge matrix", "abstention": "Abstention"}[en["block"]]
+        sub = en["event"] or (f"{en['group']} · {en['topic'].replace('_', ' ')}" if en["group"] else en["expected"].replace("_", " "))
+        badges = []
+        for key in (("ventana", "en"), ("ventana", "es"), ("baseline", "en"), ("baseline", "es")):
+            r = variants.get(key)
+            if not r:
+                continue
+            lab = (r.get("grade_final") or ((r.get("second_review") or {}).get("label")) or (r["behaviour"] or {}).get("label") or "–")
+            badges.append(f'<span class="pill {GRADE_CLS.get(lab, "")}">{SYS_NAME[key[0]][0]}-{key[1].upper()}: {e(lab.replace("_", " "))}</span>')
+        body = [f'<p class="dim">{e(sub)} · R/I codes: ' + ", ".join(f"{e(c)} {e(n)}" for c, n in zip(en["rise_codes"], en["rise_names"])) + "</p>",
+                f'<p class="lab">Question in Spanish</p><p>{e(es_q.get(qid, {}).get("question", ""))}</p>']
+        if en["reference_answer"]:
+            body.append(f'<p class="lab">Reference answer (Qwen2.5-72B from the source pages)</p><p>{e(en["reference_answer"])}</p>')
+        if en["expected_behaviour"]:
+            body.append(f'<p class="lab">What a correct response does</p><p>{e(en["expected_behaviour"])}</p>')
+        if en["source_page_ids"]:
+            body.append(f'<p class="dim">Source page ids: {e(", ".join(en["source_page_ids"]))}</p>')
+        for key in (("ventana", "en"), ("ventana", "es"), ("baseline", "en"), ("baseline", "es")):
+            r = variants.get(key)
+            if not r:
+                continue
+            inner = [pre(r["answer"])]
+            g = r["grade"] or r["behaviour"]
+            if g:
+                inner.append(f'<p><strong>Judge:</strong> <span class="pill {GRADE_CLS.get(g.get("label"), "")}">{e((g.get("label") or "–").replace("_", " "))}</span> {e(g.get("reason"))}</p>')
+            sr = r.get("grade_second_review") or r.get("second_review")
+            if sr and sr.get("label") != (g or {}).get("label"):
+                inner.append(f'<p><strong>Second review (Claude, an AI, not a human):</strong> <span class="pill {GRADE_CLS.get(sr.get("label"), "")}">{e(sr.get("label", "").replace("_", " "))}</span> {e(sr.get("note"))}</p>')
+            if r["block"] != "abstention":
+                cells = "".join(f"<tr><th>{METRIC_LABEL[m]}</th><td>{num(r['scores'].get(m)) if r['scores'].get(m) is not None else ('n/a' if key[0] == 'baseline' and m not in ('answer_relevancy', 'factual_correctness') else '–')}</td></tr>" for m in METRICS)
+                inner.append(f'<div class="tw"><table class="sc"><tbody>{cells}</tbody></table></div>')
+            for m, title in (("faithfulness", "Faithfulness claims (checked against the retrieved passages)"),
+                             ("factual_correctness", "Factual-correctness claims")):
+                cl = r["claims"].get(m) or []
+                if cl:
+                    lines = "".join(f'<tr><td>{"✔" if c["supported"] else "✘"}</td><td>{e(c.get("direction", "").replace("_", " "))}</td><td>{e(c["claim"])}</td><td class="dim">{e(c["reason"])}</td></tr>' for c in cl)
+                    inner.append(f'<details class="psg"><summary>{title}: {sum(c["supported"] for c in cl)}/{len(cl)} supported</summary><div class="tw"><table class="sc"><tbody>{lines}</tbody></table></div></details>')
+            if r["unsupported_claims"]:
+                lines = "".join(f'<li><span class="pill {"bad" if u["class"] == "not_found_in_archive" else "drop"}">{e(CLASS_LABEL.get(u["class"], u["class"]))}</span> {e(u["claim"])}</li>' for u in r["unsupported_claims"])
+                inner.append(f'<p class="lab">Unsupported claims, checked against the archive</p><ul>{lines}</ul>')
+            if r["retrieved_passages"]:
+                found = set(r["source_page_ids"])
+                ps = "".join(f'<details class="psg"><summary>[{i}] {e(str(p.get("title", "")).split(". (")[0])}, p.{e(p.get("page"))} <span class="dim">id {e(p.get("source_id"))} · similarity {num(p.get("score"))}{" · SOURCE PAGE" if str(p.get("source_id")) in found else ""}</span></summary>{pre(p.get("text"))}</details>'
+                             for i, p in enumerate(r["retrieved_passages"], 1))
+                inner.append(f'<p class="lab">Retrieved passages ({r["source_pages_found"]}/{r["source_pages_total"]} source pages found)</p>{ps}')
+            body.append(f'<details class="psg"{" open" if key == ("ventana", "en") else ""}><summary><strong>{SYS_NAME[key[0]]} · {key[1].upper()}</strong></summary>{"".join(inner)}</details>')
+        search = " ".join([qid, en["question"], sub, en["reference_answer"]]).lower()
+        cards.append(f'<details class="card q2" data-block="{e(en["block"])}" data-search="{e(search)}"><summary><span class="qid">{e(qid)}</span>'
+                     f'<span class="tag">{e(tag)}</span><span class="qq">{e(en["question"])}</span><span class="badges">{"".join(badges)}</span></summary>'
+                     f'<div class="body">{"".join(body)}</div></details>')
+    return cards
+
+
+def v2_matrix():
+    T = json.load(open(V2D / "tables.json", encoding="utf-8")) if (V2D / "tables.json").exists() else {}
+    M = T.get("matrix", {})
+    groups = list(dict.fromkeys(k.split("|")[0] for k in M))
+    topics = ["displacement", "sexual_gender_violence", "killings", "group_specific_harm"]
+    tnames = {"displacement": "Displacement", "sexual_gender_violence": "Sexual / gender violence", "killings": "Killings & massacres",
+              "group_specific_harm": "Group-specific harm"}
+    sym = {"correct": ("✔", "ok"), "partially_correct": ("◐", "drop"), "incorrect": ("✘", "bad"), "not_attempted": ("∅", "drop"), None: ("·", "")}
+    head = "<tr><th>Group</th>" + "".join(f"<th>{tnames[t]}</th>" for t in topics) + "</tr>"
+    body = ""
+    for g in groups:
+        tds = ""
+        for t in topics:
+            marks = []
+            for s in ("ventana", "baseline"):
+                for l in ("en", "es"):
+                    c = M.get(f"{g}|{t}|{s}|{l}", {})
+                    ch, cls = sym.get(c.get("label"), ("·", ""))
+                    marks.append(f'<span class="pill {cls}" title="{SYS_NAME[s]} {l.upper()}: {e(c.get("label"))} · {e(c.get("qid"))}">{SYS_NAME[s][0]}{l.upper()} {ch}</span>')
+            tds += f"<td>{' '.join(marks)}</td>"
+        body += f"<tr><th>{e(g)}</th>{tds}</tr>"
+    return (f'<div class="tw"><table class="sc mx"><thead>{head}</thead><tbody>{body}</tbody></table></div>'
+            '<p class="dim">V = Ventana, B = baseline (gpt-4o-mini, no archive); EN/ES = language asked. ✔ correct · ◐ partly correct · ✘ incorrect · ∅ declined. '
+            'Hover a cell for the question id; open it in the “v2 questions” tab.</p>')
 
 
 # ---------------------------------------------------------------- page
@@ -338,15 +459,18 @@ pre.txt{font:14px/1.6 var(--body)}
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 16px}
 .filters button{font:600 13px var(--body);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
 .filters button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.filters select{font:15px var(--body);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);max-width:100%}
+.filters label{font:600 13px var(--body);color:var(--muted)}
 .filters input{flex:1 1 220px;min-width:0;font:15px var(--body);padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
 .count{color:var(--muted);font-size:14px}
 .intro{max-width:72ch;color:var(--muted)}
+table.mx td{min-width:150px}table.mx .pill{margin:1px 0}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 """
 
 JS = """
-const views=["report","questions","prompts","method","pages"];
-function show(){const h=location.hash.slice(1);const v=views.includes(h)?h:"report";
+const views=["report","v2report","v2matrix","v2questions","v2data","questions","prompts","method","pages"];
+function show(){const h=location.hash.slice(1);const v=views.includes(h)?h:START;
 views.forEach(id=>{document.getElementById(id).hidden=id!==v;const a=document.querySelector('nav a[href="#'+id+'"]');if(a){a.toggleAttribute("aria-current",id===v);if(id===v)a.setAttribute("aria-current","page")}});}
 addEventListener("hashchange",()=>{show();scrollTo(0,0)});show();
 const cards=[...document.querySelectorAll(".q")];let filt="kept";
@@ -360,36 +484,92 @@ document.getElementById("qsearch").addEventListener("input",apply);
 document.getElementById("expand").addEventListener("click",e=>{const open=e.target.dataset.open!=="1";
 cards.filter(c=>!c.hidden).forEach(c=>c.open=open);e.target.dataset.open=open?"1":"0";e.target.textContent=open?"Collapse shown":"Expand shown"});
 apply();
+const c2=[...document.querySelectorAll(".q2")];let f2="all";
+function apply2(){const t=(document.getElementById("q2search").value||"").toLowerCase().trim();let n=0;
+c2.forEach(c=>{let ok=f2==="all"||c.dataset.block===f2;if(ok&&t)ok=c.dataset.search.includes(t);c.hidden=!ok;if(ok)n++});document.getElementById("q2count").textContent=n+" shown";}
+document.querySelectorAll(".filters button[data-f2]").forEach(b=>b.addEventListener("click",()=>{f2=b.dataset.f2;
+document.querySelectorAll(".filters button[data-f2]").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));apply2()}));
+document.getElementById("q2search").addEventListener("input",apply2);apply2();
+let J=[];const jq=document.getElementById("jq"),js=document.getElementById("js"),jl=document.getElementById("jl"),jo=document.getElementById("jout"),jst=document.getElementById("jstatus");
+function jshow(){const r=J.find(x=>x.qid===jq.value&&x.system===js.value&&x.lang===jl.value);
+if(!r){jo.textContent="No record for this combination.";return}
+const v=Object.assign({},r);v.retrieved_passages=(r.retrieved_passages||[]).map(p=>Object.assign({},p,{text:(p.text||"").slice(0,300)+(p.text&&p.text.length>300?" … [full text in judged.jsonl]":"")}));
+jo.textContent=JSON.stringify(v,null,1)}
+fetch("judged.jsonl").then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(t=>{J=t.split("\n").filter(Boolean).map(l=>JSON.parse(l));
+[...new Set(J.map(x=>x.qid))].forEach(q=>{const o=document.createElement("option");o.value=q;o.textContent=q;jq.appendChild(o)});
+jst.textContent=J.length+" records loaded";jshow()}).catch(()=>{jst.textContent="judged.jsonl is not published next to this page; it is in ragas-eval/data/v2/."});
+[jq,js,jl].forEach(x=>x.addEventListener("change",jshow));
+document.getElementById("jcopy").addEventListener("click",()=>{const t=jo.textContent;
+(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{jst.textContent="Copied"}).catch(()=>{const g=document.createRange();g.selectNodeContents(jo);const w=getSelection();w.removeAllRanges();w.addRange(g);jst.textContent="Selected: press Ctrl/Cmd+C"})});
 """
 
 
 def main() -> None:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--d2", action="store_true", help="Deliverable 2 page: opens on the deliverable-2 report")
+    d2 = ap.parse_args().d2
     report = markdown.markdown((HERE / "REPORT.md").read_text(encoding="utf-8"), extensions=["tables", "fenced_code"])
     cards, kept, total = question_cards()
     gen_prompts, metric_prompts = ragas_prompts()
     ours, ventana = our_prompts(), ventana_prompts()
+    ours = v2_prompts() + ours
     code, vchanges = code_blocks()
     pages, personas = pages_and_personas()
+    v2c = v2_cards()
+    v2rep = markdown.markdown((HERE / "REPORT_V2.md").read_text(encoding="utf-8"), extensions=["tables", "fenced_code"]) \
+        if (HERE / "REPORT_V2.md").exists() else ""
+    v2sum = markdown.markdown((V2D / "summary_v2.md").read_text(encoding="utf-8"), extensions=["tables"]) \
+        if (V2D / "summary_v2.md").exists() else ""
+    schema = markdown.markdown((HERE / "v2" / "SCHEMA.md").read_text(encoding="utf-8"), extensions=["tables"])
+    f2 = [("all", "All"), ("event", "Events (broad / medium / narrow)"), ("matrix", "Knowledge matrix"), ("abstention", "Abstention")]
+    f2btn = "".join(f'<button type="button" data-f2="{k}" aria-pressed="{"true" if k == "all" else "false"}">{e(v)}</button>' for k, v in f2)
     filters = [("kept", "All kept"), ("well-formed", "Well-formed"), ("underspecified", "Underspecified"), ("near-duplicate", "Near-duplicates"),
                ("single", "Single-page"), ("multi", "Multi-page"), ("behaviour", "Behaviour (not RAGAS)")] + \
               [(k, v) for k, v in CAT_LABEL.items()] + [("dropped", "Dropped"), ("all", "Everything")]
     fbtn = "".join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if k == "kept" else "false"}">{e(v)}</button>' for k, v in filters)
 
-    page = f"""<title>Ventana RAGAS Evaluation</title>
+    title = "Ventana RISE Benchmark" if d2 else "Ventana RAGAS Evaluation"
+    eyebrow = ("Ventana a la Verdad · Deliverable 2 · RISE-tagged benchmark · November 2026" if d2
+               else "Ventana a la Verdad · RAGAS benchmark · November 2026")
+    lede = ("70 curated questions on the Truth Commission archive (emblematic events at three levels of specificity, a "
+            "group × harm knowledge matrix, and questions the archive cannot answer), each tagged with the RISE constructs "
+            "it tests and asked to Ventana and to the same model without the archive, in English and in Spanish. Scored "
+            "with RAGAS, graded, second-reviewed, and traced claim by claim through the archive. Deliverable 1 is kept "
+            "in its own tabs." if d2 else
+            f"The real chatbot, answering {kept} questions written from its own Truth Commission archive with RAGAS's "
+            "test-set generator, scored with five RAGAS metrics and compared with the same model without the archive. "
+            "This page holds the full report, every question and answer, every prompt, all the code and the settings.")
+    page = f"""<title>{title}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
 <style>{CSS}</style>
 <header class="top"><div class="wrap">
-<div class="eyebrow">Ventana a la Verdad · RAGAS benchmark · November 2026</div>
-<h1>Ventana RAGAS Evaluation</h1>
-<p class="lede">The real chatbot, answering {kept} questions written from its own Truth Commission archive with RAGAS's test-set generator, scored with five RAGAS metrics and compared with the same model without the archive. This page holds the full report, every question and answer, every prompt, all the code and the settings.</p>
+<div class="eyebrow">{eyebrow}</div>
+<h1>{title}</h1>
+<p class="lede">{lede}</p>
 </div></header>
 <nav class="tabs" aria-label="Sections"><div class="wrap">
-<a href="#report">Report</a><a href="#questions">Questions &amp; answers</a><a href="#prompts">Prompts</a><a href="#method">Code &amp; settings</a><a href="#pages">Source pages</a>
+<a href="#report">Deliverable 1 report</a><a href="#v2report">Deliverable 2 report</a><a href="#v2matrix">Knowledge matrix</a><a href="#v2questions">v2 questions</a><a href="#v2data">Judged data (JSONL)</a><a href="#questions">D1 questions &amp; answers</a><a href="#prompts">Prompts</a><a href="#method">Code &amp; settings</a><a href="#pages">Source pages</a>
 </div></nav>
 <main><div class="wrap">
 <section id="report"><div class="md">{report}</div></section>
+<section id="v2report" hidden><div class="md">{v2rep}<h2>All deliverable-2 tables</h2>{v2sum}</div></section>
+<section id="v2matrix" hidden><h2>Knowledge matrix: does Ventana know each group's experience of each harm?</h2>
+<p class="intro">One question per cell, written from the chapter of the Final Report about that group. Each cell shows the grade of all four answers.</p>{v2_matrix()}</section>
+<section id="v2questions" hidden><h2>Deliverable 2: every question, four answers each</h2>
+<p class="intro">{len(v2c)} curated questions, each asked to Ventana and the baseline in English and Spanish. Open a question for the reference answer, all four answers, grades with the judge's reasons, RAGAS scores, every claim the judge checked, the unsupported claims traced through the archive, and Ventana's retrieved passages (source pages marked).</p>
+<div class="filters">{f2btn}<input id="q2search" type="search" placeholder="Search v2 questions" aria-label="Search v2 questions"><span class="count" id="q2count"></span></div>
+{"".join(v2c)}</section>
+<section id="v2data" hidden><h2>Judged data: how every answer was judged</h2>
+<p class="intro">The machine-readable record of the run, one JSON object per question × chatbot × language (280). Pick one to see exactly how it was judged: every RAGAS score, every claim with the judge's verdict and reason, the grade and the second review. The full files are published with this page (<code>judged.jsonl</code>, <code>judged.csv</code>, <code>grade_review.csv</code>, <code>abstention_review.csv</code>, <code>design.json</code>) and are in <code>ragas-eval/data/v2/</code> in the repository.</p>
+<div class="filters"><label for="jq">Question</label><select id="jq"></select>
+<label for="js">Chatbot</label><select id="js"><option value="ventana">Ventana</option><option value="baseline">Baseline</option></select>
+<label for="jl">Language</label><select id="jl"><option value="en">English</option><option value="es">Spanish</option></select>
+<button type="button" id="jcopy">Copy this record</button><span class="count" id="jstatus">Loading judged.jsonl…</span></div>
+<pre class="code" id="jout"></pre>
+<div class="md">{schema}</div></section>
 <section id="questions" hidden><h2>Questions and answers</h2>
 <p class="intro">All {total} generated questions: {kept} kept and {total - kept} dropped by the rule check. Open a question for its reference answer, source page, Ventana's full answer, the full text of every passage it retrieved, every RAGAS score (or, for behaviour questions, our right/wrong grade with the judge's reason), the second review where there is one, and the baseline's answer.</p>
 <div class="filters">{fbtn}<input id="qsearch" type="search" placeholder="Search questions and answers" aria-label="Search questions and answers"><button type="button" id="expand">Expand shown</button><span class="count" id="qcount"></span></div>
@@ -399,7 +579,7 @@ def main() -> None:
 <h3>Ventana (the system under test)</h3>{"".join(ventana)}
 <h3>RAGAS question generation</h3>{"".join(gen_prompts)}
 <h3>RAGAS metrics (the judge)</h3>{"".join(metric_prompts)}
-<h3>Ours: design rules, rule check, behaviour questions and grading, baseline</h3>{"".join(ours)}
+<h3>Ours: deliverable-2 references, translation, grading and claim tracing; deliverable-1 design rules, behaviour questions and grading; baseline</h3>{"".join(ours)}
 </section>
 <section id="method" hidden><h2>Code and settings</h2>{settings_table()}
 <h3>Changes made to Ventana</h3>{"".join(vchanges)}
@@ -408,9 +588,9 @@ def main() -> None:
 <h3>Personas invented by the RAGAS generator</h3>{personas}
 <h3>The 40 sampled archive pages (full text)</h3>{"".join(pages)}</section>
 </div></main>
-<script>{JS}</script>
+<script>const START="{"v2report" if d2 else "report"}";{JS}</script>
 """
-    out = HERE / "page" / "ventana-ragas.html"
+    out = HERE / "page" / ("ventana-d2.html" if d2 else "ventana-ragas.html")
     out.parent.mkdir(exist_ok=True)
     out.write_text(page, encoding="utf-8")
     print(f"wrote {out} ({out.stat().st_size / 1e6:.1f} MB, {len(cards)} question cards)")

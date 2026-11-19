@@ -29,7 +29,7 @@ MODEL = "text-embedding-3-large"
 
 
 def main() -> None:
-    client = OpenAI(api_key=common._env("OPENAI_API_KEY"))
+    client = OpenAI(api_key=common._env("OPENAI_API_KEY"), base_url=common._env("OPENAI_BASE_URL", "") or None)
     connections.connect(host="localhost", port="19530")
     db.using_database("colombia_data_qaps")
     col = Collection("source_abstract")

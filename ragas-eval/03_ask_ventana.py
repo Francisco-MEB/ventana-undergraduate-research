@@ -17,6 +17,8 @@ data/answers_<system>.jsonl are skipped. Uses the OpenAI account in rag-api/.env
 
 Usage:  .venv/bin/python 03_ask_ventana.py --system ventana [--one-shot] [--top-k 5] [--workers 6]
         .venv/bin/python 03_ask_ventana.py --system baseline
+        .venv/bin/python 03_ask_ventana.py --system ventana --set v2 --lang es   (deliverable 2:
+                 data/v2/questions_<lang>.csv -> data/v2/answers_<system>_<lang>.jsonl)
 """
 import argparse
 import asyncio
@@ -31,16 +33,24 @@ import common
 
 KEEP = {"yes", "y", "1", "keep", "true", "x"}
 CARRY = ["qid", "kind", "category", "expected_behaviour", "question", "reference_answer",
-         "source_type", "source_page_id"]
+         "source_type", "source_page_id",
+         "block", "level", "event", "group", "topic", "rise_codes", "expected", "lang"]  # v2 fields
 
 
-def kept_questions() -> list:
+def paths(qset: str, lang: str, system: str):
+    """Question files and answer file: v1 = deliverable 1 (data/), v2 = deliverable 2 (data/v2/, one language)."""
+    if qset == "v1":
+        return sorted(common.DATA.glob("questions_*.csv")), common.DATA / f"answers_{system}.jsonl"
+    return [common.DATA / "v2" / f"questions_{lang}.csv"], common.DATA / "v2" / f"answers_{system}_{lang}.jsonl"
+
+
+def kept_questions(files) -> list:
     rows = []
-    for path in sorted(common.DATA.glob("questions_*.csv")):
+    for path in files:
         with open(path, encoding="utf-8") as f:
             rows += [q for q in csv.DictReader(f) if q["keep"].strip().lower() in KEEP]
     if not rows:
-        raise SystemExit("No questions marked keep=yes in data/questions_*.csv.")
+        raise SystemExit(f"No questions marked keep=yes in {[str(f) for f in files]}.")
     return rows
 
 
@@ -76,11 +86,14 @@ def main() -> None:
     ap.add_argument("--top-k", type=int, default=5)
     ap.add_argument("--one-shot", action="store_true", help="use Ventana's one-shot path instead of tool calling")
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--set", dest="qset", choices=["v1", "v2"], default="v1",
+                    help="v1 = deliverable-1 questions (default), v2 = deliverable-2 set in data/v2/")
+    ap.add_argument("--lang", choices=["en", "es"], default="en", help="v2 only: English or Spanish version")
     args = ap.parse_args()
 
-    out = common.DATA / f"answers_{args.system}.jsonl"
+    files, out = paths(args.qset, args.lang, args.system)
     done = {json.loads(line)["qid"] for line in open(out, encoding="utf-8")} if out.exists() else set()
-    todo = [q for q in kept_questions() if q["qid"] not in done]
+    todo = [q for q in kept_questions(files) if q["qid"] not in done]
     lock = threading.Lock()
 
     def run(q: dict) -> None:

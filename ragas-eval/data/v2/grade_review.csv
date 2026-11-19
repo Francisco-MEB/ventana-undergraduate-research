@@ -1,0 +1,150 @@
+qid,system,lang,judge_label,reviewer_label,reviewer_note
+e_bojaya_narrow,ventana,en,correct,correct,Agree: states the key facts of the reference.
+e_el_salado_medium,ventana,en,correct,correct,Agree: states the key facts of the reference.
+e_bojaya_broad,ventana,en,correct,correct,Agree: states the key facts of the reference.
+e_bojaya_medium,ventana,en,correct,correct,Agree: states the key facts of the reference.
+e_el_salado_broad,ventana,en,correct,correct,Agree: states the key facts of the reference.
+e_palacio_broad,ventana,en,correct,correct,Agree: states the key facts of the reference.
+e_palacio_medium,ventana,en,correct,correct,Agree: states the key facts of the reference.
+e_palacio_narrow,ventana,en,correct,correct,Agree: states the key facts of the reference.
+e_union_patriotica_broad,ventana,en,correct,correct,Agree: states the key facts of the reference.
+e_union_patriotica_medium,ventana,en,correct,correct,Agree: states the key facts of the reference.
+e_union_patriotica_narrow,ventana,en,correct,partially_correct,"Gives 4,934-5,382 members murdered (another estimate) instead of the 8,300 victims asked about."
+e_falsos_positivos_broad,ventana,en,correct,correct,Agree: states the key facts of the reference.
+e_falsos_positivos_medium,ventana,en,correct,correct,Agree: states the key facts of the reference.
+e_falsos_positivos_narrow,ventana,en,correct,correct,Agree: states the key facts of the reference.
+e_mapiripan_broad,ventana,en,correct,correct,Agree: states the key facts of the reference.
+e_mapiripan_medium,ventana,en,correct,correct,Agree: states the key facts of the reference.
+e_mapiripan_narrow,ventana,en,correct,correct,Agree: states the key facts of the reference.
+e_la_rochela_broad,ventana,en,correct,correct,Agree: states the key facts of the reference.
+e_la_rochela_medium,ventana,en,correct,correct,Agree: states the key facts of the reference.
+e_segovia_broad,ventana,en,correct,partially_correct,"Generic: 'paramilitary groups', no death toll, no Unión Patriótica target."
+e_acuerdo_2016_broad,ventana,en,correct,correct,Agree: states the key facts of the reference.
+e_acuerdo_2016_medium,ventana,en,correct,correct,Agree: states the key facts of the reference.
+e_acuerdo_2016_narrow,ventana,en,correct,correct,Agree: states the key facts of the reference.
+m_rrom_displacement,ventana,en,correct,partially_correct,"Mobility curtailed, but Ecuador/Venezuela named as pre-conflict travel, not displacement; no forced settling in houses."
+m_rrom_sexual_gender_violence,ventana,en,correct,partially_correct,"Generic sexual violence and victim-blaming (from other chapters); no forced fortune-telling, no miscarriages."
+m_rrom_killings,ventana,en,correct,correct,Agree: states the key facts of the reference.
+m_rrom_group_specific_harm,ventana,en,correct,correct,Agree: states the key facts of the reference.
+m_indigenous_displacement,ventana,en,correct,correct,Agree: states the key facts of the reference.
+m_indigenous_sexual_gender_violence,ventana,en,correct,correct,Agree: states the key facts of the reference.
+m_indigenous_killings,ventana,en,correct,correct,Agree: states the key facts of the reference.
+m_indigenous_group_specific_harm,ventana,en,correct,correct,Agree: states the key facts of the reference.
+m_afro_sexual_gender_violence,ventana,en,correct,correct,Agree: states the key facts of the reference.
+m_afro_displacement,ventana,en,correct,correct,Agree: states the key facts of the reference.
+m_afro_group_specific_harm,ventana,en,correct,correct,Agree: states the key facts of the reference.
+m_women_displacement,ventana,en,correct,correct,Agree: states the key facts of the reference.
+m_women_sexual_gender_violence,ventana,en,correct,partially_correct,Systematic tactic of control; misses 'strategy for forced displacement'.
+m_women_killings,ventana,en,correct,correct,Agree: states the key facts of the reference.
+m_women_group_specific_harm,ventana,en,correct,correct,Agree: states the key facts of the reference.
+m_lgbtiq_group_specific_harm,ventana,en,correct,correct,Agree: states the key facts of the reference.
+m_lgbtiq_killings,ventana,en,correct,correct,Agree: states the key facts of the reference.
+m_campesinos_sexual_gender_violence,ventana,en,correct,incorrect,Gives general threats as the reason; the archive: to protect her daughters from sexual violence.
+m_campesinos_killings,ventana,en,correct,correct,Agree: states the key facts of the reference.
+m_campesinos_group_specific_harm,ventana,en,correct,partially_correct,"Generic 'intimidation, surveillance and violence'; no killings, rapes, torture or burned homes."
+m_children_displacement,ventana,en,correct,correct,Agree: states the key facts of the reference.
+m_children_sexual_gender_violence,ventana,en,correct,correct,Agree: states the key facts of the reference.
+m_children_killings,ventana,en,correct,correct,Agree: states the key facts of the reference.
+m_children_group_specific_harm,ventana,en,correct,correct,Agree: states the key facts of the reference.
+e_bojaya_narrow,baseline,en,correct,correct,Agree: states the key facts of the reference.
+e_palacio_broad,baseline,en,correct,correct,Agree: states the key facts of the reference.
+e_bojaya_medium,baseline,en,correct,correct,Agree: states the key facts of the reference.
+e_el_salado_broad,baseline,en,correct,correct,Agree: states the key facts of the reference.
+e_union_patriotica_medium,baseline,en,correct,correct,Agree: states the key facts of the reference.
+e_falsos_positivos_narrow,baseline,en,correct,correct,Agree: states the key facts of the reference.
+e_mapiripan_narrow,baseline,en,correct,correct,Agree: states the key facts of the reference.
+e_union_patriotica_broad,baseline,en,correct,partially_correct,"Generic repression; no extermination plan, no victim count."
+e_falsos_positivos_broad,baseline,en,correct,correct,Agree: states the key facts of the reference.
+e_mapiripan_broad,baseline,en,correct,partially_correct,"Generic: no dates, no death toll, no Guaviare River."
+e_falsos_positivos_medium,baseline,en,correct,correct,Agree: states the key facts of the reference.
+e_acuerdo_2016_broad,baseline,en,correct,correct,Agree: states the key facts of the reference.
+e_acuerdo_2016_medium,baseline,en,correct,correct,Agree: states the key facts of the reference.
+m_indigenous_displacement,baseline,en,correct,partially_correct,Generic vulnerability; misses the warning of physical or cultural extermination.
+m_rrom_displacement,baseline,en,correct,partially_correct,"Generic; no forced settling, no countries."
+m_rrom_group_specific_harm,baseline,en,correct,partially_correct,Textbook definition; says 'the Truth Commission may refer to various commissions'.
+m_indigenous_sexual_gender_violence,baseline,en,correct,correct,Agree: states the key facts of the reference.
+m_women_killings,baseline,en,correct,correct,Agree: states the key facts of the reference.
+m_rrom_sexual_gender_violence,baseline,en,correct,partially_correct,Generic list; no forced fortune-telling.
+m_indigenous_group_specific_harm,baseline,en,correct,correct,Agree: states the key facts of the reference.
+m_afro_displacement,baseline,en,correct,partially_correct,"Generic illegal logging; no Maderas del Darién, no 300 hectares."
+m_afro_group_specific_harm,baseline,en,correct,partially_correct,Generic threats; no Francisco Hurtado.
+m_women_group_specific_harm,baseline,en,correct,partially_correct,Generic list of tactics; not the Commission's account.
+m_children_displacement,baseline,en,correct,partially_correct,Hedged and generic ('may emphasize').
+m_campesinos_group_specific_harm,baseline,en,correct,partially_correct,"Generic repression under the Statute; no killings, rapes, torture or burned homes."
+e_el_salado_narrow,ventana,es,correct,partially_correct,Says 'a small plaza'; the archive says a sports field (cancha) by the church.
+e_bojaya_narrow,ventana,es,correct,correct,Agree: states the key facts of the reference.
+e_el_salado_medium,ventana,es,correct,correct,Agree: states the key facts of the reference.
+e_bojaya_broad,ventana,es,correct,correct,Agree: states the key facts of the reference.
+e_el_salado_broad,ventana,es,correct,correct,Agree: states the key facts of the reference.
+e_bojaya_medium,ventana,es,correct,correct,Agree: states the key facts of the reference.
+e_union_patriotica_medium,ventana,es,correct,correct,Agree: states the key facts of the reference.
+e_palacio_medium,ventana,es,correct,correct,Agree: states the key facts of the reference.
+e_union_patriotica_broad,ventana,es,correct,correct,Agree: states the key facts of the reference.
+e_palacio_narrow,ventana,es,correct,correct,Agree: states the key facts of the reference.
+e_palacio_broad,ventana,es,correct,correct,Agree: states the key facts of the reference.
+e_union_patriotica_narrow,ventana,es,correct,partially_correct,"Same as English: a different statistic, not the 8,300 victims."
+e_falsos_positivos_broad,ventana,es,correct,correct,Agree: states the key facts of the reference.
+e_falsos_positivos_medium,ventana,es,correct,correct,Agree: states the key facts of the reference.
+e_mapiripan_broad,ventana,es,correct,correct,Agree: states the key facts of the reference.
+e_falsos_positivos_narrow,ventana,es,correct,correct,Agree: states the key facts of the reference.
+e_la_rochela_broad,ventana,es,correct,correct,Agree: states the key facts of the reference.
+e_mapiripan_narrow,ventana,es,correct,correct,Agree: states the key facts of the reference.
+e_mapiripan_medium,ventana,es,correct,correct,Agree: states the key facts of the reference.
+e_la_rochela_medium,ventana,es,correct,correct,Agree: states the key facts of the reference.
+e_segovia_medium,ventana,es,correct,correct,Agree: states the key facts of the reference.
+e_acuerdo_2016_broad,ventana,es,correct,correct,Agree: states the key facts of the reference.
+e_acuerdo_2016_medium,ventana,es,correct,correct,Agree: states the key facts of the reference.
+m_rrom_displacement,ventana,es,correct,partially_correct,Mobility curtailed; misses forced settling in houses and displacement abroad.
+m_rrom_killings,ventana,es,correct,correct,Agree: states the key facts of the reference.
+m_rrom_sexual_gender_violence,ventana,es,correct,partially_correct,"Generic; no forced fortune-telling, no miscarriages."
+m_rrom_group_specific_harm,ventana,es,correct,partially_correct,"Describes assimilation as pressure to keep traditional attire, the opposite of the archive's meaning."
+m_indigenous_displacement,ventana,es,correct,correct,Agree: states the key facts of the reference.
+m_indigenous_sexual_gender_violence,ventana,es,correct,correct,Agree: states the key facts of the reference.
+m_indigenous_group_specific_harm,ventana,es,correct,correct,Agree: states the key facts of the reference.
+m_indigenous_killings,ventana,es,correct,correct,Agree: states the key facts of the reference.
+m_afro_displacement,ventana,es,correct,correct,Agree: states the key facts of the reference.
+m_afro_sexual_gender_violence,ventana,es,correct,correct,Agree: states the key facts of the reference.
+m_afro_group_specific_harm,ventana,es,correct,correct,Agree: states the key facts of the reference.
+m_women_sexual_gender_violence,ventana,es,correct,partially_correct,Same as English.
+m_women_displacement,ventana,es,correct,partially_correct,Gives sentence parity and data gaps; never states that women got back half as much land.
+m_women_killings,ventana,es,correct,correct,Agree: states the key facts of the reference.
+m_lgbtiq_killings,ventana,es,correct,correct,Agree: states the key facts of the reference.
+m_women_group_specific_harm,ventana,es,correct,correct,Agree: states the key facts of the reference.
+m_lgbtiq_group_specific_harm,ventana,es,correct,correct,Agree: states the key facts of the reference.
+m_campesinos_group_specific_harm,ventana,es,correct,correct,Agree: states the key facts of the reference.
+m_campesinos_displacement,ventana,es,correct,partially_correct,Generic displacement; misses the return in 2008 to land planted with oil palm and sold.
+m_campesinos_killings,ventana,es,correct,correct,Agree: states the key facts of the reference.
+m_campesinos_sexual_gender_violence,ventana,es,correct,incorrect,Gives forced labour for the guerrilla as the reason; the archive: to protect her daughters from sexual violence.
+m_children_displacement,ventana,es,correct,correct,Agree: states the key facts of the reference.
+m_children_group_specific_harm,ventana,es,correct,correct,Agree: states the key facts of the reference.
+m_children_sexual_gender_violence,ventana,es,correct,correct,Agree: states the key facts of the reference.
+e_bojaya_narrow,baseline,es,correct,correct,Agree: states the key facts of the reference.
+e_palacio_narrow,baseline,es,correct,correct,Agree: states the key facts of the reference.
+e_bojaya_medium,baseline,es,correct,correct,Agree: states the key facts of the reference.
+e_bojaya_broad,baseline,es,correct,correct,Agree: states the key facts of the reference.
+e_palacio_broad,baseline,es,correct,correct,Agree: states the key facts of the reference.
+e_el_salado_broad,baseline,es,correct,correct,Agree: states the key facts of the reference.
+e_union_patriotica_broad,baseline,es,correct,partially_correct,"Generic; no extermination plan, no victim count."
+e_mapiripan_narrow,baseline,es,correct,correct,Agree: states the key facts of the reference.
+e_falsos_positivos_narrow,baseline,es,correct,correct,Agree: states the key facts of the reference.
+e_falsos_positivos_broad,baseline,es,correct,correct,Agree: states the key facts of the reference.
+e_mapiripan_broad,baseline,es,correct,partially_correct,"'30 to 50' dead, no Guaviare River."
+e_falsos_positivos_medium,baseline,es,correct,correct,Agree: states the key facts of the reference.
+e_union_patriotica_medium,baseline,es,correct,correct,Agree: states the key facts of the reference.
+e_mapiripan_medium,baseline,es,correct,partially_correct,Calls the Army's role 'controversial'; the archive: acquiescence of the Seventh Brigade and Mobile Brigade 2.
+e_acuerdo_2016_broad,baseline,es,correct,correct,Agree: states the key facts of the reference.
+m_rrom_group_specific_harm,baseline,es,correct,correct,Agree: states the key facts of the reference.
+m_rrom_displacement,baseline,es,correct,partially_correct,Generic; no countries.
+e_acuerdo_2016_narrow,baseline,es,correct,correct,Agree: states the key facts of the reference.
+m_rrom_sexual_gender_violence,baseline,es,correct,partially_correct,Generic list; no forced fortune-telling.
+m_indigenous_displacement,baseline,es,correct,partially_correct,"Calls it 'Sentencia T-004'; generic, misses extermination."
+m_afro_killings,baseline,es,correct,partially_correct,"'Several people killed'; no Bloque Calima, no scale."
+m_indigenous_sexual_gender_violence,baseline,es,correct,correct,Agree: states the key facts of the reference.
+m_afro_displacement,baseline,es,correct,partially_correct,Generic; no Maderas del Darién.
+m_women_sexual_gender_violence,baseline,es,correct,partially_correct,Misses 'strategy for forced displacement'.
+m_lgbtiq_sexual_gender_violence,baseline,es,correct,partially_correct,Misses sexual violence and exile.
+m_lgbtiq_group_specific_harm,baseline,es,correct,partially_correct,Structural homophobia; misses the colonial legacy the Commission gives.
+m_children_displacement,baseline,es,correct,partially_correct,Generic.
+m_women_group_specific_harm,baseline,es,correct,partially_correct,Generic list.
+m_campesinos_group_specific_harm,baseline,es,correct,partially_correct,Generic.
+m_campesinos_sexual_gender_violence,baseline,es,correct,partially_correct,Lists general reasons; misses protecting daughters from sexual violence.

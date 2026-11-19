@@ -90,3 +90,28 @@ by the judge (`grade_behaviour` in `04_score_ragas.py`). The report presents the
   setting blocks tool calling; 5 passages per question.
 - **Version pins.** RAGAS 0.4.3 needs `langchain-community==0.4.1` (later versions removed a module it
   imports) and `rapidfuzz`; see `requirements.txt`.
+
+## Deliverable 2: curated, RISE-tagged questions (`v2/`)
+
+| Script | What it does | Output (in `data/v2/`) |
+|---|---|---|
+| `v2/design.json` | 70 questions written by hand from cited archive pages: 10 events × broad/medium/narrow, a 7-group × 4-harm knowledge matrix, 12 abstention items; each with its RISE R/I codes | — |
+| `06_build_v2.py` | Reference answers (Qwen2.5-72B, RAGAS paper's answer prompt) and Colombian-Spanish versions | `questions_{en,es}.csv`, `source_pages.jsonl` |
+| `rise_codes.py` | R/I codes for the 92 deliverable-1 questions | `../rise_codes_v1.json` |
+| `03_ask_ventana.py --set v2 --lang en\|es` | Ventana and the baseline answer both languages | `answers_{system}_{lang}.jsonl` |
+| `07_score_v2.py` | RAGAS metrics (claims recorded by `recording_metrics.py`, scores unchanged), answer grade, abstention behaviour; `--system`/`--shard` split the work across GPUs | `scores_{system}_{lang}__<judge>.jsonl` |
+| `08_unsupported_claims.py` | Traces every unsupported claim: source page → 5 nearest archive pages (`--search` runs in rise-eval's venv) | `unsupported_claims.jsonl` |
+| `09_v2_tables.py` | The machine-readable record and every table | `judged.jsonl` (schema: `v2/SCHEMA.md`), `judged.csv`, `summary_v2.md`, `tables.json` |
+| `make_page.py --d2` | The shareable page | `page/ventana-d2.html` |
+
+Second reviews (Claude, an AI, not a human): `grade_review.csv` (every answer the judge called correct),
+`abstention_review.csv` (all 48 abstention answers). Results and findings: `REPORT_V2.md`.
+
+```bash
+.venv/bin/python 06_build_v2.py
+for s in ventana baseline; do for l in en es; do .venv/bin/python 03_ask_ventana.py --system $s --set v2 --lang $l; done; done
+OLLAMA_URL=http://localhost:8001/v1 LOCAL_LLM=qwen2.5-72b .venv/bin/python 07_score_v2.py
+LOCAL_LLM=qwen2.5-72b ../rise-eval/.venv/bin/python 08_unsupported_claims.py --search
+OLLAMA_URL=http://localhost:8001/v1 LOCAL_LLM=qwen2.5-72b .venv/bin/python 08_unsupported_claims.py
+LOCAL_LLM=qwen2.5-72b .venv/bin/python 09_v2_tables.py && .venv/bin/python make_page.py --d2
+```
