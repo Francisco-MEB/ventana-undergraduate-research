@@ -495,7 +495,7 @@ function jshow(){const r=J.find(x=>x.qid===jq.value&&x.system===js.value&&x.lang
 if(!r){jo.textContent="No record for this combination.";return}
 const v=Object.assign({},r);v.retrieved_passages=(r.retrieved_passages||[]).map(p=>Object.assign({},p,{text:(p.text||"").slice(0,300)+(p.text&&p.text.length>300?" … [full text in judged.jsonl]":"")}));
 jo.textContent=JSON.stringify(v,null,1)}
-fetch("judged.jsonl").then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(t=>{J=t.split("\n").filter(Boolean).map(l=>JSON.parse(l));
+fetch("judged.jsonl").then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(t=>{J=t.split(String.fromCharCode(10)).filter(Boolean).map(l=>JSON.parse(l));
 [...new Set(J.map(x=>x.qid))].forEach(q=>{const o=document.createElement("option");o.value=q;o.textContent=q;jq.appendChild(o)});
 jst.textContent=J.length+" records loaded";jshow()}).catch(()=>{jst.textContent="judged.jsonl is not published next to this page; it is in ragas-eval/data/v2/."});
 [jq,js,jl].forEach(x=>x.addEventListener("change",jshow));
