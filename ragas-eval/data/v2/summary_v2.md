@@ -11,6 +11,7 @@ Judge: qwen2.5-72b. RAGAS 0.4.3. Ventana = POST /api/ask (default tool path, 5 p
 | context_relevance | 0.94 (n=58) | 0.94 (n=58) | n/a | n/a |
 | context_recall | 0.82 (n=58) | 0.75 (n=58) | n/a | n/a |
 | factual_correctness | 0.38 (n=58) | 0.37 (n=58) | 0.42 (n=58) | 0.38 (n=58) |
+| factual_correctness_recall | 0.67 (n=58) | 0.67 (n=58) | 0.49 (n=58) | 0.49 (n=58) |
 
 ## 2. Abstention
 

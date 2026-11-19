@@ -32,7 +32,8 @@ The 70 questions come in three kinds:
 | Answer Relevance | 0.83 | 0.78 | 0.86 | 0.79 |
 | Context Relevance | 0.94 | 0.94 | – | – |
 | Context Recall | 0.82 | 0.75 | – | – |
-| Factual Correctness | 0.38 | 0.37 | 0.42 | 0.38 |
+| Factual Correctness (default) | 0.38 | 0.37 | 0.42 | 0.38 |
+| **Factual Correctness (recall mode)** | **0.67** | **0.67** | 0.49 | 0.49 |
 
 "–" means the measure needs the archive pages a chatbot retrieved, and the base model retrieves none.
 What each measure means:
@@ -43,10 +44,26 @@ What each measure means:
 - **Context Recall**: do those pages contain what the correct answer needs?
 - **Factual Correctness**: does the answer match the correct (reference) answer?
 
-**Why Factual Correctness is low even though most answers are right.** It counts every statement in the answer and
-penalises any that are not in the short reference answer. Ventana writes long answers full of true extra detail, so
-it loses points for being thorough. Example: Ventana gave exactly the right number for the falsos positivos (6,402)
-and scored 0.29. The "Correct / Partly / Wrong" table is the better guide to whether an answer is right.
+**Why there are two Factual Correctness rows.** Factual Correctness combines two checks:
+
+| | Ventana (EN) | Base model (EN) |
+|---|---|---|
+| Facts of the correct answer that the chatbot stated (recall) | **0.61** | 0.31 |
+| Chatbot's statements that are also in the correct answer (precision) | 0.29 | 0.39 |
+| Average answer length | 325 words | 155 words |
+
+The correct (reference) answers are short, about 4 statements. Ventana writes about 11, and every true extra detail
+that is not in the short reference counts against it on precision. The default score averages the two checks, so
+Ventana's large lead on stating the right facts is cancelled by its longer answers.
+
+Example, where both chatbots answered correctly: *"How many people did the JEP establish were killed in the falsos
+positivos?"* (6,402). Ventana gave 6,402 plus 9 sentences of true background and scored 0.18. The base model gave
+6,402 plus 2 sentences and scored 0.50.
+
+RAGAS has a built-in **recall mode** for this situation: it scores only whether the correct answer's facts are in the
+answer. We computed it with RAGAS's own formula from the same checks (no new grading), so both rows come from one
+run. The default score is kept above so nothing is hidden. Recall mode agrees with the hand-checked
+Correct / Partly / Wrong table.
 
 ## 2. Key findings
 

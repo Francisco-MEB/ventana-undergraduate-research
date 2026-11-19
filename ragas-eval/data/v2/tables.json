@@ -79,6 +79,22 @@
   "factual_correctness|baseline|es": [
    0.38,
    58
+  ],
+  "factual_correctness_recall|ventana|en": [
+   0.67,
+   58
+  ],
+  "factual_correctness_recall|ventana|es": [
+   0.67,
+   58
+  ],
+  "factual_correctness_recall|baseline|en": [
+   0.49,
+   58
+  ],
+  "factual_correctness_recall|baseline|es": [
+   0.49,
+   58
   ]
  },
  "abstention": {

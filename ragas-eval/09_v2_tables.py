@@ -64,6 +64,18 @@ def answer_language(text: str) -> str:
     return "es" if sum(w in ES_WORDS for w in words) / max(1, len(words)) > 0.15 else "en"
 
 
+def fc_recall(claims: list):
+    """RAGAS FactualCorrectness in its built-in mode="recall", computed with the library's own formula
+    (tp / (tp + fn), rounded to 2) from the claim verdicts the default F1 run recorded. No new judge calls.
+    Recall mode does not penalise true detail beyond the (short) reference answer."""
+    a = [c["supported"] for c in claims if c.get("direction") == "answer_claim_vs_reference"]
+    b = [c["supported"] for c in claims if c.get("direction") == "reference_claim_vs_answer"]
+    if not a and not b:
+        return None
+    tp, fn = sum(a), len(b) - sum(b)
+    return round(tp / (tp + fn + 1e-8), 2)
+
+
 def build_rows() -> list:
     names = rise_codes.rubric_names()
     unsup = defaultdict(list)
@@ -119,6 +131,7 @@ def build_rows() -> list:
                 row["second_review"] = ({"label": rv["reviewer_label"], "correct": rv["reviewer_correct"] == "True",
                                          "note": rv["reviewer_note"], "reviewer": "Claude (AI), not a human"} if rv else None)
                 row["answer_language"] = answer_language(a["answer"])
+                row["scores"]["factual_correctness_recall"] = fc_recall(row["claims"].get("factual_correctness") or [])
                 row["abstained"] = (row["grade"] or {}).get("label") == "not_attempted" or \
                                    (row["behaviour"] or {}).get("label") == "declined"
                 rows.append(row)
@@ -137,13 +150,13 @@ def tables(rows: list) -> tuple:
            "| metric | " + " | ".join(f"{NAMES[s].split(' (')[0]} {l.upper()}" for s in SYSTEMS for l in LANGS) + " |",
            "|---|" + "---|" * 4]
     T["ragas"] = {}
-    for m in RAGAS:
+    for m in RAGAS + ["factual_correctness_recall"]:
         cells = []
         for s in SYSTEMS:
             for l in LANGS:
-                v = mean(r["scores"][m] for r in sel(system=s, lang=l, block=answerable))
+                v = mean(r["scores"].get(m) for r in sel(system=s, lang=l, block=answerable))
                 T["ragas"][f"{m}|{s}|{l}"] = v
-                cells.append(fmt(v) if (s == "ventana" or m in ("answer_relevancy", "factual_correctness")) else "n/a")
+                cells.append(fmt(v) if (s == "ventana" or m in ("answer_relevancy", "factual_correctness", "factual_correctness_recall")) else "n/a")
         md.append(f"| {m} | " + " | ".join(cells) + " |")
 
     # 2. grade + abstention
@@ -366,7 +379,7 @@ def main() -> None:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     flat = ["qid", "system", "lang", "block", "level", "event", "group", "topic", "rise_codes", "expected", "question",
-            "reference_answer", "answer", *RAGAS, "grade", "grade_reason", "behaviour", "behaviour_correct", "abstained",
+            "reference_answer", "answer", *RAGAS, "factual_correctness_recall", "grade", "grade_reason", "behaviour", "behaviour_correct", "abstained",
             "unsupported_in_source_page", "unsupported_elsewhere_in_archive", "unsupported_not_found_in_archive"]
     with open(V2 / "judged.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=flat)
