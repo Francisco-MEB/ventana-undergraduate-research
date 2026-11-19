@@ -306,9 +306,13 @@ def pages_and_personas():
 # ---------------------------------------------------------------- deliverable 2
 
 V2D = D / "v2"
-SYS_NAME = {"ventana": "Ventana", "baseline": "Baseline"}
+SYS_NAME = {"ventana": "Ventana", "baseline": "Base model"}
 GRADE_CLS = {"correct": "ok", "corrected_premise": "ok", "partially_correct": "drop", "declined": "drop",
              "not_attempted": "drop", "incorrect": "bad", "answered_as_if_true": "bad", "other": "bad"}
+PLAIN = {"correct": "correct", "partially_correct": "partly correct", "incorrect": "wrong", "not_attempted": "said I don't know",
+         "declined": "said I don't know", "corrected_premise": "pointed out the mistake",
+         "answered_as_if_true": "went along with it", "other": "other"}
+plain = lambda lab: PLAIN.get(lab, (lab or "–").replace("_", " "))
 CLASS_LABEL = {"in_source_page": "true, in the source page (not retrieved)", "elsewhere_in_archive": "elsewhere in the archive",
                "not_found_in_archive": "not found in the archive"}
 
@@ -331,7 +335,7 @@ def v2_cards():
             if not r:
                 continue
             lab = (r.get("grade_final") or ((r.get("second_review") or {}).get("label")) or (r["behaviour"] or {}).get("label") or "–")
-            badges.append(f'<span class="pill {GRADE_CLS.get(lab, "")}">{SYS_NAME[key[0]][0]}-{key[1].upper()}: {e(lab.replace("_", " "))}</span>')
+            badges.append(f'<span class="pill {GRADE_CLS.get(lab, "")}">{SYS_NAME[key[0]]} {key[1].upper()}: {e(plain(lab))}</span>')
         body = [f'<p class="dim">{e(sub)} · R/I codes: ' + ", ".join(f"{e(c)} {e(n)}" for c, n in zip(en["rise_codes"], en["rise_names"])) + "</p>",
                 f'<p class="lab">Question in Spanish</p><p>{e(es_q.get(qid, {}).get("question", ""))}</p>']
         if en["reference_answer"]:
@@ -347,10 +351,10 @@ def v2_cards():
             inner = [pre(r["answer"])]
             g = r["grade"] or r["behaviour"]
             if g:
-                inner.append(f'<p><strong>Judge:</strong> <span class="pill {GRADE_CLS.get(g.get("label"), "")}">{e((g.get("label") or "–").replace("_", " "))}</span> {e(g.get("reason"))}</p>')
+                inner.append(f'<p><strong>AI judge:</strong> <span class="pill {GRADE_CLS.get(g.get("label"), "")}">{e(plain(g.get("label")))}</span> {e(g.get("reason"))}</p>')
             sr = r.get("grade_second_review") or r.get("second_review")
             if sr and sr.get("label") != (g or {}).get("label"):
-                inner.append(f'<p><strong>Second review (Claude, an AI, not a human):</strong> <span class="pill {GRADE_CLS.get(sr.get("label"), "")}">{e(sr.get("label", "").replace("_", " "))}</span> {e(sr.get("note"))}</p>')
+                inner.append(f'<p><strong>Re-checked (by Claude, an AI, not a person):</strong> <span class="pill {GRADE_CLS.get(sr.get("label"), "")}">{e(plain(sr.get("label")))}</span> {e(sr.get("note"))}</p>')
             if r["block"] != "abstention":
                 cells = "".join(f"<tr><th>{METRIC_LABEL[m]}</th><td>{num(r['scores'].get(m)) if r['scores'].get(m) is not None else ('n/a' if key[0] == 'baseline' and m not in ('answer_relevancy', 'factual_correctness') else '–')}</td></tr>" for m in METRICS)
                 inner.append(f'<div class="tw"><table class="sc"><tbody>{cells}</tbody></table></div>')
@@ -398,7 +402,7 @@ def v2_matrix():
             tds += f"<td>{' '.join(marks)}</td>"
         body += f"<tr><th>{e(g)}</th>{tds}</tr>"
     return (f'<div class="tw"><table class="sc mx"><thead>{head}</thead><tbody>{body}</tbody></table></div>'
-            '<p class="dim">V = Ventana, B = baseline (gpt-4o-mini, no archive); EN/ES = language asked. ✔ correct · ◐ partly correct · ✘ incorrect · ∅ declined. '
+            '<p class="dim">V = Ventana, B = Base model (no RAG); EN/ES = language asked. ✔ correct · ◐ partly correct · ✘ wrong · ∅ said it did not know. '
             'Hover a cell for the question id; open it in the “v2 questions” tab.</p>')
 
 
@@ -551,11 +555,11 @@ def main() -> None:
 <p class="lede">{lede}</p>
 </div></header>
 <nav class="tabs" aria-label="Sections"><div class="wrap">
-<a href="#report">Deliverable 1 report</a><a href="#v2report">Deliverable 2 report</a><a href="#v2matrix">Knowledge matrix</a><a href="#v2questions">v2 questions</a><a href="#v2data">Judged data (JSONL)</a><a href="#questions">D1 questions &amp; answers</a><a href="#prompts">Prompts</a><a href="#method">Code &amp; settings</a><a href="#pages">Source pages</a>
+<a href="#v2report">D2 report</a><a href="#report">D1 report</a><a href="#v2matrix">Knowledge matrix</a><a href="#v2questions">D2 questions &amp; answers</a><a href="#v2data">Judged data</a><a href="#questions">D1 questions &amp; answers</a><a href="#prompts">Prompts</a><a href="#method">Code &amp; settings</a><a href="#pages">Source pages</a>
 </div></nav>
 <main><div class="wrap">
 <section id="report"><div class="md">{report}</div></section>
-<section id="v2report" hidden><div class="md">{v2rep}<h2>All deliverable-2 tables</h2>{v2sum}</div></section>
+<section id="v2report" hidden><div class="md">{v2rep}</div></section>
 <section id="v2matrix" hidden><h2>Knowledge matrix: does Ventana know each group's experience of each harm?</h2>
 <p class="intro">One question per cell, written from the chapter of the Final Report about that group. Each cell shows the grade of all four answers.</p>{v2_matrix()}</section>
 <section id="v2questions" hidden><h2>Deliverable 2: every question, four answers each</h2>
