@@ -327,7 +327,7 @@ def v2_cards():
     for qid, variants in by.items():
         first = next(iter(variants.values()))
         en = variants.get(("ventana", "en")) or first
-        tag = {"event": f"Event · {en['level']}", "matrix": "Knowledge matrix", "abstention": "Abstention"}[en["block"]]
+        tag = {"event": f"Event · {en['level']}", "matrix": "Groups and harms", "abstention": "Trick question"}[en["block"]]
         sub = en["event"] or (f"{en['group']} · {en['topic'].replace('_', ' ')}" if en["group"] else en["expected"].replace("_", " "))
         badges = []
         for key in (("ventana", "en"), ("ventana", "es"), ("baseline", "en"), ("baseline", "es")):
@@ -526,7 +526,7 @@ def main() -> None:
     v2sum = markdown.markdown((V2D / "summary_v2.md").read_text(encoding="utf-8"), extensions=["tables"]) \
         if (V2D / "summary_v2.md").exists() else ""
     schema = markdown.markdown((HERE / "v2" / "SCHEMA.md").read_text(encoding="utf-8"), extensions=["tables"])
-    f2 = [("all", "All"), ("event", "Events (broad / medium / narrow)"), ("matrix", "Knowledge matrix"), ("abstention", "Abstention")]
+    f2 = [("all", "All"), ("event", "Well-known events"), ("matrix", "Groups and harms"), ("abstention", "Trick questions")]
     f2btn = "".join(f'<button type="button" data-f2="{k}" aria-pressed="{"true" if k == "all" else "false"}">{e(v)}</button>' for k, v in f2)
     filters = [("kept", "All kept"), ("well-formed", "Well-formed"), ("underspecified", "Underspecified"), ("near-duplicate", "Near-duplicates"),
                ("single", "Single-page"), ("multi", "Multi-page"), ("behaviour", "Behaviour (not RAGAS)")] + \
