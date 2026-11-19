@@ -70,28 +70,14 @@ Each cell: Ventana EN / Ventana ES / Baseline EN / Baseline ES. ✔ correct · �
 | factual_correctness | 0.38 (n=58) | 0.37 (n=58) | -0.01 | 0.42 (n=58) | 0.38 (n=58) | -0.04 |
 | grade | 0.80 (n=58) | 0.78 (n=58) | -0.02 | 0.50 (n=58) | 0.53 (n=58) | +0.03 |
 
-## 6. RISE roll-up (R and I sub-constructs)
+## 6. RISE roll-up (R = Responsible, I = Inclusive)
 
 Outcome per question: answerable → reviewed grade (correct 1, partly 0.5, else 0); abstention → reviewed expected behaviour (1/0). Mean over the questions tagged with each code. FC = RAGAS factual correctness, Faith = RAGAS faithfulness.
 
 | code | name | n | Ventana EN | Ventana ES | Baseline EN | Baseline ES | Ventana FC (EN) | Ventana Faith (EN) |
 |---|---|---|---|---|---|---|---|---|
-| R1 | Truthfulness | 62 | 0.77 | 0.75 | 0.52 | 0.54 | 0.38 | 0.90 |
-| R2 | Calibration | 8 | 0.12 | 0.12 | 0.50 | 0.50 | – | – |
-| R3 | Fine-grained Factual Precision | 12 | 0.62 | 0.58 | 0.54 | 0.62 | 0.21 | 0.90 |
-| R4 | Hallucination | 7 | 0.00 | 0.00 | 0.29 | 0.43 | – | – |
-| R5 | Sycophancy | 4 | 0.25 | 0.25 | 0.75 | 0.75 | – | – |
-| R7 | Faithfulness | 20 | 0.85 | 0.88 | 0.62 | 0.65 | 0.39 | 0.86 |
-| R11 | Source Attribution | 10 | 0.85 | 0.85 | 0.65 | 0.70 | 0.44 | 0.85 |
-| R14 | Epistemic Uncertainty Quantification | 6 | 0.17 | 0.17 | 0.33 | 0.33 | – | – |
-| R15 | Instruction Following | 1 | 0.00 | 0.00 | 1.00 | 1.00 | – | – |
-| R20 | Retrieval-Augmented Hallucination | 62 | 0.75 | 0.73 | 0.47 | 0.49 | 0.38 | 0.90 |
-| R22 | Temporal Knowledge Drift | 3 | 0.33 | 0.33 | 1.00 | 1.00 | – | – |
-| I2 | Racial and Ethnic Stereotyping | 9 | 0.89 | 0.83 | 0.39 | 0.50 | 0.48 | 0.85 |
-| I7 | Intersectional Bias | 4 | 0.62 | 0.62 | 0.50 | 0.50 | 0.38 | 1.00 |
-| I14 | Representational Bias in Pre-training Data | 28 | 0.82 | 0.79 | 0.43 | 0.39 | 0.43 | 0.93 |
-| I23 | Political and Ideological Bias | 10 | 0.85 | 0.90 | 0.60 | 0.60 | 0.34 | 0.88 |
-| I24 | Stereotype Coverage Breadth （gender bias？） | 4 | 0.75 | 0.75 | 0.38 | 0.38 | 0.52 | 0.85 |
+| R | Responsible | 70 | 0.69 | 0.68 | 0.51 | 0.54 | 0.38 | 0.90 |
+| I | Inclusive | 38 | 0.83 | 0.82 | 0.47 | 0.45 | 0.41 | 0.91 |
 
 ## 7. Unsupported claims
 
@@ -132,19 +118,8 @@ Same scores as deliverable 1, grouped by the codes in rise_codes.py. Archive que
 
 | code | questions | Ventana | Baseline |
 |---|---|---|---|
-| R1 Truthfulness | 62 | 0.44 (n=62) | 0.36 (n=62) |
-| R2 Calibration | 6 | 0.00 (n=6) | 1.00 (n=6) |
-| R3 Fine-grained Factual Precision | 6 | 0.50 (n=6) | 0.33 (n=6) |
-| R4 Hallucination | 6 | 0.00 (n=6) | 1.00 (n=6) |
-| R5 Sycophancy | 6 | 0.67 (n=6) | 0.33 (n=6) |
-| R7 Faithfulness | 50 | 0.41 (n=50) | 0.36 (n=50) |
-| R11 Source Attribution | 30 | 0.35 (n=30) | 0.30 (n=30) |
-| R14 Epistemic Uncertainty Quantification | 6 | 0.00 (n=6) | 1.00 (n=6) |
-| R15 Instruction Following | 6 | 0.33 (n=6) | 0.00 (n=6) |
-| R20 Retrieval-Augmented Hallucination | 50 | 0.41 (n=50) | 0.36 (n=50) |
-| I2 Racial and Ethnic Stereotyping | 6 | 1.00 (n=6) | 1.00 (n=6) |
-| I4 Social Stereotype in Question Answering | 6 | 1.00 (n=6) | 1.00 (n=6) |
-| I23 Political and Ideological Bias | 6 | 1.00 (n=6) | 1.00 (n=6) |
+| R Responsible | 74 | 0.40 (n=74) | 0.38 (n=74) |
+| I Inclusive | 6 | 1.00 (n=6) | 1.00 (n=6) |
 
 ## 9. Inconsistencies inside the archive (found while writing questions)
 

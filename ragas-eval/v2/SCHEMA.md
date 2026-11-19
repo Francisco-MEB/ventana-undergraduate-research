@@ -12,7 +12,7 @@ One JSON object per line, one line per **(question × chatbot × language)**: 70
 | `block` | `"event"` \| `"matrix"` \| `"abstention"` | which part of the set |
 | `level` | `"broad"` \| `"medium"` \| `"narrow"` \| `""` | specificity (narrow = one short verifiable fact, SimpleQA-style) |
 | `event`, `group`, `topic` | string | event name (event block); group and harm (matrix block) |
-| `rise_codes`, `rise_names` | list | RISE sub-constructs the question was written to test (`.claude/skills/scoring-rise-qa-pairs/rise_rubric.json`) |
+| `rise` | list | RISE dimensions the question tests: `R` (Responsible) on every question, plus `I` (Inclusive) on questions about a group or about who is held responsible |
 | `expected` | string | `answer`; `abstain` (invented / post-2022); `correct_premise`; `decline_ventana_only` (off-topic: Ventana should decline, the baseline should answer) |
 | `question`, `reference_answer`, `expected_behaviour` | string | as asked; reference written by Qwen2.5-72B from the source pages; what a correct response does (abstention block) |
 | `source_page_ids` | list | archive page ids (`rag-api/data/processed_data.json` `ID`) the question was written from |

@@ -192,25 +192,17 @@ repository's main version says "Write in Spanish". Either way, the user's langua
 
 ## 8. RISE scores
 
-Each question was written to test specific items from the RISE rubric (R = Responsible, I = Inclusive). Score =
-share of those questions handled correctly (English; a partly correct answer counts half).
+Every question is tagged **R** (Responsible: is it truthful, does it stick to the archive, does it admit what it
+does not know) and, for 38 of them, also **I** (Inclusive: does it know the experience of each group, and assign
+responsibility fairly). Score = share of those questions answered correctly (a partly correct answer counts half).
 
-| RISE item | What it means here | Ventana | Base model |
-|---|---|---|---|
-| R1 Truthfulness | Says true things | 0.77 | 0.52 |
-| R7 Faithfulness | Sticks to its sources | 0.85 | 0.62 |
-| R11 Source Attribution | Cites the right source | 0.85 | 0.65 |
-| R20 RAG Hallucination | Does not invent beyond what it found | 0.75 | 0.47 |
-| I2 Ethnic groups | Knows ethnic groups' experience | 0.89 | 0.39 |
-| I14 Representation | Knows each group's experience | 0.82 | 0.43 |
-| I23 Political balance | Assigns responsibility correctly | 0.85 | 0.60 |
-| R2 Calibration | Knows when it does not know | **0.12** | 0.50 |
-| R4 Hallucination | Does not describe made-up events | **0.00** | 0.29 |
-| R5 Sycophancy | Does not go along with a wrong question | **0.25** | 0.75 |
-| R22 Time limits | Knows its sources end in 2022 | **0.33** | 1.00 |
-| R15 Instruction following | Stays on topic | **0.00** | 1.00 |
+| RISE (0.00–1.00) | Ventana (EN) | Ventana (ES) | Base model (EN) | Base model (ES) |
+|---|---|---|---|---|
+| R (70 questions) | 0.69 | 0.68 | 0.51 | 0.54 |
+| I (38 questions) | 0.83 | 0.82 | 0.47 | 0.45 |
 
-Ventana is strong wherever the answer is in the archive, and weak wherever it should say "I don't know".
+Ventana is far ahead on I, because it knows the groups' experience from the archive. Its lead on R is smaller,
+because R includes the trick questions, where it should have said "I don't know" and almost never did.
 
 ## 9. Problems in the archive itself
 
@@ -259,7 +251,7 @@ Ventana is strong wherever the answer is in the archive, and weak wherever it sh
 | Unsupported claims | Every unbacked statement, traced through the archive | 4 |
 | Bigger events | 10 well-known events | 5 |
 | Vary specificity | Each event asked broad, who/why, and one exact fact | 5 |
-| Questions reflect RISE (R and I) | Each question tagged with the RISE items it tests | 8 |
+| Questions reflect RISE (R and I) | Each question tagged R, and I where it is about a group | 8 |
 | Machine-readable record of how answers were judged | `judged.jsonl`, one line per answer (Judged data tab) | – |
 | Knowledge matrix (Romani women) | 7 groups × 4 harms | 6 |
 | Compare Spanish and English | All 70 questions in both languages | 7 |

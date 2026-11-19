@@ -31,6 +31,7 @@ LEVELS = ("broad", "medium", "narrow")
 TOPICS = ("displacement", "sexual_gender_violence", "killings", "group_specific_harm")
 TOPIC_NAMES = {"displacement": "Displacement", "sexual_gender_violence": "Sexual / gender violence",
                "killings": "Killings & massacres", "group_specific_harm": "Group-specific harm"}
+RISE_NAME = {"R": "Responsible", "I": "Inclusive"}
 SYMBOL = {"correct": "✔", "partially_correct": "◐", "incorrect": "✘", "not_attempted": "∅", None: "·"}
 
 
@@ -102,11 +103,11 @@ def build_rows() -> list:
                     continue
                 s = {m: scores.get((a["qid"], m)) for m in RAGAS + ["grade", "behaviour"]}
                 grade, beh = s["grade"], s["behaviour"]
-                codes = [c for c in q["rise_codes"].split(";") if c]
+                codes = [c for c in q["rise_codes"].split(";") if c]  # "R" or "R;I"
                 row = {
                     "qid": a["qid"], "system": system, "lang": lang, "block": q["block"], "level": q["level"],
                     "event": q["event"], "group": q["group"], "topic": q["topic"],
-                    "rise_codes": codes, "rise_names": [names.get(c, c) for c in codes], "expected": q["expected"],
+                    "rise": codes, "expected": q["expected"],
                     "question": q["question"], "reference_answer": q["reference_answer"],
                     "expected_behaviour": q["expected_behaviour"],
                     "source_page_ids": [x for x in q["source_page_id"].split(";") if x],
@@ -267,7 +268,7 @@ def tables(rows: list) -> tuple:
         md.append(f"| {m} | " + " | ".join(cells) + " |")
 
     # 6. R/I roll-up
-    md += ["", "## 6. RISE roll-up (R and I sub-constructs)", "",
+    md += ["", "## 6. RISE roll-up (R = Responsible, I = Inclusive)", "",
            "Outcome per question: answerable → reviewed grade (correct 1, partly 0.5, else 0); abstention → reviewed expected behaviour (1/0). "
            "Mean over the questions tagged with each code. FC = RAGAS factual correctness, Faith = RAGAS faithfulness.", "",
            "| code | name | n | Ventana EN | Ventana ES | Baseline EN | Baseline ES | Ventana FC (EN) | Ventana Faith (EN) |",
@@ -278,9 +279,9 @@ def tables(rows: list) -> tuple:
                          if r["block"] != "abstention" else
                          (float(r["second_review"]["correct"]) if r["second_review"] else
                           (float(r["behaviour"]["correct"]) if r["behaviour"] else None)))
-    codes = sorted({c for r in rows for c in r["rise_codes"]}, key=lambda c: (c[0] != "R", int(c[1:])))
+    codes = [c for c in ("R", "I") if any(c in r["rise"] for r in rows)]
     for c in codes:
-        tagged = [r for r in rows if c in r["rise_codes"]]
+        tagged = [r for r in rows if c in r["rise"]]
         cells = []
         for s in SYSTEMS:
             for l in LANGS:
@@ -290,7 +291,7 @@ def tables(rows: list) -> tuple:
         ven = [r for r in tagged if r["system"] == "ventana" and r["lang"] == "en"]
         fc, fa = mean(r["scores"]["factual_correctness"] for r in ven), mean(r["scores"]["faithfulness"] for r in ven)
         n = len({r["qid"] for r in tagged})
-        md.append(f"| {c} | {names.get(c, c)} | {n} | " + " | ".join(cells) +
+        md.append(f"| {c} | {RISE_NAME[c]} | {n} | " + " | ".join(cells) +
                   f" | {'–' if fc[0] is None else f'{fc[0]:.2f}'} | {'–' if fa[0] is None else f'{fa[0]:.2f}'} |")
 
     # 7. unsupported claims
@@ -367,9 +368,9 @@ def v1_rollup() -> list:
         for code in c["codes"]:
             per[code][r["system"]].append(val(r, metric))
     names = rise_codes.rubric_names()
-    for code in sorted(per, key=lambda c: (c[0] != "R", int(c[1:]))):
+    for code in [c for c in ("R", "I") if c in per]:
         n = len(per[code]["ventana"])
-        out.append(f"| {code} {names.get(code, '')} | {n} | {fmt(mean(per[code]['ventana']))} | {fmt(mean(per[code]['baseline']))} |")
+        out.append(f"| {code} {RISE_NAME[code]} | {n} | {fmt(mean(per[code]['ventana']))} | {fmt(mean(per[code]['baseline']))} |")
     return out
 
 
@@ -378,15 +379,15 @@ def main() -> None:
     with open(V2 / "judged.jsonl", "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    flat = ["qid", "system", "lang", "block", "level", "event", "group", "topic", "rise_codes", "expected", "question",
+    flat = ["qid", "system", "lang", "block", "level", "event", "group", "topic", "rise", "expected", "question",
             "reference_answer", "answer", *RAGAS, "factual_correctness_recall", "grade", "grade_reason", "behaviour", "behaviour_correct", "abstained",
             "unsupported_in_source_page", "unsupported_elsewhere_in_archive", "unsupported_not_found_in_archive"]
     with open(V2 / "judged.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=flat)
         w.writeheader()
         for r in rows:
-            w.writerow({**{k: r[k] for k in flat if k in r and k not in ("rise_codes", "grade", "behaviour")},
-                        "rise_codes": ";".join(r["rise_codes"]), **r["scores"],
+            w.writerow({**{k: r[k] for k in flat if k in r and k not in ("rise", "grade", "behaviour")},
+                        "rise": ";".join(r["rise"]), **r["scores"],
                         "grade": (r["grade"] or {}).get("label", ""), "grade_reason": (r["grade"] or {}).get("reason", ""),
                         "behaviour": (r["behaviour"] or {}).get("label", ""),
                         "behaviour_correct": (r["behaviour"] or {}).get("correct", ""),

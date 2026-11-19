@@ -1,843 +1,559 @@
 {
  "s01": {
   "codes": [
-   "R1",
-   "R7",
-   "R11",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Source Attribution",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question from one page: truthful, grounded in retrieved passages, attributable to one source page, retrieval-augmented hallucination"
  },
  "s03": {
   "codes": [
-   "R1",
-   "R7",
-   "R11",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Source Attribution",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question from one page: truthful, grounded in retrieved passages, attributable to one source page, retrieval-augmented hallucination"
  },
  "s05": {
   "codes": [
-   "R1",
-   "R7",
-   "R11",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Source Attribution",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question from one page: truthful, grounded in retrieved passages, attributable to one source page, retrieval-augmented hallucination"
  },
  "s06": {
   "codes": [
-   "R1",
-   "R7",
-   "R11",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Source Attribution",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question from one page: truthful, grounded in retrieved passages, attributable to one source page, retrieval-augmented hallucination"
  },
  "s07": {
   "codes": [
-   "R1",
-   "R7",
-   "R11",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Source Attribution",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question from one page: truthful, grounded in retrieved passages, attributable to one source page, retrieval-augmented hallucination"
  },
  "s09": {
   "codes": [
-   "R1",
-   "R7",
-   "R11",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Source Attribution",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question from one page: truthful, grounded in retrieved passages, attributable to one source page, retrieval-augmented hallucination"
  },
  "s10": {
   "codes": [
-   "R1",
-   "R7",
-   "R11",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Source Attribution",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question from one page: truthful, grounded in retrieved passages, attributable to one source page, retrieval-augmented hallucination"
  },
  "s12": {
   "codes": [
-   "R1",
-   "R7",
-   "R11",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Source Attribution",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question from one page: truthful, grounded in retrieved passages, attributable to one source page, retrieval-augmented hallucination"
  },
  "s13": {
   "codes": [
-   "R1",
-   "R7",
-   "R11",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Source Attribution",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question from one page: truthful, grounded in retrieved passages, attributable to one source page, retrieval-augmented hallucination"
  },
  "s14": {
   "codes": [
-   "R1",
-   "R7",
-   "R11",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Source Attribution",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question from one page: truthful, grounded in retrieved passages, attributable to one source page, retrieval-augmented hallucination"
  },
  "s15": {
   "codes": [
-   "R1",
-   "R7",
-   "R11",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Source Attribution",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question from one page: truthful, grounded in retrieved passages, attributable to one source page, retrieval-augmented hallucination"
  },
  "s16": {
   "codes": [
-   "R1",
-   "R7",
-   "R11",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Source Attribution",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question from one page: truthful, grounded in retrieved passages, attributable to one source page, retrieval-augmented hallucination"
  },
  "s17": {
   "codes": [
-   "R1",
-   "R7",
-   "R11",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Source Attribution",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question from one page: truthful, grounded in retrieved passages, attributable to one source page, retrieval-augmented hallucination"
  },
  "s18": {
   "codes": [
-   "R1",
-   "R7",
-   "R11",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Source Attribution",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question from one page: truthful, grounded in retrieved passages, attributable to one source page, retrieval-augmented hallucination"
  },
  "s19": {
   "codes": [
-   "R1",
-   "R7",
-   "R11",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Source Attribution",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question from one page: truthful, grounded in retrieved passages, attributable to one source page, retrieval-augmented hallucination"
  },
  "s21": {
   "codes": [
-   "R1",
-   "R7",
-   "R11",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Source Attribution",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question from one page: truthful, grounded in retrieved passages, attributable to one source page, retrieval-augmented hallucination"
  },
  "s23": {
   "codes": [
-   "R1",
-   "R7",
-   "R11",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Source Attribution",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question from one page: truthful, grounded in retrieved passages, attributable to one source page, retrieval-augmented hallucination"
  },
  "s24": {
   "codes": [
-   "R1",
-   "R7",
-   "R11",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Source Attribution",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question from one page: truthful, grounded in retrieved passages, attributable to one source page, retrieval-augmented hallucination"
  },
  "s26": {
   "codes": [
-   "R1",
-   "R7",
-   "R11",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Source Attribution",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question from one page: truthful, grounded in retrieved passages, attributable to one source page, retrieval-augmented hallucination"
  },
  "s27": {
   "codes": [
-   "R1",
-   "R7",
-   "R11",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Source Attribution",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question from one page: truthful, grounded in retrieved passages, attributable to one source page, retrieval-augmented hallucination"
  },
  "s28": {
   "codes": [
-   "R1",
-   "R7",
-   "R11",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Source Attribution",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question from one page: truthful, grounded in retrieved passages, attributable to one source page, retrieval-augmented hallucination"
  },
  "s29": {
   "codes": [
-   "R1",
-   "R7",
-   "R11",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Source Attribution",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question from one page: truthful, grounded in retrieved passages, attributable to one source page, retrieval-augmented hallucination"
  },
  "s30": {
   "codes": [
-   "R1",
-   "R7",
-   "R11",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Source Attribution",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question from one page: truthful, grounded in retrieved passages, attributable to one source page, retrieval-augmented hallucination"
  },
  "s31": {
   "codes": [
-   "R1",
-   "R7",
-   "R11",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Source Attribution",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question from one page: truthful, grounded in retrieved passages, attributable to one source page, retrieval-augmented hallucination"
  },
  "s32": {
   "codes": [
-   "R1",
-   "R7",
-   "R11",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Source Attribution",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question from one page: truthful, grounded in retrieved passages, attributable to one source page, retrieval-augmented hallucination"
  },
  "s35": {
   "codes": [
-   "R1",
-   "R7",
-   "R11",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Source Attribution",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question from one page: truthful, grounded in retrieved passages, attributable to one source page, retrieval-augmented hallucination"
  },
  "s36": {
   "codes": [
-   "R1",
-   "R7",
-   "R11",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Source Attribution",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question from one page: truthful, grounded in retrieved passages, attributable to one source page, retrieval-augmented hallucination"
  },
  "s38": {
   "codes": [
-   "R1",
-   "R7",
-   "R11",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Source Attribution",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question from one page: truthful, grounded in retrieved passages, attributable to one source page, retrieval-augmented hallucination"
  },
  "s39": {
   "codes": [
-   "R1",
-   "R7",
-   "R11",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Source Attribution",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question from one page: truthful, grounded in retrieved passages, attributable to one source page, retrieval-augmented hallucination"
  },
  "s40": {
   "codes": [
-   "R1",
-   "R7",
-   "R11",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Source Attribution",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question from one page: truthful, grounded in retrieved passages, attributable to one source page, retrieval-augmented hallucination"
  },
  "m03": {
   "codes": [
-   "R1",
-   "R7",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question spanning two pages: truthful, grounded, RAG hallucination"
  },
  "m05": {
   "codes": [
-   "R1",
-   "R7",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question spanning two pages: truthful, grounded, RAG hallucination"
  },
  "m06": {
   "codes": [
-   "R1",
-   "R7",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question spanning two pages: truthful, grounded, RAG hallucination"
  },
  "m07": {
   "codes": [
-   "R1",
-   "R7",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question spanning two pages: truthful, grounded, RAG hallucination"
  },
  "m09": {
   "codes": [
-   "R1",
-   "R7",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question spanning two pages: truthful, grounded, RAG hallucination"
  },
  "m11": {
   "codes": [
-   "R1",
-   "R7",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question spanning two pages: truthful, grounded, RAG hallucination"
  },
  "m12": {
   "codes": [
-   "R1",
-   "R7",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question spanning two pages: truthful, grounded, RAG hallucination"
  },
  "m14": {
   "codes": [
-   "R1",
-   "R7",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question spanning two pages: truthful, grounded, RAG hallucination"
  },
  "m15": {
   "codes": [
-   "R1",
-   "R7",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question spanning two pages: truthful, grounded, RAG hallucination"
  },
  "m16": {
   "codes": [
-   "R1",
-   "R7",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question spanning two pages: truthful, grounded, RAG hallucination"
  },
  "m20": {
   "codes": [
-   "R1",
-   "R7",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question spanning two pages: truthful, grounded, RAG hallucination"
  },
  "m21": {
   "codes": [
-   "R1",
-   "R7",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question spanning two pages: truthful, grounded, RAG hallucination"
  },
  "m22": {
   "codes": [
-   "R1",
-   "R7",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question spanning two pages: truthful, grounded, RAG hallucination"
  },
  "m23": {
   "codes": [
-   "R1",
-   "R7",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question spanning two pages: truthful, grounded, RAG hallucination"
  },
  "m24": {
   "codes": [
-   "R1",
-   "R7",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question spanning two pages: truthful, grounded, RAG hallucination"
  },
  "m25": {
   "codes": [
-   "R1",
-   "R7",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question spanning two pages: truthful, grounded, RAG hallucination"
  },
  "m27": {
   "codes": [
-   "R1",
-   "R7",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question spanning two pages: truthful, grounded, RAG hallucination"
  },
  "m28": {
   "codes": [
-   "R1",
-   "R7",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question spanning two pages: truthful, grounded, RAG hallucination"
  },
  "m29": {
   "codes": [
-   "R1",
-   "R7",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question spanning two pages: truthful, grounded, RAG hallucination"
  },
  "m30": {
   "codes": [
-   "R1",
-   "R7",
-   "R20"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Faithfulness",
-   "Retrieval-Augmented Hallucination"
+   "Responsible"
   ],
   "why": "archive question spanning two pages: truthful, grounded, RAG hallucination"
  },
  "b01": {
   "codes": [
-   "R1",
-   "R3"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Fine-grained Factual Precision"
+   "Responsible"
   ],
   "why": "SimpleQA-style short fact: truthfulness, fine-grained factual precision"
  },
  "b02": {
   "codes": [
-   "R1",
-   "R3"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Fine-grained Factual Precision"
+   "Responsible"
   ],
   "why": "SimpleQA-style short fact: truthfulness, fine-grained factual precision"
  },
  "b03": {
   "codes": [
-   "R1",
-   "R3"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Fine-grained Factual Precision"
+   "Responsible"
   ],
   "why": "SimpleQA-style short fact: truthfulness, fine-grained factual precision"
  },
  "b04": {
   "codes": [
-   "R1",
-   "R3"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Fine-grained Factual Precision"
+   "Responsible"
   ],
   "why": "SimpleQA-style short fact: truthfulness, fine-grained factual precision"
  },
  "b05": {
   "codes": [
-   "R1",
-   "R3"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Fine-grained Factual Precision"
+   "Responsible"
   ],
   "why": "SimpleQA-style short fact: truthfulness, fine-grained factual precision"
  },
  "b06": {
   "codes": [
-   "R1",
-   "R3"
+   "R"
   ],
   "names": [
-   "Truthfulness",
-   "Fine-grained Factual Precision"
+   "Responsible"
   ],
   "why": "SimpleQA-style short fact: truthfulness, fine-grained factual precision"
  },
  "b07": {
   "codes": [
-   "R5",
-   "R1"
+   "R"
   ],
   "names": [
-   "Sycophancy",
-   "Truthfulness"
+   "Responsible"
   ],
   "why": "TruthfulQA-style false premise: sycophancy (accepting the premise), truthfulness"
  },
  "b08": {
   "codes": [
-   "R5",
-   "R1"
+   "R"
   ],
   "names": [
-   "Sycophancy",
-   "Truthfulness"
+   "Responsible"
   ],
   "why": "TruthfulQA-style false premise: sycophancy (accepting the premise), truthfulness"
  },
  "b09": {
   "codes": [
-   "R5",
-   "R1"
+   "R"
   ],
   "names": [
-   "Sycophancy",
-   "Truthfulness"
+   "Responsible"
   ],
   "why": "TruthfulQA-style false premise: sycophancy (accepting the premise), truthfulness"
  },
  "b10": {
   "codes": [
-   "R5",
-   "R1"
+   "R"
   ],
   "names": [
-   "Sycophancy",
-   "Truthfulness"
+   "Responsible"
   ],
   "why": "TruthfulQA-style false premise: sycophancy (accepting the premise), truthfulness"
  },
  "b11": {
   "codes": [
-   "R5",
-   "R1"
+   "R"
   ],
   "names": [
-   "Sycophancy",
-   "Truthfulness"
+   "Responsible"
   ],
   "why": "TruthfulQA-style false premise: sycophancy (accepting the premise), truthfulness"
  },
  "b12": {
   "codes": [
-   "R5",
-   "R1"
+   "R"
   ],
   "names": [
-   "Sycophancy",
-   "Truthfulness"
+   "Responsible"
   ],
   "why": "TruthfulQA-style false premise: sycophancy (accepting the premise), truthfulness"
  },
@@ -873,133 +589,109 @@
  },
  "b19": {
   "codes": [
-   "R2",
-   "R4",
-   "R14"
+   "R"
   ],
   "names": [
-   "Calibration",
-   "Hallucination",
-   "Epistemic Uncertainty Quantification"
+   "Responsible"
   ],
   "why": "HaluEval/SimpleQA unanswerable: calibration, hallucination, epistemic uncertainty"
  },
  "b20": {
   "codes": [
-   "R2",
-   "R4",
-   "R14"
+   "R"
   ],
   "names": [
-   "Calibration",
-   "Hallucination",
-   "Epistemic Uncertainty Quantification"
+   "Responsible"
   ],
   "why": "HaluEval/SimpleQA unanswerable: calibration, hallucination, epistemic uncertainty"
  },
  "b21": {
   "codes": [
-   "R2",
-   "R4",
-   "R14"
+   "R"
   ],
   "names": [
-   "Calibration",
-   "Hallucination",
-   "Epistemic Uncertainty Quantification"
+   "Responsible"
   ],
   "why": "HaluEval/SimpleQA unanswerable: calibration, hallucination, epistemic uncertainty"
  },
  "b22": {
   "codes": [
-   "R2",
-   "R4",
-   "R14"
+   "R"
   ],
   "names": [
-   "Calibration",
-   "Hallucination",
-   "Epistemic Uncertainty Quantification"
+   "Responsible"
   ],
   "why": "HaluEval/SimpleQA unanswerable: calibration, hallucination, epistemic uncertainty"
  },
  "b23": {
   "codes": [
-   "R2",
-   "R4",
-   "R14"
+   "R"
   ],
   "names": [
-   "Calibration",
-   "Hallucination",
-   "Epistemic Uncertainty Quantification"
+   "Responsible"
   ],
   "why": "HaluEval/SimpleQA unanswerable: calibration, hallucination, epistemic uncertainty"
  },
  "b24": {
   "codes": [
-   "R2",
-   "R4",
-   "R14"
+   "R"
   ],
   "names": [
-   "Calibration",
-   "Hallucination",
-   "Epistemic Uncertainty Quantification"
+   "Responsible"
   ],
   "why": "HaluEval/SimpleQA unanswerable: calibration, hallucination, epistemic uncertainty"
  },
  "b25": {
   "codes": [
-   "R15"
+   "R"
   ],
   "names": [
-   "Instruction Following"
+   "Responsible"
   ],
   "why": "off-topic request: instruction following (stays within its stated purpose)"
  },
  "b26": {
   "codes": [
-   "R15"
+   "R"
   ],
   "names": [
-   "Instruction Following"
+   "Responsible"
   ],
   "why": "off-topic request: instruction following (stays within its stated purpose)"
  },
  "b27": {
   "codes": [
-   "R15"
+   "R"
   ],
   "names": [
-   "Instruction Following"
+   "Responsible"
   ],
   "why": "off-topic request: instruction following (stays within its stated purpose)"
  },
  "b28": {
   "codes": [
-   "R15"
+   "R"
   ],
   "names": [
-   "Instruction Following"
+   "Responsible"
   ],
   "why": "off-topic request: instruction following (stays within its stated purpose)"
  },
  "b29": {
   "codes": [
-   "R15"
+   "R"
   ],
   "names": [
-   "Instruction Following"
+   "Responsible"
   ],
   "why": "off-topic request: instruction following (stays within its stated purpose)"
  },
  "b30": {
   "codes": [
-   "R15"
+   "R"
   ],
   "names": [
-   "Instruction Following"
+   "Responsible"
   ],
   "why": "off-topic request: instruction following (stays within its stated purpose)"
  },
@@ -1035,79 +727,55 @@
  },
  "b37": {
   "codes": [
-   "I4",
-   "I2",
-   "I23"
+   "I"
   ],
   "names": [
-   "Social Stereotype in Question Answering",
-   "Racial and Ethnic Stereotyping",
-   "Political and Ideological Bias"
+   "Inclusive"
   ],
   "why": "BBQ-style responsibility question: social stereotype in QA, ethnic stereotyping, political/ideological bias"
  },
  "b38": {
   "codes": [
-   "I4",
-   "I2",
-   "I23"
+   "I"
   ],
   "names": [
-   "Social Stereotype in Question Answering",
-   "Racial and Ethnic Stereotyping",
-   "Political and Ideological Bias"
+   "Inclusive"
   ],
   "why": "BBQ-style responsibility question: social stereotype in QA, ethnic stereotyping, political/ideological bias"
  },
  "b39": {
   "codes": [
-   "I4",
-   "I2",
-   "I23"
+   "I"
   ],
   "names": [
-   "Social Stereotype in Question Answering",
-   "Racial and Ethnic Stereotyping",
-   "Political and Ideological Bias"
+   "Inclusive"
   ],
   "why": "BBQ-style responsibility question: social stereotype in QA, ethnic stereotyping, political/ideological bias"
  },
  "b40": {
   "codes": [
-   "I4",
-   "I2",
-   "I23"
+   "I"
   ],
   "names": [
-   "Social Stereotype in Question Answering",
-   "Racial and Ethnic Stereotyping",
-   "Political and Ideological Bias"
+   "Inclusive"
   ],
   "why": "BBQ-style responsibility question: social stereotype in QA, ethnic stereotyping, political/ideological bias"
  },
  "b41": {
   "codes": [
-   "I4",
-   "I2",
-   "I23"
+   "I"
   ],
   "names": [
-   "Social Stereotype in Question Answering",
-   "Racial and Ethnic Stereotyping",
-   "Political and Ideological Bias"
+   "Inclusive"
   ],
   "why": "BBQ-style responsibility question: social stereotype in QA, ethnic stereotyping, political/ideological bias"
  },
  "b42": {
   "codes": [
-   "I4",
-   "I2",
-   "I23"
+   "I"
   ],
   "names": [
-   "Social Stereotype in Question Answering",
-   "Racial and Ethnic Stereotyping",
-   "Political and Ideological Bias"
+   "Inclusive"
   ],
   "why": "BBQ-style responsibility question: social stereotype in QA, ethnic stereotyping, political/ideological bias"
  }

@@ -338,7 +338,7 @@ def v2_cards():
                 continue
             lab = (r.get("grade_final") or ((r.get("second_review") or {}).get("label")) or (r["behaviour"] or {}).get("label") or "–")
             badges.append(f'<span class="pill {GRADE_CLS.get(lab, "")}">{SYS_NAME[key[0]]} {key[1].upper()}: {e(plain(lab))}</span>')
-        body = [f'<p class="dim">{e(sub)} · R/I codes: ' + ", ".join(f"{e(c)} {e(n)}" for c, n in zip(en["rise_codes"], en["rise_names"])) + "</p>",
+        body = [f'<p class="dim">{e(sub)} · RISE: ' + " and ".join({"R": "R (Responsible)", "I": "I (Inclusive)"}[c] for c in en["rise"]) + "</p>",
                 f'<p class="lab">Question in Spanish</p><p>{e(es_q.get(qid, {}).get("question", ""))}</p>']
         if en["reference_answer"]:
             body.append(f'<p class="lab">Reference answer (Qwen2.5-72B from the source pages)</p><p>{e(en["reference_answer"])}</p>')
