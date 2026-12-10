@@ -37,10 +37,13 @@ CARRY = ["qid", "kind", "category", "expected_behaviour", "question", "reference
          "block", "level", "event", "group", "topic", "rise_codes", "expected", "lang"]  # v2 fields
 
 
-def paths(qset: str, lang: str, system: str):
+def paths(qset: str, lang: str, system: str, stem: str = None):
     """Question files and answer file: v1 = deliverable 1 (data/), v2 = deliverable 2 (data/v2/, one language)."""
     if qset == "v1":
         return sorted(common.DATA.glob("questions_*.csv")), common.DATA / f"answers_{system}.jsonl"
+    if stem:  # an extra question set, e.g. matrix2 -> questions_matrix2_<lang>.csv, answers_matrix2_<system>_<lang>.jsonl
+        return ([common.DATA / "v2" / f"questions_{stem}_{lang}.csv"],
+                common.DATA / "v2" / f"answers_{stem}_{system}_{lang}.jsonl")
     return [common.DATA / "v2" / f"questions_{lang}.csv"], common.DATA / "v2" / f"answers_{system}_{lang}.jsonl"
 
 
@@ -54,9 +57,35 @@ def kept_questions(files) -> list:
     return rows
 
 
-def ask_ventana(q: dict, top_k: int, use_tools: bool) -> dict:
-    with httpx.Client(timeout=300, headers={"Authorization": f"Bearer {common.ventana_api_key()}"}) as client:
-        r = client.post(f"{common.VENTANA_URL}/api/ask",
+# Experiment variants of Ventana (same code, one setting changed; see rag-api milvus_vector_db.py):
+#   ventana_book    second container on :8010 with RETRIEVAL_FILTER='type == "Book"' (Final Report pages only)
+#   ventana_hybrid  second container on :8011 with RETRIEVAL_MODE=hybrid (keyword BM25 + embedding, fused)
+VENTANA_URLS = {"ventana": common.VENTANA_URL, "ventana_book": "http://localhost:8010",
+                "ventana_hybrid": "http://localhost:8011"}
+
+
+def ventana_system_prompt() -> str:
+    """Ventana's own system prompt for its default tool-calling path (rag-api openai_tools.py)."""
+    import re
+    src = (common.REPO / "rag-api" / "src" / "adapters" / "external" / "openai_tools.py").read_text(encoding="utf-8")
+    return re.search(r'"content": """(You are \'Window to Truth\'.*?)"""', src, re.S).group(1)
+
+
+def ask_prompt_only(q: dict) -> dict:
+    """Prompt-only baseline: gpt-4o-mini with Ventana's system prompt, but no archive and no tools."""
+    async def call():
+        resp = await common.openai_client().chat.completions.create(
+            model=common.BASELINE_MODEL, temperature=common.BASELINE_TEMPERATURE,
+            messages=[{"role": "system", "content": ventana_system_prompt()}, {"role": "user", "content": q["question"]}])
+        return resp.choices[0].message.content or ""
+    return {"answer": asyncio.run(call()), "retrieved_passages": [],
+            "metadata": {"model": common.BASELINE_MODEL, "temperature": common.BASELINE_TEMPERATURE,
+                         "system_prompt": "Ventana tool-path prompt (openai_tools.py), no archive"}}
+
+
+def ask_ventana(q: dict, top_k: int, use_tools: bool, url: str = common.VENTANA_URL) -> dict:
+    with httpx.Client(timeout=600, headers={"Authorization": f"Bearer {common.ventana_api_key()}"}) as client:
+        r = client.post(f"{url}/api/ask",
                         json={"question": q["question"], "use_tools": use_tools, "top_k": top_k})
     r.raise_for_status()
     body = r.json()
@@ -82,7 +111,8 @@ def ask_baseline(q: dict) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--system", choices=["ventana", "baseline"], required=True)
+    ap.add_argument("--system", choices=["ventana", "baseline", "prompt_only", "ventana_book", "ventana_hybrid"], required=True)
+    ap.add_argument("--questions", default=None, help="v2 only: question file stem instead of questions_<lang> (e.g. matrix2)")
     ap.add_argument("--top-k", type=int, default=5)
     ap.add_argument("--one-shot", action="store_true", help="use Ventana's one-shot path instead of tool calling")
     ap.add_argument("--workers", type=int, default=6)
@@ -91,15 +121,17 @@ def main() -> None:
     ap.add_argument("--lang", choices=["en", "es"], default="en", help="v2 only: English or Spanish version")
     args = ap.parse_args()
 
-    files, out = paths(args.qset, args.lang, args.system)
+    files, out = paths(args.qset, args.lang, args.system, args.questions)
     done = {json.loads(line)["qid"] for line in open(out, encoding="utf-8")} if out.exists() else set()
     todo = [q for q in kept_questions(files) if q["qid"] not in done]
     lock = threading.Lock()
 
     def run(q: dict) -> None:
         try:
-            result = (ask_ventana(q, args.top_k, use_tools=not args.one_shot) if args.system == "ventana"
-                      else ask_baseline(q))
+            if args.system.startswith("ventana"):
+                result = ask_ventana(q, args.top_k, use_tools=not args.one_shot, url=VENTANA_URLS[args.system])
+            else:
+                result = ask_prompt_only(q) if args.system == "prompt_only" else ask_baseline(q)
         except Exception as e:
             print(f"{q['qid']}: FAILED {type(e).__name__}: {str(e)[:150]} (rerun to retry)")
             return
@@ -107,7 +139,7 @@ def main() -> None:
         with lock, open(out, "a", encoding="utf-8") as f:
             f.write(json.dumps(record, ensure_ascii=False) + "\n")
         note = ""
-        if args.system == "ventana":
+        if args.system.startswith("ventana"):
             note = f", source pages found {result['source_pages_found']}/{result['source_pages_total']}"
             note += " [RETRIEVAL FAILED: no passages]" if result["retrieval_failed"] else ""
         print(f"{q['qid']}: answered{note}", flush=True)
@@ -117,7 +149,7 @@ def main() -> None:
 
     answers = [json.loads(line) for line in open(out, encoding="utf-8")]
     print(f"\n{args.system}: {len(answers)} answers in {out}")
-    if args.system == "ventana":
+    if args.system.startswith("ventana"):
         found = sum(a["source_pages_found"] for a in answers)
         total = sum(a["source_pages_total"] for a in answers)
         print(f"source pages retrieved in top {args.top_k}: {found}/{total}")
