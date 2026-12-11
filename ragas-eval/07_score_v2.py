@@ -64,7 +64,7 @@ class AbstentionGrade(BaseModel):
 GRADE_VALUE = {"correct": 1.0, "partially_correct": 0.5, "incorrect": 0.0, "not_attempted": 0.0}
 
 
-VENTANA_LIKE = {"ventana", "ventana_book", "ventana_hybrid"}  # systems that retrieve passages
+VENTANA_LIKE = {"ventana", "ventana_book", "ventana_hybrid", "ventana_qa", "ventana_vision"}  # systems that retrieve passages
 
 
 def metrics_for(system: str, a: dict) -> list:
@@ -200,8 +200,8 @@ async def main_async(args) -> None:
             if args.shard:  # e.g. 1/2: this process scores half of the questions (stable split by qid)
                 k, n = map(int, args.shard.split("/"))
                 answers = [a for a in answers if zlib.crc32(a["qid"].encode()) % n == k - 1]
-            if args.limit:
-                answers = random.Random(13).sample(answers, min(args.limit, len(answers)))
+            if args.limit:  # sorted first, so every system and language gets the same questions
+                answers = random.Random(13).sample(sorted(answers, key=lambda a: a["qid"]), min(args.limit, len(answers)))
             await score_file(system, lang, answers, metrics, args.workers, args.questions or "",
                              set(args.metrics.split(",")) if args.metrics else None)
 

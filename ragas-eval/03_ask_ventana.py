@@ -34,7 +34,8 @@ import common
 KEEP = {"yes", "y", "1", "keep", "true", "x"}
 CARRY = ["qid", "kind", "category", "expected_behaviour", "question", "reference_answer",
          "source_type", "source_page_id",
-         "block", "level", "event", "group", "topic", "rise_codes", "expected", "lang"]  # v2 fields
+         "block", "level", "event", "group", "topic", "rise_codes", "expected", "lang",  # v2 fields
+         "figure_id", "book", "pdf_page"]  # d3 fields
 
 
 def paths(qset: str, lang: str, system: str, stem: str = None):
@@ -60,8 +61,14 @@ def kept_questions(files) -> list:
 # Experiment variants of Ventana (same code, one setting changed; see rag-api milvus_vector_db.py):
 #   ventana_book    second container on :8010 with RETRIEVAL_FILTER='type == "Book"' (Final Report pages only)
 #   ventana_hybrid  second container on :8011 with RETRIEVAL_MODE=hybrid (keyword BM25 + embedding, fused)
+import os  # noqa: E402
+# VENTANA_URLS_<SYSTEM> (comma list) overrides the default URL, e.g. to spread answers over several replicas:
+#   VENTANA_URLS_VENTANA=http://localhost:8100,http://localhost:8101
 VENTANA_URLS = {"ventana": common.VENTANA_URL, "ventana_book": "http://localhost:8010",
-                "ventana_hybrid": "http://localhost:8011"}
+                "ventana_hybrid": "http://localhost:8011",
+                # deliverable 3: RETRIEVAL_MODE=qa (paper-style Q-A index) and the same plus VISION=on (figures)
+                "ventana_qa": "http://localhost:8020", "ventana_vision": "http://localhost:8021"}
+VENTANA_URLS = {k: os.environ.get(f"VENTANA_URLS_{k.upper()}", v) for k, v in VENTANA_URLS.items()}
 
 
 def ventana_system_prompt() -> str:
@@ -96,6 +103,9 @@ def ask_ventana(q: dict, top_k: int, use_tools: bool, url: str = common.VENTANA_
             "references": body["references"], "metadata": body["metadata"],
             "source_page_ranks": ranks,
             "source_pages_found": sum(r is not None for r in ranks), "source_pages_total": len(ranks),
+            # d3: was the exact figure the question is about among the retrieved passages?
+            "figure_found": (any(p.get("figure_id") == q.get("figure_id") for p in body["retrieved_passages"])
+                             if q.get("figure_id") else None),
             "retrieval_failed": not body["retrieved_passages"]}
 
 
@@ -111,7 +121,8 @@ def ask_baseline(q: dict) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--system", choices=["ventana", "baseline", "prompt_only", "ventana_book", "ventana_hybrid"], required=True)
+    ap.add_argument("--system", choices=["ventana", "baseline", "prompt_only", "ventana_book", "ventana_hybrid",
+                                         "ventana_qa", "ventana_vision"], required=True)
     ap.add_argument("--questions", default=None, help="v2 only: question file stem instead of questions_<lang> (e.g. matrix2)")
     ap.add_argument("--top-k", type=int, default=5)
     ap.add_argument("--one-shot", action="store_true", help="use Ventana's one-shot path instead of tool calling")
@@ -129,7 +140,9 @@ def main() -> None:
     def run(q: dict) -> None:
         try:
             if args.system.startswith("ventana"):
-                result = ask_ventana(q, args.top_k, use_tools=not args.one_shot, url=VENTANA_URLS[args.system])
+                urls = [u for u in VENTANA_URLS[args.system].split(",") if u]  # several replicas: spread questions
+                result = ask_ventana(q, args.top_k, use_tools=not args.one_shot,
+                                     url=urls[sum(map(ord, q["qid"])) % len(urls)])
             else:
                 result = ask_prompt_only(q) if args.system == "prompt_only" else ask_baseline(q)
         except Exception as e:
