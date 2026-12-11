@@ -56,10 +56,27 @@ def main() -> None:
     a = ap.parse_args()
     p = ROOT / "REPORT_D3.md"
     s = p.read_text(encoding="utf-8")
-    cost = (f"Vast.ai credit went from ${a.vast_start:.2f} to ${a.vast_end:.2f}: **${a.vast_start - a.vast_end:.2f}** for "
-            "Deliverable 3 (the starting balance was read after the image-embedding GPU had already run for a while, so the "
-            "true total is slightly higher). That paid for 1 RTX 3090 for the image embeddings, 4 A100 80 GB judges, and 1 small GPU for "
-            "the RAGAS embedding model. All of them have been destroyed.")
+    cost = "\n".join([
+        "**GPUs rented on Vast.ai (7 machines, about 14 GPU-hours), exact charges from the Vast invoice:**", "",
+        "| # | GPU | What it did | Hours | Cost |",
+        "|---|---|---|---|---|",
+        "| 1 | RTX 3090 (24 GB) | Ran **jina-embeddings-v4**: turned all 699 figure images into vectors for the picture index, then turned each question into a vector while the picture version was answering | 5.4 | $1.46 |",
+        "| 2 | A100 80 GB | **AI judge** (Qwen2.5-72B): graded a quarter of all answers, then RAGAS | 1.9 | $4.03 |",
+        "| 3 | A100 80 GB | AI judge, second quarter | 1.9 | $4.00 |",
+        "| 4 | A100 80 GB | AI judge, third quarter | 1.9 | $4.08 |",
+        "| 5 | A100 80 GB | AI judge, fourth quarter (replaced machine 6) | 1.4 | $3.46 |",
+        "| 6 | A100 80 GB | Never started (stuck loading); destroyed after 30 min | – | $0.03 |",
+        "| 7 | RTX 4000 Ada (20 GB) | Ran **bge-m3**, the small embedding model RAGAS needs to score answer relevance | 1.3 | $0.37 |",
+        "| | | **Total** | **~14** | **$17.42** |", "",
+        "About $6.50 of the total was download fees: each judge machine had to download the 41 GB judge model. "
+        "Running 4 judges at once instead of 1 cost those extra downloads but finished the grading in about 2 hours instead of 7. "
+        "Every machine was destroyed at the end.", "",
+        "**OpenAI (about $10, estimated):** gpt-4o-mini writing the 80,791 question-answer pairs and the 699 figure "
+        "descriptions, translating the test questions, and answering all 2,752 test questions plus the 280 Deliverable 2 "
+        "answers; text-embedding-3-large for all the question and description vectors.", "",
+        "**On the laptop (no models run on it):** the Ventana containers and the Milvus search database, and the scripts "
+        "that call OpenAI and the rented GPUs.",
+    ])
     for tag, body in (("RAGAS", ragas_md()), ("COST", cost)):
         s = re.sub(rf"<!--{tag}-->(.*?<!--/{tag}-->)?", f"<!--{tag}-->\n{body}\n<!--/{tag}-->", s, flags=re.S)
     p.write_text(s, encoding="utf-8")
