@@ -36,3 +36,8 @@ ragas-eval/.venv/
 ragas-eval/data/
 ragas-eval/.env
 ragas-eval/page/
+
+# Local, not for the repo
+.vscode/
+**/.Rhistory
+ragas-eval/.venv-mm/

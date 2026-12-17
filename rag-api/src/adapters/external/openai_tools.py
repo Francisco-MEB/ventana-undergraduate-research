@@ -43,7 +43,7 @@ def get_rag_context_for_tools(question: str) -> dict:
             print(f"Generated embedding with dimension: {len(embedding)}")
             
             # Search documents
-            documents = await vector_db.search_similar_documents(embedding, limit=5)
+            documents = await vector_db.search_similar_documents(embedding, limit=5, query_text=question)
             print(f"Found {len(documents)} documents from vector search")
             
             if not documents:
@@ -139,7 +139,7 @@ def generate_answer_with_tools(question: str, chat_history: List[Dict], client: 
         "content": """You are 'Window to Truth', an academic researcher specialized in the Colombian conflict and the Truth Commission. Generate responses based EXCLUSIVELY on the provided information following this EXACT format:
 
 RESPONSE FORMAT:
-- Write in Spanish (unless specifically asked otherwise)
+- Write in English (unless specifically asked otherwise)
 - Structure responses in 2-3 concise, well-developed paragraphs maximum
 - Each paragraph should focus on one main concept or aspect
 - Use in-text citations in brackets [1], [2], [3] etc. for all claims
@@ -150,12 +150,12 @@ PARAGRAPH STRUCTURE:
 - Start each paragraph with a clear topic sentence defining the concept
 - Develop the idea with specific details from the sources
 - Include concrete examples, data, or testimonies when available
-- Use academic, formal Spanish language
+- Use academic, formal English language
 - Connect concepts logically between paragraphs
 - Be direct and avoid repetitive information
 
 CITATION REQUIREMENTS:
-- Use ONLY numbered citations [1], [2], [3] throughout the text (no "Ver fuente" or other text)
+- Use ONLY numbered citations [1], [2], [3] throughout the text (no "See source" or other text)
 - Each significant claim or concept must be cited
 - Multiple citations can be used in the same sentence if needed: [1][2]
 - Cite page numbers when specific information is referenced
@@ -181,9 +181,9 @@ CONTENT GUIDELINES:
 - Keep responses focused and avoid unnecessary elaboration
 
 EXAMPLE STRUCTURE:
-La "Paz Grande" es un concepto desarrollado por la Comisión de la Verdad de Colombia para describir un futuro en el que se supere el legado del conflicto armado mediante la verdad, el reconocimiento y la reconciliación [1]. La Comisión hace un llamado a la sociedad colombiana a acoger las verdades de la tragedia del conflicto [2].
+The "Paz Grande" is a concept developed by the Colombian Truth Commission to describe a future in which the legacy of armed conflict is overcome through truth, recognition, and reconciliation [1]. The Commission calls on Colombian society to embrace the truths of the tragedy of the conflict [2].
 
-La "Paz Grande" también se refiere al entendimiento del conflicto armado en Colombia como parte de un complejo entramado de factores políticos, económicos, culturales y de narcotráfico, donde las responsabilidades son compartidas y colectivas [3].
+The "Paz Grande" also refers to the understanding of the armed conflict in Colombia as part of a complex web of political, economic, cultural, and drug trafficking factors, where responsibilities are shared and collective [3].
 
 Sources
 1. Convocatoria a la paz grande: Declaración de la Comisión para el Esclarecimiento de la Verdad, la Convivencia y la No Repetición. (2022). Colombia. Comisión de la Verdad. ISBN 978-958-53874-3-0., Page 22. https://www.comisiondelaverdad.co/convocatoria-la-paz-grande
@@ -209,6 +209,7 @@ IMPORTANT: Use the get_relevant_information tool to find comprehensive informati
     
     # List to collect all contextual information obtained
     collected_contexts = []
+    figures_shown = set()  # Deliverable-3 (VISION=on): figure ids already shown to the model in this request
     
     # Conversation loop with tools (max 3 turns to avoid loops)
     max_turns = 3
@@ -285,6 +286,11 @@ IMPORTANT: Use the get_relevant_information tool to find comprehensive informati
                         "name": "get_relevant_information",
                         "content": context
                     })
+
+            # Deliverable-3 experiment (VISION=on): show the model the figures that the search returned
+            figure_message = _figure_images_message(collected_contexts, figures_shown)
+            if figure_message:
+                messages.append(figure_message)
         
         except Exception as e:
             print(f"Error in OpenAI API call on turn {turn + 1}: {e}")
@@ -325,6 +331,34 @@ IMPORTANT: Use the get_relevant_information tool to find comprehensive informati
             "error": True,
             "contexts": collected_contexts
         }
+
+
+def _figure_images_message(collected_contexts: List[Dict], shown: set):
+    """VISION=on only: a user message carrying the images of retrieved figures not yet shown (max 2 per turn)."""
+    import base64
+    import os
+    if os.getenv("VISION", "").lower() not in ("on", "1", "true"):
+        return None
+    folder = os.getenv("FIGURES_DIR", "/figures")
+    parts = []
+    for ctx in collected_contexts:
+        for d in ctx.get("documents", []):
+            fid = (d.get("metadata") or {}).get("figure_id") or (d.get("original_fields") or {}).get("figure_id")
+            if not fid or fid in shown or len(parts) >= 2:
+                continue
+            path = next((os.path.join(folder, f"{fid}{ext}") for ext in (".jpg", ".png")
+                         if os.path.exists(os.path.join(folder, f"{fid}{ext}"))), None)
+            if not path:
+                continue
+            shown.add(fid)
+            b64 = base64.b64encode(open(path, "rb").read()).decode()
+            parts.append({"type": "text", "text": f"Figura recuperada del archivo: {d.get('title')}, página {d.get('page')} ({fid})."})
+            mime = "image/jpeg" if path.endswith(".jpg") else "image/png"
+            parts.append({"type": "image_url", "image_url": {"url": f"data:{mime};base64,{b64}", "detail": "high"}})
+    if not parts:
+        return None
+    return {"role": "user", "content": [{"type": "text", "text": "Estas son las figuras del archivo que encontró la búsqueda. "
+                                         "Úsalas si responden a la pregunta."}] + parts}
 
 
 def _format_response_with_sources(content: str, collected_contexts: List[Dict]) -> tuple[str, List[Dict]]:

@@ -212,6 +212,7 @@ class QuestionAnsweringUseCase:
                     link=(doc.get("metadata") or {}).get("link"),
                     retrieval_round=round_number,
                     retrieval_query=context_data.get("question"),
+                    figure_id=(doc.get("metadata") or {}).get("figure_id"),
                 )
                 for round_number, context_data in enumerate(tool_response.get("contexts", []), start=1)
                 for doc in context_data.get("documents", [])
@@ -228,7 +229,7 @@ class QuestionAnsweringUseCase:
         embedding = await self._embedding_service.generate_embedding(question_text)
 
         # Search for similar documents
-        documents = await self._vector_db.search_similar_documents(embedding, top_k)
+        documents = await self._vector_db.search_similar_documents(embedding, top_k, query_text=question_text)
 
         # Build context
         rag_context = await self._context_builder.build_context(documents, question_text)

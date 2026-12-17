@@ -57,6 +57,7 @@ class PassageDTO(BaseModel):
     link: Optional[str] = None
     retrieval_round: Optional[int] = None
     retrieval_query: Optional[str] = None
+    figure_id: Optional[str] = None  # deliverable-3 experiment: set when the passage is a figure
 
 
 class AskMetadataDTO(BaseModel):

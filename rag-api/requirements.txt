@@ -1,6 +1,7 @@
 fastapi
 uvicorn
-pymilvus
+pymilvus==2.4.15
+setuptools<81
 openai
 pydantic
 python-dotenv

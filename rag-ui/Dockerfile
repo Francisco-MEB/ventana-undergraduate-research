@@ -12,6 +12,7 @@ RUN npm install
 COPY . .
 
 # Construir la aplicación
+ENV DISABLE_ESLINT_PLUGIN=true
 RUN npm run build
 
 # Etapa de producción

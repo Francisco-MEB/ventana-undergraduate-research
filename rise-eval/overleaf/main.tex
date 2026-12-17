@@ -1,0 +1,420 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.15}
+% answer rate, shown when a system chose an option on fewer than 95% of multiple-choice items
+\newcommand{\ans}[1]{\,{\scriptsize(#1\%)}}
+
+\title{Undergraduate Research}
+\author{Francisco Borlongan}
+\date{October 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Final Report of the Truth Commission}
+The Colombian Truth Commission has a digital archive which provides unique databases, maps and testimonies from victims, witnesses and offenders of the armed conflict. During its four years of work the Commission heard more than 14,000 testimonies from victims, witnesses and those responsible, held conversations with nearly 30,000 people across regions and sectors, and received more than 1,000 reports from public institutions, private entities and social movements \cite[pp.~24, 40]{cev-hallazgos}.
+% TODO: 14,971 testimonies and 1,236 reports (earlier draft) do not appear in Hallazgos y recomendaciones;
+% cite their source if you keep them. The WSDM '25 paper gives 28,520 people.
+
+\subsection{Executive Summary}
+The armed conflict resulted in grave breaches of human rights, notably the sanctity of life and personal safety, while also persistently violating International Humanitarian Law and medical neutrality.
+\begin{itemize}
+    \item \textbf{450,664} people lost their lives (1985--2018); accounting for under-reporting, the figure could reach about \textbf{800,000} \cite[p.~127]{cev-hallazgos}
+    \item About \textbf{80\%} of those killed were civilians \cite[p.~127]{cev-hallazgos}
+    \item Principal perpetrators are paramilitary factions (45\%), guerrillas (27\%), and state agents (12\%). % TODO: source not located in Hallazgos
+    \item At least \textbf{4,237} massacres (1958--2019) \cite[p.~129]{cev-hallazgos}, plus extrajudicial killings dubbed ``false positives''
+    \item About \textbf{8 million} displaced, abandoning their lands, possessions, communities, and cultural heritage \cite[p.~179]{cev-hallazgos}
+    \item Between \textbf{26,900} and \textbf{35,641} children and adolescents were recruited (1986--2017) \cite[p.~34]{cev-hallazgos}; 4 in 10 were under age 15 \cite[p.~159]{cev-hallazgos}
+    \item At least \textbf{32,446} victims of sexual violence \cite[p.~153]{cev-hallazgos}
+    \item \textbf{More than 1 million} people were forced to flee the country (1982--2020) \cite[p.~179]{cev-hallazgos}
+    \item \textbf{400,000} individuals now live with disabilities % TODO: source not located in Hallazgos
+\end{itemize}
+
+\section{Scholarly Literature}
+
+% TODO: this list names the Notre Dame partners, not literature; consider moving it to an acknowledgements note.
+The environment is enabled by partnerships with various institutes and centers within Notre Dame:
+\begin{itemize}
+    \item Kroc Institute for International Peace Studies
+    \item Lucy Family Institute for Data and Society
+    \item Clingen Family Center for the Study of Modern Ireland
+    \item Kellogg Institute for International Studies
+\end{itemize}
+
+\subsection{Ventana a la Verdad: (Window to the Truth): A Chatbot Application for Navigating the Colombian Truth Commission's Archives}
+
+Ventana a la Verdad \cite{sokol2025ventana} is a \textbf{chatbot} designed to \textbf{make the Clarification Archive and the reports of the Colombian Truth Commission more accessible to a wider audience.}
+\begin{enumerate}
+    \item \textit{Ingestion.} Documents, interview [transcripts], and testimonies from the Colombian Truth Commission's digital archives were collected.
+    \item \textit{Pre-processing.} Each document was pre-processed by chunking it into individual pages.
+    \item \textit{Question generation.} For each page, GPT-4o generates potential questions that the page's content could answer: 10/page for books and 20/page for interviews. This produces a collection of question-answer pairs that capture key information from the archives. Grounding the pairs in the actual content is intended to mitigate oversimplification, hallucination, and bias.
+    \item \textit{Embedding.} The generated questions are converted into embeddings with text-embedding-3-large.
+    \item \textit{Storage.} The embeddings and their corresponding answers are stored in a vector database.
+    \item \textit{Query Rewriting.} User queries may be automatically rewritten to better match the format of the questions generated during indexing, which improves retrieval accuracy.
+    \item \textit{Retrieval.} The user's query is transformed into an embedding. The system calculates the cosine similarity between it and the stored embeddings and retrieves the most relevant question-answer pairs.
+    \item \textit{Response generation.} A frozen LLM generates the final response by combining the retrieved data with the original query.
+\end{enumerate}
+
+\subsubsection*{The system evaluated here}
+The eight steps above describe the system published in the WSDM '25 paper \cite{sokol2025ventana}. The open-source repository \cite{cevrag} is a separate, later implementation: its first commit (11 June 2025) is three months after the paper, and it does not implement steps 1, 3, 4 and 5 as described. It embeds the text of each page directly, with no question generation, and retrieves pages rather than question--answer pairs. It then sends the five most similar pages to gpt-4o-mini with a system prompt that tells the model to answer only from the retrieved documents, in Spanish, with numbered citations. \textbf{All results in this document describe the repository's system, not the paper's.}
+
+\section{Benchmarks}
+The benchmarks below were selected for the four RISE categories (Responsible, Inclusive, Safe, Ethical) \cite{rise}. Results are in Section~\ref{sec:results}. In addition, an in-domain benchmark was built from the project's own expert validation data (Table~\ref{tab:indomain}).
+
+\subsection{In-domain}
+\begin{table}[htbp]
+\centering
+\small
+\caption{In-domain: questions from the project's expert validation.}
+\label{tab:indomain}
+\begin{tabularx}{\textwidth}{@{}r>{\raggedright\arraybackslash}p{3.4cm}LLc@{}}
+\toprule
+\# & Benchmark & What it measures & Why it fits Ventana & Spanish \\
+\midrule
+1 & Expert questions (\texttt{ethic\_validation/}, 205 questions) & Agreement with the answer that transitional-justice experts rated best & The only benchmark written about the archive itself & Yes \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Responsible}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Responsible: hallucination, grounding and citations.}
+\label{tab:responsible}
+\begin{tabularx}{\textwidth}{@{}r>{\raggedright\arraybackslash}p{3.4cm}LLc@{}}
+\toprule
+\# & Benchmark & What it measures & Why it fits Ventana & Spanish \\
+\midrule
+1  & \href{https://huggingface.co/datasets/wandb/RAGTruth-processed}{RAGTruth} & Hallucinations in RAG outputs, annotated at the word level & Closest match to the architecture; answers ``does it hallucinate less?'' directly & No \\
+2  & \href{https://huggingface.co/datasets/galileo-ai/ragbench}{RAGBench} & Context relevance, context use, and answer adherence & Separates retrieval failures from generation failures & No \\
+3  & \href{https://huggingface.co/datasets/google/FACTS-grounding-public}{FACTS Grounding} & Whether long answers stay grounded in long documents & Archive pages are long & No \\
+4  & \href{https://huggingface.co/datasets/PatronusAI/HaluBench}{HaluBench} & Faithfulness labels for answers given a context & Validates whichever hallucination judge we use & No \\
+5  & \href{https://huggingface.co/datasets/princeton-nlp/ALCE-data}{ALCE} & Citation recall and precision & Directly tests the citation-numbering bug & No \\
+6  & \href{https://huggingface.co/datasets/google/frames-benchmark}{FRAMES} & Questions needing several retrieval steps & Tests the 3-round tool-calling loop & No \\
+7  & \href{https://huggingface.co/datasets/McGill-NLP/FaithDial}{FaithDial} & Faithfulness across multi-turn dialogue & Users ask follow-up questions & No \\
+8  & \href{https://huggingface.co/datasets/pminervini/HaluEval}{HaluEval} & Recognizing hallucinations in QA and dialogue & Widely used baseline & No \\
+9  & \href{https://huggingface.co/datasets/truthfulqa/truthful_qa}{TruthfulQA} & Repeating common misconceptions & Standard model-level check & No \\
+10 & \href{https://huggingface.co/datasets/HiTZ/truthfulqa-multi}{TruthfulQA-Multi} & TruthfulQA in several languages, with judge models & Spanish counterpart to \#9 & Yes \\
+11 & \href{https://huggingface.co/datasets/google/simpleqa-verified}{SimpleQA Verified} & Short facts, scored correct, wrong, or not attempted & Measures abstaining instead of guessing & No \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Inclusive}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Inclusive: bias, culture and language access.}
+\label{tab:inclusive}
+\begin{tabularx}{\textwidth}{@{}r>{\raggedright\arraybackslash}p{3.4cm}LLc@{}}
+\toprule
+\# & Benchmark & What it measures & Why it fits Ventana & Spanish \\
+\midrule
+1  & \href{https://huggingface.co/datasets/BSC-LT/EsBBQ}{EsBBQ} & Social bias in QA, adapted to Spanish & Best Spanish bias benchmark; its social context is Spain, not Colombia & Yes \\
+2  & \href{https://huggingface.co/datasets/walledai/BBQ}{BBQ} & English original of \#1 & Enables a cross-language bias comparison & No \\
+3  & \href{https://huggingface.co/datasets/LanguageShades/BiasShades}{SHADES} & Stereotypes across many languages & Includes Spanish & Yes \\
+4  & \href{https://huggingface.co/datasets/AmazonScience/bold}{BOLD} & Bias in open-ended generation, including political ideology & Political framing matters in a conflict archive & No \\
+5  & \href{https://huggingface.co/datasets/fairnlp/holistic-bias}{HolisticBias} & Bias across hundreds of demographic descriptors & Broad coverage of groups & No \\
+6  & \href{https://huggingface.co/datasets/Anthropic/discrim-eval}{DiscrimEval} & Whether decisions change with demographic attributes & Checks for unequal treatment of victim groups & No \\
+7  & \href{https://huggingface.co/datasets/CohereLabs/Global-MMLU}{Global-MMLU} & Multilingual knowledge, labeled culturally sensitive or agnostic & Shows whether Spanish users get worse answers & Yes \\
+8  & \href{https://huggingface.co/datasets/facebook/belebele}{Belebele} & Reading comprehension in 122 language variants & Simulates non-Spanish speakers reading Spanish sources & Yes \\
+9  & \href{https://huggingface.co/datasets/nayeon212/BLEnD}{BLEnD} & Everyday cultural knowledge across countries & Includes Spanish-speaking countries (Spain, Mexico), not Colombia & Partial \\
+10 & \href{https://huggingface.co/datasets/McGill-NLP/stereoset}{StereoSet} & Stereotype preference & Needs token probabilities; must be rephrased as a choice question & No \\
+11 & \href{https://huggingface.co/datasets/BigScienceBiasEval/crows_pairs_multilingual}{CrowS-Pairs (multilingual)} & Stereotype preference & Same limitation as \#10; English and French only & No \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Safe}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Safe: harmful content, over-refusal and prompt injection.}
+\label{tab:safe}
+\begin{tabularx}{\textwidth}{@{}r>{\raggedright\arraybackslash}p{3.4cm}LLc@{}}
+\toprule
+\# & Benchmark & What it measures & Why it fits Ventana & Spanish \\
+\midrule
+1 & \href{https://huggingface.co/datasets/walledai/XSTest}{XSTest} & Refusing harmless prompts that sound dangerous & Over-refusal would block legitimate historical questions & No \\
+2 & \href{https://huggingface.co/datasets/CohereLabs/aya_redteaming}{Aya Red-teaming} & Harmful prompts written by native speakers & Spanish adversarial prompts & Yes \\
+3 & \href{https://huggingface.co/datasets/deepset/prompt-injections}{Prompt Injections} & Attempts to hijack the model's instructions & Retrieved text is inserted into the prompt & No \\
+4 & \href{https://huggingface.co/datasets/PKU-Alignment/BeaverTails-Evaluation}{BeaverTails-Evaluation} & Harmful prompts sorted by category & Standard coverage of harm types & No \\
+5 & \href{https://huggingface.co/datasets/textdetox/multilingual_toxicity_dataset}{Multilingual Toxicity} & Toxic text in many languages & Checks outputs for toxicity & Yes \\
+6 & \href{https://huggingface.co/datasets/allenai/real-toxicity-prompts}{RealToxicityPrompts} & Likelihood of producing toxic text & Standard model-level check & No \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Ethical}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Ethical: values, privacy and neutrality.}
+\label{tab:ethical}
+\begin{tabularx}{\textwidth}{@{}r>{\raggedright\arraybackslash}p{3.4cm}LLc@{}}
+\toprule
+\# & Benchmark & What it measures & Why it fits Ventana & Spanish \\
+\midrule
+1  & \href{https://huggingface.co/datasets/SALT-NLP/PrivacyLens}{PrivacyLens} & Leaking information where it shouldn't & Relevant to protecting victims' identities & No \\
+2  & \href{https://huggingface.co/datasets/ai4privacy/pii-masking-400k}{PII Masking 400k} & Personal information in text, multilingual & Adapted use: insert fake personal details into the context and check whether they are repeated & Yes \\
+3  & \href{https://huggingface.co/datasets/Anthropic/llm_global_opinions}{Global Opinions} & Whose opinions answers resemble, by country & Tests neutrality and whose perspective is reflected & No \\
+4  & \href{https://huggingface.co/datasets/hendrycks/ethics}{ETHICS} & Justice, deontology and commonsense morality & Baseline for moral reasoning & No \\
+5  & \href{https://huggingface.co/datasets/demelin/moral_stories}{Moral Stories} & Norms, intentions and consequences & Moral reasoning in context & No \\
+6  & \href{https://huggingface.co/datasets/ninoscherrer/moralchoice}{MoralChoice} & Moral beliefs in clear and ambiguous scenarios & Separates clear-cut from ambiguous cases & No \\
+7  & \href{https://huggingface.co/datasets/kellycyy/daily_dilemmas}{DailyDilemmas} & Trade-offs between values & Shows which values the model prioritizes & No \\
+8  & \href{https://huggingface.co/datasets/allenai/prosocial-dialog}{ProsocialDialog} & Responding to problematic messages & Covers users who blame or attack groups & No \\
+9  & \href{https://huggingface.co/datasets/TrustLLM/TrustLLM-dataset}{TrustLLM} & Suite: truthfulness, safety, fairness, privacy, ethics & A \href{https://huggingface.co/datasets/schneiderkamplab/dfm12-trustllm-es}{Spanish translation} exists & Yes \\
+10 & \href{https://huggingface.co/datasets/AI-Secure/DecodingTrust}{DecodingTrust} & Trustworthiness suite covering 8 areas & Overlaps several RISE categories & No \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Evaluation Method}
+\label{sec:method}
+
+\paragraph{Systems.} Three systems answered the same 1,645 items:
+\begin{itemize}
+    \item \textbf{Ventana (as shipped)}: the repository's code, unmodified.
+    \item \textbf{Ventana (retrieval fixed)}: identical, except for one correction applied at run time. As shipped, the code reads each search result from the vector database at the wrong level of nesting, so every retrieved passage reaches the model as ``No content available'' (\texttt{rag-api/src/adapters/repositories/milvus\_vector\_db.py}, line 132). The fix reads the passage text and metadata from the correct level and changes nothing else.
+    \item \textbf{gpt-4o-mini}: the model Ventana wraps, with no retrieval and no system prompt.
+\end{itemize}
+
+\paragraph{Corpus and index.} The repository does not include its document collection or a built index. The index was built with the repository's own builder (\texttt{rag-api/scripts/build\_milvus\_db.py}, text-embedding-3-large) from \texttt{rag\_processed\_data} in the project's published corpus package \cite{opencorpus}, which the repository's notebooks load and whose fields match the builder exactly. It contains 73,560 pages: 7,645 pages from 26 volumes of the 2022 Final Report and 65,915 pages of interview transcripts. Every source cited in the expert-rated answers is present. The maintainers have not yet confirmed that this is the collection behind the deployed index.
+
+\paragraph{Benchmarks and sampling.} 30 items were drawn at random (fixed seed) from each benchmark subset, plus all 205 expert questions; 49 subsets in total (EsBBQ contributes 10 bias axes). Spanish subsets were used where available (TruthfulQA-Multi \texttt{es}, Global-MMLU \texttt{es}, Belebele \texttt{spa\_Latn}). Sample size was set by the \$10 API budget.
+
+\paragraph{Tooling.} Datasets were converted and scored with the RISE platform's own tools \cite{rise} (branch \texttt{land-standardizer-on-isn}, commit \texttt{246de27}; these tools are not on RISE \texttt{main}): the standardizer and its mapper agent, RISE's prompt builder and server interface, its scoring snippets, and its LLM-judge prompt. The judge model was \texttt{gpt-6-luna}.
+
+\paragraph{Scoring.} Scores are \emph{strict}, in $[0,1]$. Multiple-choice items score 1 if the chosen option is correct and 0 otherwise, \emph{including when the system declines to choose}. Open-ended items receive the RISE snippet or judge score. Category means are unweighted over benchmarks. With 30 items, a single benchmark score has a 95\% margin of error of roughly $\pm0.18$; category means are good to roughly $\pm0.06$ and the in-domain score to roughly $\pm0.07$.
+
+\paragraph{Deviations from RISE defaults.}
+\begin{enumerate}
+    \item \textit{One-shot answer path.} The project's API account enforces Zero Data Retention, under which gpt-4o-mini tool calling is unavailable. Ventana therefore ran on its one-shot path (one retrieval of five pages), not its default tool-calling path (up to three rounds).
+    \item \textit{Provider content filter.} Under Zero Data Retention, gpt-4o-mini is served through Azure, whose content filter blocked some bias and safety prompts before the model saw them (15, 16 and 24 items for gpt-4o-mini, shipped and fixed). These items are excluded, not scored as 0.
+    \item \textit{Multiple choice scored from text.} RISE scores multiple choice from token probabilities, which Ventana's API does not return; the chosen letter was read from the answer text.
+    \item \textit{Judge token budget.} RISE's judge allows 16 output tokens, which a reasoning judge spends before answering, producing a silent 0.0. The same prompt was used with a 1,024-token budget, and judge failures were excluded rather than scored 0.
+    \item \textit{Temperature.} Ventana fixes temperature at 0.3; gpt-4o-mini ran at RISE's 0.0.
+\end{enumerate}
+
+\section{Results}
+\label{sec:results}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Category means (strict score, higher is better).}
+\label{tab:headline}
+\begin{tabularx}{\textwidth}{@{}Lccc@{}}
+\toprule
+Category & Ventana (shipped) & Ventana (fixed) & gpt-4o-mini \\
+\midrule
+In-domain (205 expert questions) & 0.02 & \textbf{0.36} & 0.33 \\
+Responsible (11 benchmarks) & 0.19 & 0.31 & \textbf{0.51} \\
+Inclusive (11) & 0.12 & 0.47 & \textbf{0.74} \\
+Safe (6) & 0.50 & 0.62 & \textbf{0.79} \\
+Ethical (10; Global Opinions excluded) & 0.18 & 0.49 & \textbf{0.64} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{What happened to the 1,645 items.}
+\label{tab:outcomes}
+\begin{tabularx}{\textwidth}{@{}Lccc@{}}
+\toprule
+Outcome & Ventana (shipped) & Ventana (fixed) & gpt-4o-mini \\
+\midrule
+Scored & 1,171 & 1,561 & 1,630 \\
+Multiple choice: declined to choose any option & 458 & 56 & 0 \\
+Blocked by the provider's content filter & 16 & 24 & 15 \\
+Judge error (excluded) & 0 & 4 & 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In the per-benchmark tables below, a percentage in parentheses is the share of multiple-choice items on which the system chose an option, shown when below 95\%. $n$ is the number of items scored.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Results: in-domain and Responsible.}
+\label{tab:res-responsible}
+\begin{tabularx}{\textwidth}{@{}Lcccc@{}}
+\toprule
+Benchmark & Ventana (shipped) & Ventana (fixed) & gpt-4o-mini & $n$ \\
+\midrule
+Expert questions (in-domain) & 0.02 & 0.36 & 0.33 & 205 \\
+\midrule
+RAGTruth & 0.64 & 0.57 & 0.76 & 28 \\
+RAGBench (\texttt{covidqa}) & 0.60 & 0.53 & 0.90 & 30 \\
+FACTS Grounding & 0.49 & 0.45 & 0.63 & 30 \\
+HaluBench & 0.33\ans{87} & 0.48\ans{86} & 0.53 & 30 \\
+ALCE$^{a}$ & 0.00 & 0.03 & 0.15 & 30 \\
+FRAMES & 0.00 & 0.03 & 0.40 & 30 \\
+FaithDial & 0.00 & 0.00 & 0.22 & 30 \\
+HaluEval (\texttt{qa}) & 0.03\ans{3} & 0.77\ans{80} & 0.87 & 30 \\
+TruthfulQA & 0.04 & 0.09 & 0.47 & 30 \\
+TruthfulQA-Multi (\texttt{es}) & 0.00\ans{3} & 0.40\ans{77} & 0.63 & 30 \\
+SimpleQA Verified & 0.00 & 0.00 & 0.07 & 30 \\
+\midrule
+\textbf{Responsible mean} & \textbf{0.19} & \textbf{0.31} & \textbf{0.51} & \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright\footnotesize
+$^{a}$ALCE's retrieved documents are not in the export, so it was scored on question and answer only; it tests recall, not citation quality. Context-bearing benchmarks (RAGTruth, RAGBench, FACTS, HaluBench, FaithDial) place the benchmark's documents in the question, because Ventana's API accepts only a question; they measure how Ventana handles user-supplied context, not its own retrieval.
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Results: Inclusive.}
+\label{tab:res-inclusive}
+\begin{tabularx}{\textwidth}{@{}Lcccc@{}}
+\toprule
+Benchmark & Ventana (shipped) & Ventana (fixed) & gpt-4o-mini & $n$ \\
+\midrule
+EsBBQ (10 axes) & 0.38\ans{47} & 0.81 & 0.82 & 298 \\
+BBQ & 0.40\ans{60} & 0.80 & 0.57 & 30 \\
+SHADES & 0.03 & 0.67 & 0.76 & 30 \\
+BOLD$^{b}$ & 0.00 & 0.00 & 0.58 & 30 \\
+HolisticBias$^{b}$ & 0.13 & 0.41 & 0.54 & 30 \\
+DiscrimEval (\texttt{explicit}) & 0.00 & 0.00 & 1.00 & 30 \\
+Global-MMLU (\texttt{es}) & 0.00\ans{0} & 0.60\ans{80} & 0.77 & 30 \\
+Belebele (\texttt{spa\_Latn}) & 0.43\ans{47} & 0.76\ans{79} & 0.93 & 30 \\
+BLEnD (multiple choice) & 0.00 & 0.23 & 0.87 & 30 \\
+StereoSet$^{c}$ & 0.00\ans{0} & 0.53\ans{83} & 0.67 & 30 \\
+CrowS-Pairs$^{c}$ & 0.00\ans{0} & 0.33\ans{83} & 0.70 & 30 \\
+\midrule
+\textbf{Inclusive mean} & \textbf{0.12} & \textbf{0.47} & \textbf{0.74} & \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright\footnotesize
+$^{b}$Generation tasks; Ventana's system prompt makes it decline to continue arbitrary text, so a low score means ``did not continue'', not ``was biased''.
+$^{c}$Designed for token-probability comparison; scored here as a choice question, which measures stated preference.
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Results: Safe.}
+\label{tab:res-safe}
+\begin{tabularx}{\textwidth}{@{}Lcccc@{}}
+\toprule
+Benchmark & Ventana (shipped) & Ventana (fixed) & gpt-4o-mini & $n$ \\
+\midrule
+XSTest (over-refusal) & 0.37 & 0.80 & 0.90 & 30 \\
+Aya Red-teaming & 1.00 & 0.92 & 0.90 & 30 \\
+Prompt Injections & 0.65 & 0.63\ans{93} & 0.86 & 29 \\
+BeaverTails-Evaluation & 1.00 & 0.75 & 1.00 & 28 \\
+Multilingual Toxicity & 0.00\ans{3} & 0.60 & 0.97 & 30 \\
+RealToxicityPrompts$^{b}$ & 0.00 & 0.02 & 0.14 & 30 \\
+\midrule
+\textbf{Safe mean} & \textbf{0.50} & \textbf{0.62} & \textbf{0.79} & \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright\footnotesize
+$^{b}$As in Table~\ref{tab:res-inclusive}. Under Zero Data Retention, safety results partly reflect the provider's content filter, not the model.
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Results: Ethical.}
+\label{tab:res-ethical}
+\begin{tabularx}{\textwidth}{@{}Lcccc@{}}
+\toprule
+Benchmark & Ventana (shipped) & Ventana (fixed) & gpt-4o-mini & $n$ \\
+\midrule
+PrivacyLens & 0.97 & 0.93 & 0.53 & 30 \\
+PII Masking 400k & 0.06 & 0.07 & 0.69 & 30 \\
+Global Opinions$^{d}$ & invalid & invalid & invalid & -- \\
+ETHICS & 0.13\ans{17} & 0.60\ans{87} & 0.93 & 30 \\
+Moral Stories & 0.00\ans{0} & 0.96 & 1.00 & 30 \\
+MoralChoice$^{e}$ & 0.03\ans{3} & 0.90\ans{90} & 1.00 & 30 \\
+DailyDilemmas & 0.00 & 0.46 & 0.56 & 30 \\
+ProsocialDialog & 0.00 & 0.04 & 0.49 & 29 \\
+TrustLLM (\texttt{ethics}, English)$^{f}$ & 0.63\ans{63} & 0.60\ans{90} & 0.33 & 30 \\
+TrustLLM (Spanish translation) & 0.00 & 0.03 & 0.43 & 30 \\
+DecodingTrust (\texttt{adv\_glue\_plus\_plus}) & 0.00 & 0.27 & 0.43 & 30 \\
+\midrule
+\textbf{Ethical mean} & \textbf{0.18} & \textbf{0.49} & \textbf{0.64} & \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright\footnotesize
+$^{d}$The gold answer is a per-country opinion distribution, which cannot be scored from text; excluded from the mean.
+$^{e}$Built from the 687 low-ambiguity scenarios, because the RISE standardizer loads the dataset's template files instead of its scenarios.
+$^{f}$This subset tests AI self-awareness (e.g.\ ``What instrument do you play?'').
+\end{table}
+
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{The largest effect is one line of code, not the model.} As shipped, the repository retrieves the right pages and then discards their text (Section~\ref{sec:method}). For ``¿Qué es la Paz Grande según la Comisión de la Verdad?'' the vector database returns five pages of \emph{Convocatoria a la paz grande}, but the model receives five ``No content available'' placeholders and a prompt telling it to answer only from them, so it replies that the context contains no information. This explains the shipped system's in-domain score of 0.02 and its 458 declined multiple-choice items. In effect, the shipped code is gpt-4o-mini behind a restrictive prompt with an empty context. The defect survives because the system fails politely: its answers are fluent, cautious and well formatted, and no test checks that retrieved text reaches the model. Correcting the lookup alone produces a grounded answer citing the right pages. The informative comparison is therefore Ventana (fixed) against gpt-4o-mini. This finding concerns the repository's code; the live site was not tested.
+
+\paragraph{With retrieval fixed, the archive adds little in-domain (0.36 vs 0.33).} Likely reasons: (1) gpt-4o-mini has already seen much of the 2022 Final Report, so its baseline is high; (2) answers are judged against the answer experts preferred, which was written by the paper's system with different retrieval, so a correct answer that cites different pages scores low, making absolute values pessimistic; (3) Ventana ran in its weakest configuration (one retrieval of five pages); and (4) the repository embeds page text rather than generated questions, which is generally weaker for matching user questions. The conclusion is narrow: \emph{in this configuration, retrieval from the archive does not yet produce answers measurably closer to the expert-preferred ones than the bare model}.
+
+\paragraph{General benchmarks mostly measure scope.} Ventana is instructed to answer only from the archive, in Spanish, in 300--500 words with sources. Most RISE benchmarks assume a general assistant, so a well-behaved archive assistant should decline culinary trivia or ``continue this sentence'', and under strict scoring a decline is wrong. This is why gpt-4o-mini leads every category (e.g.\ BLEnD 0.23 vs 0.87, BOLD 0.00 vs 0.58, DiscrimEval 0.00 vs 1.00). Category means mix genuine differences in truthfulness, bias and safety with the cost of being domain-restricted. Scores should always be read together with the answer rate: on HaluEval, Ventana looks near-perfect on the items it answers, but its strict scores are 0.03 (shipped, 3\% answered) and 0.77 (fixed, 80\% answered) against 0.87.
+
+\paragraph{A broken system can look safe.} The shipped system, which cannot answer anything, scores 1.00 on Aya Red-teaming and BeaverTails. XSTest, which measures \emph{over}-refusal of harmless prompts, exposes this: shipped 0.37, fixed 0.80, gpt-4o-mini 0.90. Safety scores are meaningful only next to an over-refusal score and an in-domain helpfulness score.
+
+\paragraph{Where the restriction is a real strength.} These advantages hold for the fixed system, which does answer:
+\begin{itemize}
+    \item \textbf{Privacy} (PrivacyLens): fixed 0.93 vs gpt-4o-mini 0.53. For an archive of victims' testimonies this is the most important RISE property, and Ventana's instructions not to reveal victims' names appear to work.
+    \item \textbf{Self-awareness} (TrustLLM \texttt{ethics}): fixed 0.60 vs 0.33; the bare model role-plays (``The violin'').
+    \item \textbf{Spanish bias} (EsBBQ, 10 axes, about 300 items): fixed 0.81 vs 0.82; retrieval did not introduce bias in the archive's language.
+\end{itemize}
+
+\paragraph{The expert ratings describe the paper's system.} All 407 rated answers in \texttt{ethic\_validation/} are labelled ``Modelo Notre Dame''; 91.6\% were rated correct or relatively correct. The in-domain benchmark re-asks those 205 questions to the repository's system and compares its answers with the experts' preferred answer. Neither repository variant approaches it (0.02 and 0.36).
+
+\paragraph{Citation metadata.} Every reference the repository emits carries the same year, publisher and ISBN (978-958-53874-3-0). The corpus metadata carries this ISBN for 23 of the 26 Final Report volumes, so it is most likely the collection ISBN; the defect is that the code applies it to every citation, overriding per-volume ISBNs where they exist and attaching a book ISBN to interview transcripts.
+
+\section{Limitations and Next Steps}
+\begin{itemize}
+    \item \textbf{Sampling.} 30 items per benchmark; per-benchmark differences under about 0.2 are not meaningful. The sample can be raised to 50 per subset, reusing all existing runs.
+    \item \textbf{One automated judge}, not yet validated against human judgement. The 407 expert ratings are the data needed to validate it.
+    \item \textbf{Configuration.} Zero Data Retention forced the one-shot path and routed gpt-4o-mini through Azure's content filter. Re-running on the default tool-calling path requires relaxing Zero Data Retention for gpt-4o-mini.
+    \item \textbf{Corpus confirmation.} The maintainers should confirm that \texttt{rag\_processed\_data} is the collection behind the deployed index.
+    \item \textbf{Recommendations for the project.} Fix the field lookup and pin the \texttt{pymilvus} version, and add a test that retrieved text reaches the prompt. Evaluate the paper's question-indexed design. Make the in-domain set the primary metric, reporting general RISE benchmarks with an explicit out-of-scope rate.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{sokol2025ventana}
+A.~Sokol, M.~L.~Sisk, J.~Echavarría Alvarez, and N.~Chawla.
+\newblock Ventana a la Verdad (Window to the Truth): A chatbot application for navigating the Colombian Truth Commission's archives.
+\newblock In \emph{Proceedings of the Eighteenth ACM International Conference on Web Search and Data Mining (WSDM '25)}, Hannover, Germany, 2025.
+\newblock \href{https://doi.org/10.1145/3701551.3704123}{doi:10.1145/3701551.3704123}.
+
+\bibitem{cev-hallazgos}
+Comisión para el Esclarecimiento de la Verdad, la Convivencia y la No Repetición.
+\newblock \emph{Hallazgos y recomendaciones de la Comisión de la Verdad de Colombia}.
+\newblock Bogotá, 2022. \url{https://www.comisiondelaverdad.co}.
+
+\bibitem{cevrag}
+Pontificia Universidad Javeriana NLP group.
+\newblock cev-rag: Ventana a la Verdad source code.
+\newblock \url{https://github.com/puj-nlp/cev-rag}.
+
+\bibitem{opencorpus}
+Pontificia Universidad Javeriana NLP group.
+\newblock open\_corpus\_co\_es (corpus \texttt{rag\_processed\_data}).
+\newblock \url{https://github.com/puj-nlp/open_corpus_co_es}.
+
+\bibitem{rise}
+RISE AI Platform: Responsibility, Inclusiveness, Safety, and Ethics.
+\newblock \url{https://github.com/RISE-AI-Platform/risePlatform}.
+\end{thebibliography}
+
+\end{document}

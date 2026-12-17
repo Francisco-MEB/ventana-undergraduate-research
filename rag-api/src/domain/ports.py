@@ -40,7 +40,8 @@ class VectorDatabase(ABC):
     """Port for vector database operations."""
     
     @abstractmethod
-    async def search_similar_documents(self, embedding: List[float], limit: int = 5) -> List[Document]:
+    async def search_similar_documents(self, embedding: List[float], limit: int = 5,
+                                       query_text: Optional[str] = None) -> List[Document]:
         """Search for similar documents using vector similarity."""
         pass
     

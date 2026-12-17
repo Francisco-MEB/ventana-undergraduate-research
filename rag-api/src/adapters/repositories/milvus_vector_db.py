@@ -1,5 +1,6 @@
 """Milvus implementation of VectorDatabase port."""
 
+import os
 from typing import List, Optional
 from pymilvus import connections, Collection, utility, db
 
@@ -89,7 +90,8 @@ class MilvusVectorDatabase(VectorDatabase):
         """Get the expected embedding dimension for this collection."""
         return getattr(self, '_expected_dimension', 1536)
     
-    async def search_similar_documents(self, embedding: List[float], limit: int = 5) -> List[Document]:
+    async def search_similar_documents(self, embedding: List[float], limit: int = 5,
+                                       query_text: Optional[str] = None) -> List[Document]:
         """Search for similar documents using vector similarity."""
         if not self._collection:
             raise ValueError("Collection not initialized")
@@ -117,19 +119,53 @@ class MilvusVectorDatabase(VectorDatabase):
             print(f"Searching with embedding dimension: {len(embedding)}")
             
             # Perform the search
+            from . import d3_retrieval as d3  # deliverable-3 experiment modes (off unless their env vars are set)
+            if d3.qa_mode():
+                docs = d3.search_qa(embedding, limit)
+                if d3.vision_on() and query_text:
+                    docs = d3.search_figures(embedding, query_text) + docs
+                return docs
+
+            # Optional experiment switch (unset = Ventana's normal search): a Milvus filter
+            # expression, e.g. RETRIEVAL_FILTER='type == "Book"' searches Final Report pages only.
+            search_filter = os.getenv("RETRIEVAL_FILTER") or None
+            hybrid = os.getenv("RETRIEVAL_MODE") == "hybrid" and bool(query_text)
             search_results = self._collection.search(
                 data=[embedding],
                 anns_field="embedding",
                 param={"metric_type": "COSINE", "params": {"nprobe": 10}},
-                limit=limit,
-                output_fields=output_fields
+                limit=20 if hybrid else limit,
+                output_fields=output_fields,
+                expr=search_filter
             )
-            
+            hits = list(search_results[0])
+            if hybrid:  # experiment: fuse vector ranking with a keyword (BM25) ranking, keep the top `limit`
+                from . import hybrid as hy
+                by_id = {}
+                for h in hits:
+                    d = h.entity.to_dict()
+                    d = d.get("entity", d)
+                    by_id[str(d.get("source_id"))] = (d, h.score)
+                chosen = hy.rrf([list(by_id), hy.bm25_ids(query_text, 20)])[:limit]
+                missing = [c for c in chosen if c not in by_id]
+                if missing:
+                    quoted = ", ".join('"' + m + '"' for m in missing)
+                    for d in self._collection.query(expr=f"source_id in [{quoted}]", output_fields=output_fields):
+                        by_id[str(d.get("source_id"))] = (d, 0.0)
+                hits = [by_id[c] for c in chosen if c in by_id]
+
             documents = []
-            for hit in search_results[0]:
+            for hit in hits:
+                if isinstance(hit, tuple):  # hybrid result: (fields, score)
+                    doc_dict, score = hit
+                    documents.append(Document(content=self._extract_content(doc_dict),
+                                              metadata=self._extract_metadata(doc_dict),
+                                              score=score, original_fields=doc_dict))
+                    continue
                 print(f"DEBUG: Hit object: {hit}")
                 print(f"DEBUG: Hit entity: {hit.entity}")
-                doc_dict = hit.entity.to_dict()
+                raw = hit.entity.to_dict()
+                doc_dict = raw.get("entity", raw)  # fields are nested under "entity"
                 print(f"DEBUG: Hit entity.to_dict(): {doc_dict}")
                 
                 # Extract content and metadata

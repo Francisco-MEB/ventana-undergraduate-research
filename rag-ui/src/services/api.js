@@ -54,7 +54,7 @@ export const apiService = {
   deleteChat: (chatId) => apiClient.delete(`/frontend/chats/${chatId}`),
   
   // Messages (using /frontend endpoints - no API key required)
-  sendMessage: (chatId, question, useTools = true) => 
+  sendMessage: (chatId, question, useTools = false) =>
     apiClient.post(`/frontend/chats/${chatId}/messages`, { question }, { params: { use_tools: useTools } }),
   
   // Health check (no auth required)
