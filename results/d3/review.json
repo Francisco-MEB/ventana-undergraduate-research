@@ -1,0 +1,1063 @@
+{
+ "f_nna_p171_1": {
+  "keep": true,
+  "q": "En la tabla de la Comisión de la Verdad sobre niñas, niños y adolescentes víctimas de minas antipersonal (MAP) o municiones sin explotar (MUSE) entre 1990 y 2022, ¿cuántas víctimas no tienen información sobre su sexo?",
+  "a": "Siete víctimas no tienen información sobre su sexo (5 heridas y 2 muertas), de un total de 1.266.",
+  "note": "question made self-contained"
+ },
+ "f_nna_p155_1": {
+  "keep": true,
+  "q": "En la tabla de la Comisión de la Verdad sobre los departamentos con mayor afectación a escuelas según el actor armado (1980-2021), ¿cuántas afectaciones suman en total y qué departamento tiene más?",
+  "a": "Suman 455 afectaciones en total; Antioquia tiene más, con 121.",
+  "note": "question made self-contained"
+ },
+ "f_etnico_p136_1": {
+  "keep": true
+ },
+ "f_region_centro_p98_1": {
+  "keep": true,
+  "q": "En la tabla de votos de la UNO en las elecciones del 21 de abril de 1974 en la región Centro, ¿cuántos votos obtuvo en Huila?",
+  "a": "En Huila obtuvo 1.865 votos.",
+  "note": "question made self-contained"
+ },
+ "f_nna_p41_1": {
+  "keep": true,
+  "q": "En la tabla de violencias desagregadas por etapa de vida (proyecto JEP-CEV-HRDAG), ¿qué tipo de violencia tiene más víctimas adultas y cuántas?",
+  "a": "El homicidio, con 386.582 víctimas adultas.",
+  "note": "question made self-contained"
+ },
+ "f_mi_cuerpo_p403_1": {
+  "keep": true,
+  "q": "En la tabla de modalidades de violencia en orden de frecuencia por actor armado (Mi cuerpo es la verdad), ¿qué modalidad ocupa el tercer lugar tanto para los paramilitares como para las guerrillas?",
+  "a": "La violencia sexual ocupa el tercer lugar para ambos.",
+  "note": "original was ambiguous (several modalities repeat); asked the unambiguous fact in the same table"
+ },
+ "f_region_campesinado_p146_1": {
+  "keep": true,
+  "q": "En la tabla de municipios donde el índice de Gini de tierras aumentó tras el conflicto (2000-2012), ¿qué municipio tuvo el mayor aumento y de cuánto?",
+  "a": "Tolú Viejo (Sucre), con un aumento del 29 % (de 0,77377 a 0,99794).",
+  "note": "original asked world-knowledge trivia; asked the table's top value instead"
+ },
+ "f_region_centro_p68_1": {
+  "keep": true
+ },
+ "f_mi_cuerpo_p396_2": {
+  "keep": true,
+  "q": "En la tabla de víctimas LGBTIQ+ por edad del volumen Mi cuerpo es la verdad, ¿cuántas víctimas no tienen información sobre su edad?",
+  "a": "37 víctimas (8,87 %) no tienen información sobre su edad.",
+  "note": "self-contained"
+ },
+ "f_violaciones_p704_1": {
+  "keep": true,
+  "q": "En la tabla de violencia letal en ataques contra miembros de la Unión Patriótica (JEP, Auto 075 de 2022), ¿cuántos homicidios se registraron de personas no militantes?",
+  "a": "445 homicidios de personas no militantes.",
+  "note": "self-contained"
+ },
+ "f_region_dinamicas_p166_1": {
+  "keep": true,
+  "q": "En la tabla de las veinte ciudades más afectadas por el conflicto armado (2002-2016) del volumen Dinámicas urbanas de la guerra, ¿cuántas víctimas tiene Medellín?",
+  "a": "Medellín tiene 141.917 víctimas (10,9 %).",
+  "note": "self-contained"
+ },
+ "f_nna_p43_1": {
+  "keep": true,
+  "q": "En la tabla sobre la magnitud de la pérdida en la niñez y adolescencia (Comisión de la Verdad), ¿cuántos familiares víctimas directas se registran en total?",
+  "a": "755 familiares víctimas directas en total (164 por desaparición forzada, 533 por homicidio y 110 por secuestro).",
+  "note": "self-contained; column named"
+ },
+ "f_region_centro_p92_1": {
+  "keep": true,
+  "q": "En la tabla de titulación de baldíos en la región Centro (1961-1973), ¿qué porcentaje de las hectáreas corresponde a Cundinamarca?",
+  "a": "El 17,5 % (85.870,05 hectáreas).",
+  "note": "self-contained"
+ },
+ "f_narrativa_p135_1": {
+  "keep": true,
+  "q": "En la tabla de distribución de preferencias electorales a la Presidencia (1958, 1962, 1966), ¿qué porcentaje obtuvo el candidato del Frente Nacional en 1962 y cuánto en 1958?",
+  "a": "62,29 % en 1962, frente a 80,13 % en 1958.",
+  "note": "self-contained"
+ },
+ "f_region_dinamicas_p45_1": {
+  "keep": true,
+  "q": "En la tabla de funciones de las principales fundaciones urbanas del siglo XVI, ¿qué villa se clasifica como fluvial y fue fundada en 1540?",
+  "a": "Santa Cruz de Mompox (villa, 1540).",
+  "note": "self-contained"
+ },
+ "f_region_campesinado_p41_1": {
+  "keep": true,
+  "q": "En la tabla de hechos victimizantes contra el campesinado (1950-2021), ¿qué hecho tiene el menor número total de víctimas?",
+  "a": "El confinamiento, con 2.523 víctimas.",
+  "note": "self-contained"
+ },
+ "f_region_pacifico_p187_1": {
+  "keep": true,
+  "q": "En la tabla de los primeros veinte municipios productores de oro de aluvión lícito en 2014 (volumen Pacífico), ¿cuántos gramos produjo Quibdó (Chocó)?",
+  "a": "Quibdó produjo 2.842 gramos.",
+  "note": "self-contained"
+ },
+ "f_nna_p185_1": {
+  "keep": true,
+  "q": "En la tabla de tasas estimadas de reclutamiento de niñas, niños y adolescentes en la zona de distensión (1998-2001), ¿cuál es la tasa media para adolescentes de 15 a 18 años en los municipios cercanos?",
+  "a": "110 reclutamientos por cada 10.000 habitantes (límite inferior 105, superior 118).",
+  "note": "generator misread a rate per 10,000 as a count; corrected"
+ },
+ "f_nna_p181_1": {
+  "keep": true,
+  "q": "En la tabla de reclutamientos documentados de niñas, niños y adolescentes (1990-2017, JEP-CEV-HRDAG), ¿cuántos registros corresponden al ELN?",
+  "a": "1.391 registros.",
+  "note": "self-contained"
+ },
+ "f_narrativa_p150_1": {
+  "keep": true,
+  "q": "En la tabla del número de desapariciones, torturas y homicidios por año (1977-1983), ¿cuántas torturas se registraron en 1982?",
+  "a": "2 torturas en 1982.",
+  "note": "self-contained"
+ },
+ "f_region_dinamicas_p172_1": {
+  "keep": true,
+  "q": "En la tabla de operaciones militares en Medellín entre enero de 2002 y julio de 2003, ¿qué operación comenzó el 8 de febrero de 2002?",
+  "a": "La Operación Furia, en la zona 13-San Javier, con la Policía Nacional y el Ejército.",
+  "note": "self-contained"
+ },
+ "f_region_dinamicas_p40_1": {
+  "keep": true,
+  "q": "En la tabla de participación de las veinte ciudades más afectadas por el conflicto sobre el total de víctimas por periodo, ¿qué periodo concentra más víctimas y con qué porcentaje?",
+  "a": "El periodo 2002 a 2016, con 1.102.891 víctimas (73,5 %).",
+  "note": "self-contained"
+ },
+ "f_narrativa_p558_1": {
+  "keep": true,
+  "q": "En la tabla de variación del número de víctimas entre los periodos presidenciales de Álvaro Uribe y Juan Manuel Santos, ¿cuántas víctimas en total se registraron en 2010-2016?",
+  "a": "21.738 víctimas, un 38 % menos que en 2003-2009 (100.301).",
+  "note": "self-contained"
+ },
+ "f_region_orinoquia_p176_1": {
+  "keep": true,
+  "q": "En la tabla de propiedades englobadas para conformar el predio Las Mercedes, ¿cuántas hectáreas tiene el predio Guadalupe de la vereda El Muco?",
+  "a": "999 hectáreas.",
+  "note": "self-contained"
+ },
+ "f_region_campesinado_p83_1": {
+  "keep": true,
+  "q": "En la tabla de infraestructura del transporte entre 1966 y 1982, ¿cuántos kilómetros se pavimentaron en la red nacional durante el gobierno de Carlos Lleras Restrepo (1966-1970)?",
+  "a": "1.249 kilómetros.",
+  "note": "original list question was partial; asked a single checkable value in the same table"
+ },
+ "f_region_dinamicas_p38_1": {
+  "keep": false,
+  "note": "crop shows only 11 of the 'twenty cities' (table continues); 'lowest' not verifiable"
+ },
+ "f_nna_p315_1": {
+  "keep": true,
+  "q": "En la carta «Por favor, escuchen nuestra opinión», escrita por niñas y niños de nueve a once años, ¿por qué piden que también se escuche a las personas mayores?",
+  "a": "Porque las personas mayores tienen más experiencia y sabiduría.",
+  "note": "generator reversed the letter's meaning; corrected"
+ },
+ "f_region_pacifico_p177_1": {
+  "keep": true,
+  "q": "En la tabla de las principales extensiones de coca en resguardos indígenas de Nariño (2019), ¿qué municipio aparece con más resguardos y qué resguardo tiene la mayor extensión?",
+  "a": "Tumaco aparece con más resguardos (cuatro); el de mayor extensión es Inda Zabaleta, con 1.342,65 hectáreas.",
+  "note": "self-contained"
+ },
+ "f_region_campesinado_p127_1": {
+  "keep": true,
+  "q": "En la tabla de hectáreas sembradas con coca en Colombia (1988-2000, datos de UNODC), ¿cuántas hectáreas se sembraron en 1991?",
+  "a": "37,5 miles de hectáreas (37.500 hectáreas).",
+  "note": "self-contained"
+ },
+ "f_violaciones_p756_1": {
+  "keep": true,
+  "q": "En la tabla de operaciones realizadas por el DAS, ¿cuáles eran los blancos y el objetivo de la operación «Imprenta»?",
+  "a": "Sus blancos eran ONG de derechos humanos de Colombia e internacionales, y su objetivo era impedir la edición del libro El embrujo autoritario y otras publicaciones de las ONG.",
+  "note": "self-contained"
+ },
+ "f_region_campesinado_p161_1": {
+  "keep": true,
+  "q": "En el mapa de focalización geográfica del Plan Nacional de Consolidación Territorial, ¿qué indican las zonas en rojo y en qué departamentos del sur del país aparecen?",
+  "a": "Indican los municipios intervenidos por el Plan; en el sur aparecen, entre otros, en Caquetá, Meta, Putumayo, Nariño y Cauca.",
+  "note": "original asked for the cited source; asked what the map shows"
+ },
+ "f_etnico_p37_1": {
+  "keep": true,
+  "q": "En el mapa de resguardos indígenas titulados y en proceso de legalización (ANT, 2019), ¿qué dos categorías distingue y en qué parte del país se concentran las mayores extensiones tituladas?",
+  "a": "Distingue resguardos titulados (verde) y en proceso de legalización (morado); las mayores extensiones tituladas están en el oriente y el sur del país (Orinoquía y Amazonía).",
+  "note": "original asked the scale; asked what the map shows"
+ },
+ "f_region_eje_cafetero_p38_1": {
+  "keep": true,
+  "q": "En el mapa del Eje Cafetero del Informe Final, ¿qué departamentos conforman la región?",
+  "a": "Caldas, Risaralda y Quindío.",
+  "note": "original asked the colour; asked what the map shows"
+ },
+ "f_region_narino_p42_1": {
+  "keep": true,
+  "q": "En el mapa de subregionalización de Nariño y sur de Cauca, ¿cuántas subregiones distingue la leyenda?",
+  "a": "Dieciséis subregiones (entre ellas Abades, Bota Caucana, Sanquianga y Telembí).",
+  "note": "original asked the scale; asked what the map shows"
+ },
+ "f_exilio_p76_1": {
+  "keep": true,
+  "q": "En el mapa de población colombiana refugiada, solicitante de asilo y con necesidad de protección internacional en América, ¿cuántas personas se señalan en Estados Unidos?",
+  "a": "15.506 personas.",
+  "note": "original referred to a country the arrows do not clearly identify; asked an unambiguous label"
+ },
+ "f_region_narino_p69_1": {
+  "keep": true,
+  "q": "En el mapa del despliegue de las FARC y del ELN en Nariño y sur del Cauca (1978-1993), ¿qué frentes de las FARC se muestran?",
+  "a": "Los frentes 29, 13 y 8 de las FARC.",
+  "note": "original answer wrong (Barbacoas is not in the south); asked what the map shows"
+ },
+ "f_etnico_p111_1": {
+  "keep": true,
+  "q": "En el mapa del corredor del Parque Nacional Natural El Cocuy, ¿qué información sobre minería e hidrocarburos se muestra?",
+  "a": "Títulos y solicitudes mineras (1990-2019) y, para hidrocarburos (2020), áreas disponibles, en exploración, en producción, reservadas y reservadas ambientalmente.",
+  "note": "self-contained"
+ },
+ "f_region_campesinado_p65_1": {
+  "keep": true,
+  "q": "En el mapa de la distribución de parcelas perdidas y muertes durante la Violencia (1946-1958), ¿cuántas víctimas se reportan en otros departamentos e intendencias no especificados?",
+  "a": "2.386 víctimas.",
+  "note": "self-contained"
+ },
+ "f_region_narino_p138_1": {
+  "keep": false,
+  "note": "which year has the densest coca cannot be judged reliably from the image"
+ },
+ "f_violaciones_p176_1": {
+  "keep": true,
+  "q": "En el mapa de desaparición forzada por departamento (JEP-CEV-HRDAG), ¿qué departamento está en la categoría más alta, de 10.001 a 28.029 víctimas?",
+  "a": "Antioquia.",
+  "note": "original asked the cited source; asked what the map shows"
+ },
+ "f_region_antioquia_p36_1": {
+  "keep": true,
+  "q": "En el mapa de la región Antioquia, sur de Córdoba y Bajo Atrato chocoano del Informe Final, ¿con qué mar y con qué país limita la región?",
+  "a": "Limita con el mar Caribe y con Panamá.",
+  "note": "original asked about the inset; asked what the map shows"
+ },
+ "f_region_caribe_p113_1": {
+  "keep": true
+ },
+ "f_region_campesinado_p136_1": {
+  "keep": true,
+  "q": "En el mapa de expansión de palma aceitera y desplazamiento forzado, ¿qué periodo cubre la tasa de victimización y qué indican las zonas rayadas?",
+  "a": "La tasa de victimización es de 2001-2004 por cada 100.000 habitantes; las zonas rayadas son municipios a los que llegó la palma en el periodo 2001-2013.",
+  "note": "legend trivia replaced by what the map shows"
+ },
+ "f_hallazgos_p279_1": {
+  "keep": true,
+  "q": "En el mapa de la distribución territorial de las acciones violentas de las AUC en 2002, ¿qué parte del país aparece mayormente sin presencia de las AUC?",
+  "a": "El sur y el oriente amazónicos (Amazonas, Vaupés, Guainía y parte de Vichada) aparecen mayormente sin presencia; el resto del país aparece casi todo con presencia.",
+  "note": "original asked the source; asked what the map shows"
+ },
+ "f_region_campesinado_p166_1": {
+  "keep": true,
+  "q": "En el mapa del índice de informalidad de la tierra en Colombia (2019), ¿cuántos rangos de informalidad distingue la leyenda y cuál es el más alto?",
+  "a": "Cuatro rangos; el más alto es mayor que 75 % hasta 100 %.",
+  "note": "rephrased to a checkable fact"
+ },
+ "f_narrativa_p449_1": {
+  "keep": true,
+  "q": "En el mapa de la distribución de Soldados de Mi Pueblo (Plan Coraza), ¿qué rango de soldados indica el color rojo?",
+  "a": "Entre 1.665 y 2.701 soldados.",
+  "note": "self-contained"
+ },
+ "f_etnico_p542_1": {
+  "keep": true,
+  "q": "En el mapa de la cronología de la densidad de cultivos de coca en territorios afrodescendientes (2001-2020), ¿qué cuatro periodos se comparan?",
+  "a": "2001-2005, 2006-2010, 2011-2015 y 2016-2020.",
+  "note": "original colour answer ambiguous; asked a checkable fact"
+ },
+ "f_etnico_p64_1": {
+  "keep": true,
+  "q": "En el mapa de corredores del conflicto armado en diecisiete macroterritorios étnicos, ¿qué corredor se describe en conexión con el océano Pacífico en el Chocó?",
+  "a": "El corredor de la Costa Pacífica chocoana, en conexión con el océano Pacífico.",
+  "note": "self-contained"
+ },
+ "f_region_frontera_p32_1": {
+  "keep": true,
+  "q": "En el mapa de regionalización del país según las dinámicas del conflicto armado, ¿qué región está en el nororiente del país y con qué color se muestra?",
+  "a": "La Frontera nororiental, en color rosado.",
+  "note": "generator gave the wrong colour (yellow); corrected"
+ },
+ "f_region_caribe_p36_1": {
+  "keep": true,
+  "q": "En el mapa de la región Caribe del Informe Final, ¿qué departamento se encuentra al este de Magdalena?",
+  "a": "Cesar.",
+  "note": "generator said Cesar is west of Magdalena (it is east); corrected"
+ },
+ "f_region_intro_p73_1": {
+  "keep": true,
+  "q": "En el mapa de sentencias de restitución de tierras (2012-2020) y actividades económicas, ¿cuántos municipios están en el rango más alto de sentencias (265 a 566 casos)?",
+  "a": "Siete municipios.",
+  "note": "original answer did not answer the question; asked a legend value"
+ },
+ "f_etnico_p70_1": {
+  "keep": true,
+  "q": "En el mapa del corredor nudo de Paramillo, ¿qué municipio aparece con mayoría de población indígena y cuáles con mayoría afrodescendiente?",
+  "a": "San José de Uré tiene mayoría indígena; San Juan de Urabá, Necoclí, Turbo, Chigorodó y Murindó tienen mayoría afrodescendiente.",
+  "note": "generator misread Necoclí as Nechí and mislabelled the groups; corrected"
+ },
+ "f_region_magdalena_p147_1": {
+  "keep": true,
+  "q": "En el mapa de desplazamiento forzado en el Magdalena Medio (1983-2021), ¿qué periodo muestra más municipios en el rango más alto (10.000 a 30.000 víctimas)?",
+  "a": "El periodo 1997-2006.",
+  "note": "original range question was ambiguous (many municipalities); asked the visible comparison"
+ },
+ "f_etnico_p146_1": {
+  "keep": true,
+  "q": "En el mapa de la presencia de las FARC-EP de la 1.ª a la 10.ª conferencia (1964-2016), ¿qué años abarcan las conferencias 5 y 6?",
+  "a": "De 1974 a 1982.",
+  "note": "self-contained"
+ },
+ "f_region_campesinado_p67_1": {
+  "keep": true,
+  "q": "En el mapa de departamentos de origen de las migraciones producidas por la Violencia (1946-1966), ¿qué departamento está en el rango más alto, de 300.000 a 370.000 emigrantes?",
+  "a": "Valle del Cauca.",
+  "note": "generator named Antioquia and Santander; the darkest (highest) is Valle del Cauca; corrected"
+ },
+ "f_region_antioquia_p71_1": {
+  "keep": true,
+  "q": "En el mapa de masacres en la región de Antioquia, sur de Córdoba y Bajo Atrato chocoano (1958-1977), ¿en qué departamento se concentra la mayoría de las masacres?",
+  "a": "En Antioquia, sobre todo en el centro y el sur del departamento.",
+  "note": "original asked the figure type; asked what the map shows"
+ },
+ "f_etnico_p40_1": {
+  "keep": true,
+  "q": "En el mapa de consejos comunitarios del pueblo negro (territorios titulados y en proceso de titulación), ¿en qué región del país se concentran los territorios titulados?",
+  "a": "En la costa del Pacífico (Chocó, Valle del Cauca, Cauca y Nariño).",
+  "note": "original asked about the inset; asked what the map shows"
+ },
+ "f_region_frontera_p40_1": {
+  "keep": true,
+  "q": "En el mapa de la subregión del Catatumbo del Informe Final, ¿con qué país limita la subregión?",
+  "a": "Con Venezuela.",
+  "note": "generator said Aguachica is to the south (it is to the west); asked an unambiguous fact"
+ },
+ "f_region_campesinado_p103_1": {
+  "keep": true,
+  "q": "En el mapa de la distribución del desplazamiento forzado rural por municipio (1986-1990 y 1991-1995), ¿cuál es el rango más alto de víctimas por municipio en la leyenda?",
+  "a": "De 4.000 a 5.000 víctimas por municipio.",
+  "note": "original asked the source line; asked a legend value"
+ },
+ "f_region_campesinado_p142_1": {
+  "keep": true,
+  "q": "En el mapa de aproximación a las víctimas campesinas de desplazamiento forzado (1961-2020), ¿cuántos periodos se comparan y cuáles son el primero y el último?",
+  "a": "Ocho periodos, del 1961-1985 al 2016-2020.",
+  "note": "generator misread the colours of the 1991-1995 panel; asked a checkable fact"
+ },
+ "f_etnico_p84_1": {
+  "keep": true,
+  "q": "En el mapa del corredor norte del Cauca, ¿qué indican las líneas con flechas en el panel de dinámica de cultivos de coca?",
+  "a": "Las rutas del narcotráfico.",
+  "note": "self-contained"
+ },
+ "f_violaciones_p594_1": {
+  "keep": true,
+  "q": "En el mapa de violencia intrafilas por departamentos (1960-2005), ¿qué color representa el rango de 5 a 130 víctimas?",
+  "a": "Un verde muy claro.",
+  "note": "self-contained"
+ },
+ "f_region_dinamicas_p135_1": {
+  "keep": true,
+  "q": "En el mapa de grupos paramilitares en las ciudades (1998-2005), ¿qué ciudad muestra la mayor densidad de masacres paramilitares?",
+  "a": "Medellín, marcada en amarillo y rojo, los colores de mayor densidad.",
+  "note": "generator read the density legend backwards; corrected"
+ },
+ "f_region_amazonia_p177_1": {
+  "keep": true,
+  "q": "En el mapa de presiones socioambientales sobre la Amazonía (2016), ¿qué departamento se encuentra al norte de Vaupés?",
+  "a": "Guaviare.",
+  "note": "self-contained"
+ },
+ "f_region_valle_p33_1": {
+  "keep": true,
+  "q": "En el mapa de regionalización del país de acuerdo con las dinámicas del conflicto armado, ¿con qué color se representa la región de la Amazonía y en qué parte del país está?",
+  "a": "En verde oscuro, en el sur y el suroriente del país.",
+  "note": "generator said light green; it is dark green; corrected"
+ },
+ "f_narrativa_p356_1": {
+  "keep": true,
+  "q": "En la gráfica de combatientes muertos por grupo armado (1998-2002), ¿en qué año murieron más combatientes de la guerrilla y cuántos aproximadamente?",
+  "a": "En 2002, cerca de 3.000 combatientes.",
+  "note": "added approximate value"
+ },
+ "f_violaciones_p308_1": {
+  "keep": true,
+  "q": "En la gráfica de modalidades de tortura más utilizadas por la fuerza pública, ¿qué porcentaje corresponde al colgamiento?",
+  "a": "6,8 %.",
+  "note": "self-contained"
+ },
+ "f_narrativa_p344_1": {
+  "keep": true,
+  "q": "En la gráfica de atentados contra la estructura petrolera Caño Limón (1986-2002), ¿en qué año hubo más atentados y cuántos?",
+  "a": "En 2001, con 166 atentados.",
+  "note": "generator gave 38 for 1992 (1992 was 58; 38 was 1993); asked the peak"
+ },
+ "f_violaciones_p556_1": {
+  "keep": true,
+  "q": "En la gráfica de hectáreas de coca cultivadas en la región del Naya (1999-2006), ¿en qué año se alcanzó el máximo y aproximadamente cuántas hectáreas había?",
+  "a": "En 2001, con cerca de 245 hectáreas.",
+  "note": "original asked a mid value read approximately; asked the peak"
+ },
+ "f_violaciones_p310_1": {
+  "keep": true,
+  "q": "En la gráfica de modalidades de tortura más utilizadas por los paramilitares, ¿cuál es la modalidad con el porcentaje más alto y cuál es ese porcentaje?",
+  "a": "Las amenazas, con 11,9 %.",
+  "note": "self-contained"
+ },
+ "f_violaciones_p204_1": {
+  "keep": true,
+  "q": "En la gráfica de registro de amenazas según el RUV y las fichas de entrevistas de la Comisión de la Verdad (1985-2015), ¿en qué año alcanza su pico la línea de la Comisión (CEV)?",
+  "a": "En 1998, con cerca de 7,5 %.",
+  "note": "generator said 2002; the CEV peak is 1998; corrected"
+ },
+ "f_etnico_p257_1": {
+  "keep": true,
+  "q": "En la gráfica del número de desplazamientos forzados a pueblos indígenas registrados en Colombia (1985-2019), ¿en qué año se registró el máximo y aproximadamente cuántas víctimas hubo?",
+  "a": "En 2002, con cerca de 24.500 víctimas.",
+  "note": "self-contained"
+ },
+ "f_etnico_p437_1": {
+  "keep": true,
+  "q": "En la gráfica del número de personas afrocolombianas víctimas de homicidio, desaparición y amenaza (1995-2005), ¿qué responsable tuvo el mayor número de víctimas en el año 2000 y aproximadamente cuántas?",
+  "a": "Los grupos guerrilleros, con cerca de 1.490 víctimas.",
+  "note": "original asked a definition not in the figure; asked what the chart shows"
+ },
+ "f_nna_p116_1": {
+  "keep": true,
+  "q": "En la gráfica de niñas, niños y adolescentes de comunidades étnicas víctimas de desplazamiento (1964-2019), ¿en qué año alcanza su máximo la categoría negro, afro, raizal y palenquero (NARP) y aproximadamente con cuántas víctimas?",
+  "a": "Hacia 2007, con cerca de 35.000 víctimas.",
+  "note": "generator said 2002; the peak is around 2007; corrected"
+ },
+ "f_hallazgos_p354_1": {
+  "keep": true,
+  "q": "En la gráfica de presencia de cultivos de coca, erradicación manual y glifosato (1999-2016), ¿en qué año alcanzó su máximo la aspersión aérea y aproximadamente cuántas hectáreas?",
+  "a": "En 2006, con cerca de 170.000 hectáreas.",
+  "note": "generator gave 50.000 ha for 2010 (it was about 100.000); asked the peak"
+ },
+ "f_mi_cuerpo_p119_1": {
+  "keep": true,
+  "q": "En la gráfica de la evolución temporal de violencias sexuales perpetradas por paramilitares, ¿en qué año se registra el máximo de eventos y aproximadamente cuántos?",
+  "a": "En el año 2000, con cerca de 72 eventos.",
+  "note": "generator gave about 60 for 1998 (about 25); asked the peak"
+ },
+ "f_etnico_p151_1": {
+  "keep": true,
+  "q": "En la gráfica de participación de víctimas indígenas en el total de víctimas de la fuerza pública, ¿qué tipo de violación tiene el porcentaje más bajo según la fuente RUV y cuál es ese porcentaje?",
+  "a": "Lesiones personales, con 1,1 %.",
+  "note": "generator named homicidio (1,4 %); the lowest is lesiones personales; corrected"
+ },
+ "f_violaciones_p457_1": {
+  "keep": true,
+  "q": "En la gráfica de víctimas de desplazamiento y despojo en todo el país (1985-2019), ¿en qué año alcanza su máximo el desplazamiento forzado y aproximadamente con cuántas víctimas?",
+  "a": "En 2002, con algo más de 800.000 víctimas.",
+  "note": "original asked the line colour; asked the peak"
+ },
+ "f_hallazgos_p168_1": {
+  "keep": true,
+  "q": "En la gráfica de hechos y civiles heridos en ataques a bienes protegidos (1985-2021), ¿en qué año se registró el mayor número de hechos y aproximadamente cuántos?",
+  "a": "En 2002, con cerca de 1.600 hechos.",
+  "note": "lowest year not readable reliably; asked the peak"
+ },
+ "f_hallazgos_p128_1": {
+  "keep": true,
+  "q": "En la gráfica de responsables de homicidios entre 1985 y 2018 (JEP-CEV-HRDAG), ¿qué porcentaje de víctimas se atribuye a la categoría «Otro»?",
+  "a": "9 %.",
+  "note": "self-contained"
+ },
+ "f_narrativa_p474_1": {
+  "keep": true,
+  "q": "En la gráfica del número de accidentes por activación de minas antipersonal, MUSE y AEI (2003-2016), ¿en qué año se registró el máximo y aproximadamente cuántos accidentes hubo?",
+  "a": "En 2012, con cerca de 3.450 accidentes.",
+  "note": "original asked an approximate mid value; asked the peak"
+ },
+ "f_violaciones_p342_1": {
+  "keep": true,
+  "q": "En la gráfica de modalidades de violencias sexuales más utilizadas por la fuerza pública, ¿qué modalidad tiene el porcentaje más alto y cuál es?",
+  "a": "La violación sexual, con 40,5 %.",
+  "note": "self-contained"
+ },
+ "f_narrativa_p405_1": {
+  "keep": true,
+  "q": "En la gráfica de asesinato de autoridades locales de elección popular (1980-2014), ¿en qué año se asesinó a más concejales y aproximadamente a cuántos?",
+  "a": "En 1988, cerca de 92 concejales.",
+  "note": "original asked the line colour; asked the peak"
+ },
+ "f_mi_cuerpo_p402_1": {
+  "keep": true,
+  "q": "En la gráfica de la distribución de responsables de violencias contra personas LGBTIQ+, ¿qué responsable tiene el mayor porcentaje de eventos y cuál es?",
+  "a": "Los paramilitares, con 36,5 % (seguidos de la guerrilla, con 30,2 %).",
+  "note": "original asked a 0 % category; asked the main finding"
+ },
+ "f_etnico_p258_1": {
+  "keep": true,
+  "q": "En la gráfica del porcentaje de responsabilidad por víctimas de desplazamiento forzado de los pueblos indígenas (1985-2019), ¿qué categoría tiene el mayor porcentaje y qué responsable identificado le sigue?",
+  "a": "«Sin información», con más del 60 %; le siguen «Otros grupos guerrilleros», con cerca del 25 %.",
+  "note": "generator counted 7 categories (there are 8); asked the main finding"
+ },
+ "f_etnico_p186_1": {
+  "keep": true,
+  "q": "En la gráfica del número de víctimas indígenas de homicidio (1985-2018), ¿en qué año hubo más víctimas y aproximadamente cuántas?",
+  "a": "En 2003, con cerca de 1.070 víctimas.",
+  "note": "added value"
+ },
+ "f_etnico_p139_2": {
+  "keep": true,
+  "q": "En la gráfica de la tasa de homicidio para la población étnica versus la no étnica (1985-2019), ¿qué población presenta las tasas más altas en casi todos los periodos?",
+  "a": "La población étnica.",
+  "note": "generator said the mestizo rate fell steadily (it rose until 2000-2004); asked an unambiguous comparison"
+ },
+ "f_mi_cuerpo_p111_1": {
+  "keep": true,
+  "q": "En la gráfica de la evolución temporal de eventos de violencia sexual que compara fuentes (CNMH, RUV, SIJYP-FGN, SPOA-FGN), ¿en qué año se observa el pico más alto y en qué fuente?",
+  "a": "Hacia 2002, en el Registro Único de Víctimas (RUV), con cerca de 2.900 eventos.",
+  "note": "added source and value"
+ },
+ "f_violaciones_p95_1": {
+  "keep": true,
+  "q": "En la gráfica de asesinatos selectivos por responsable (1985-2019), ¿qué porcentaje corresponde a los grupos paramilitares?",
+  "a": "44 %.",
+  "note": "self-contained"
+ },
+ "f_exilio_p85_1": {
+  "keep": true,
+  "q": "En la gráfica de la periodización del exilio según las entrevistas de la Comisión de la Verdad (1958-2022), ¿qué periodo concentra el mayor porcentaje de salidas y cuál es ese porcentaje?",
+  "a": "El periodo 1992-2005, con 37,4 %.",
+  "note": "generator read about 150 exits in 2005 (about 75); asked the table value"
+ },
+ "f_violaciones_p61_1": {
+  "keep": true,
+  "q": "En la gráfica de víctimas de homicidios integradas y estimadas por año (1985-2018), ¿en qué año alcanza su máximo la integración final de datos y aproximadamente con cuántas víctimas?",
+  "a": "En 2002, con cerca de 27.500 víctimas.",
+  "note": "original trend question vague; asked the peak"
+ },
+ "f_violaciones_p301_1": {
+  "keep": true,
+  "q": "En la gráfica de modalidades de tortura psicológica más utilizadas por los grupos armados, ¿qué porcentaje representan los insultos?",
+  "a": "20,8 %.",
+  "note": "self-contained"
+ },
+ "f_hallazgos_p130_1": {
+  "keep": true,
+  "q": "En la gráfica de masacres y número de víctimas por año (1958-2019), ¿en qué año se registró el mayor número de masacres y aproximadamente cuántas?",
+  "a": "En 2001, con cerca de 400 masacres.",
+  "note": "original trend question vague; asked the peak"
+ },
+ "f_violaciones_p495_1": {
+  "keep": true,
+  "q": "En la gráfica de cadenas de violencia con ataques a bienes protegidos, ¿cuántos hechos registran solo un ataque a bien protegido y cuál es la combinación más frecuente con otro tipo de violencia?",
+  "a": "172 hechos solo con ataque a bien protegido; la combinación más frecuente es con desplazamiento forzado, con 44 hechos.",
+  "note": "original question misread the chart (11 is a three-way combination); asked the main bars"
+ },
+ "f_mi_cuerpo_p394_1": {
+  "keep": true,
+  "q": "En la gráfica de la distribución de víctimas LGBTIQ+ según orientación sexual e identidad de género, ¿qué porcentaje corresponde a personas bisexuales?",
+  "a": "12,2 %.",
+  "note": "self-contained"
+ },
+ "f_nna_p183_1": {
+  "keep": true,
+  "q": "En la gráfica de reclutamiento de niñas, niños y adolescentes (1990-2017), ¿cuál es el mayor número de víctimas registrado en un solo año?",
+  "a": "1.320 víctimas.",
+  "note": "the x-axis ticks do not line up with the 28 points, so year questions are ambiguous; asked the labelled maximum"
+ },
+ "f_narrativa_p401_1": {
+  "keep": true,
+  "q": "En la gráfica de despojo o abandono forzado de tierras por responsable (1990-2001), ¿qué responsable tuvo más víctimas en 1999 y aproximadamente cuántas?",
+  "a": "Los paramilitares, con cerca de 2.300 víctimas.",
+  "note": "original trend answer inaccurate (guerrilla rose sharply); asked the peak"
+ },
+ "f_narrativa_p375_1": {
+  "keep": true,
+  "q": "En la gráfica de víctimas de reclutamiento forzado por responsable (1992-2002), ¿en qué año alcanzó su máximo el reclutamiento atribuido a las FARC y aproximadamente cuántas víctimas hubo?",
+  "a": "En 1999, con cerca de 1.100 víctimas.",
+  "note": "generator gave about 900 for 1999 (about 1.100); corrected"
+ },
+ "f_violaciones_p257_1": {
+  "keep": true,
+  "q": "En la gráfica del porcentaje de víctimas de secuestro por departamento (1990-2018), ¿qué departamento concentra el mayor porcentaje y cuál es?",
+  "a": "Antioquia, con 20 %.",
+  "note": "asked the main finding"
+ },
+ "f_violaciones_p792_1": {
+  "keep": true,
+  "q": "En la gráfica de víctimas del M-19 (1990-2001), ¿en qué año hubo más víctimas y aproximadamente cuántas?",
+  "a": "En 1992, con cerca de 18 víctimas.",
+  "note": "original trend question vague; asked the peak"
+ },
+ "f_nna_p99_1": {
+  "keep": true,
+  "q": "En la gráfica de porcentajes de responsables de violencia sexual (adultos frente a niñas, niños y adolescentes), ¿qué porcentaje se atribuye a los paramilitares en cada grupo?",
+  "a": "35,35 % en adultos y 46,35 % en niñas, niños y adolescentes.",
+  "note": "original question ambiguous between the two bars; asked both"
+ },
+ "f_violaciones_p65_1": {
+  "keep": true,
+  "q": "En la gráfica del número de masacres por año (1958-2019), ¿en qué año se registró el máximo y aproximadamente cuántas masacres hubo?",
+  "a": "En 2001, con cerca de 400 masacres.",
+  "note": "original trend question vague; asked the peak"
+ },
+ "f_nna_p144_1": {
+  "keep": true,
+  "q": "En la gráfica de hechos de violencia en la escuela y contra la comunidad educativa (1980-2021), ¿en qué año se registró el mayor número de hechos y cuántos?",
+  "a": "En 2006, con 65 hechos.",
+  "note": "generator gave 33 for 2012 (it was 40); asked the labelled peak"
+ },
+ "f_region_eje_cafetero_p119_1": {
+  "keep": true,
+  "q": "En la gráfica del número de víctimas de violencia armada en ciudades principales del Eje Cafetero (1958-2021), ¿cuántas víctimas suma en total y qué área urbana tuvo el pico más alto?",
+  "a": "2.044 víctimas en total; el pico más alto lo tuvo Manizales-Villamaría (Caldas), hacia 2002, con cerca de 135 víctimas.",
+  "note": "original asked an unreadable small value; asked the title total and peak"
+ },
+ "f_etnico_p421_1": {
+  "keep": true,
+  "q": "En la gráfica de la estimación de líderes asesinados de los pueblos negro, afrocolombiano, raizal y palenquero (1984-2019), ¿en qué años se alcanza el máximo y aproximadamente cuántos líderes fueron asesinados?",
+  "a": "En 2017 y 2018, con cerca de 33 líderes asesinados por año.",
+  "note": "original trend question vague; asked the peak"
+ },
+ "f_violaciones_p160_1": {
+  "keep": true,
+  "q": "En la gráfica de casos de minas antipersona y municiones sin explotar por fuente (1991-2017), ¿en qué año alcanza su máximo la serie del CNMH y aproximadamente con cuántos hechos?",
+  "a": "En 2006, con cerca de 900 hechos.",
+  "note": "original question ambiguous; asked the peak"
+ },
+ "f_violaciones_p467_1": {
+  "keep": true,
+  "q": "En la gráfica de confinamiento por año (1985-2019), ¿en qué año se registró el mayor número de hechos y aproximadamente cuántos?",
+  "a": "En 2000, con cerca de 115 hechos.",
+  "note": "generator gave about 30 for 2019 (about 9); asked the peak"
+ },
+ "f_violaciones_p161_1": {
+  "keep": true,
+  "q": "En la gráfica de casos de minas antipersona y munición sin explotar por responsable (1991-2017), ¿qué categoría tiene el mayor porcentaje y cuál es?",
+  "a": "«Desconocido», con 47,6 % (seguido de las FARC-EP, con 42,1 %).",
+  "note": "self-contained"
+ },
+ "f_etnico_p387_1": {
+  "keep": true,
+  "q": "En la gráfica del número de personas afrocolombianas víctimas de desplazamiento en Buenaventura (1984-2016), ¿en qué año se alcanza el máximo y aproximadamente con cuántas víctimas?",
+  "a": "En 2014, con cerca de 33.000 víctimas.",
+  "note": "generator said a steady rise 2012-2016 (it fell after 2014); asked the peak"
+ },
+ "f_violaciones_p286_1": {
+  "keep": true,
+  "q": "En la gráfica de hechos de tortura durante la vigencia del Estatuto de Seguridad (1978-1982), ¿en qué año se registraron más hechos y cuántos?",
+  "a": "En 1979, con 495 hechos.",
+  "note": "original asked the 'sin información' bar; asked the peak"
+ },
+ "f_violaciones_p341_1": {
+  "keep": true,
+  "q": "En la gráfica de modalidades de violencias sexuales más utilizadas por la guerrilla, ¿qué porcentaje representa la obligación de presenciar actos sexuales?",
+  "a": "6,8 %.",
+  "note": "self-contained"
+ },
+ "f_violaciones_p64_1": {
+  "keep": true,
+  "q": "En la gráfica del número de eventos con una a diez víctimas entre 1958 y 2019, ¿cuántos eventos tuvieron dos víctimas?",
+  "a": "26.210 eventos.",
+  "note": "self-contained"
+ },
+ "f_etnico_p620_1": {
+  "keep": true,
+  "q": "En la gráfica de víctimas mujeres rrom acreditadas y no acreditadas desagregadas por hecho, ¿cuántas víctimas de desplazamiento hay en la categoría «Gitano(a) rrom» (no acreditadas)?",
+  "a": "4.124 víctimas.",
+  "note": "self-contained"
+ },
+ "f_violaciones_p420_1": {
+  "keep": true,
+  "q": "En la gráfica de desplazamiento forzado por tasas según municipios (1985-2019), ¿qué municipio tiene la tasa más alta y cuál es su valor?",
+  "a": "Bojayá (Chocó), con 117,1.",
+  "note": "original colour question vague; asked the labelled maximum"
+ },
+ "f_nna_p65_1": {
+  "keep": true,
+  "q": "En la gráfica de cifras de secuestro (1964-2019), ¿hacia qué año alcanza su máximo el secuestro de menores de 18 años y aproximadamente con cuántos casos?",
+  "a": "Hacia 2002, con cerca de 870 casos.",
+  "note": "generator said a rise until 2004 (it peaked around 2002 and fell); corrected"
+ },
+ "f_testimonial_p472_1": {
+  "keep": false,
+  "note": "private family photo; the pose question is not informative and the generator's answer was wrong"
+ },
+ "f_testimonial_p471_1": {
+  "keep": true,
+  "q": "En la imagen del colectivo Mafapo y Carlos Saavedra del volumen testimonial, ¿qué muestran las fotografías dispuestas sobre el mantel?",
+  "a": "Fotografías de prendas de ropa (camisetas, chaquetas y pantalones, varias de camuflaje) marcadas a mano con apellidos.",
+  "note": "rephrased to avoid naming victims"
+ },
+ "f_sufrir_p342_1": {
+  "keep": true,
+  "q": "En la fotografía «Pequeños féretros», de un acto conmemorativo de solidaridad, ¿qué hacen las mujeres?",
+  "a": "Están arrodilladas junto a pequeños féretros blancos y colocan sobre ellos rosas y pétalos rojos.",
+  "note": "self-contained"
+ },
+ "f_testimonial_p150_1": {
+  "keep": true,
+  "q": "En la fotografía de Carmenza Castillo del «Álbum de mujeres farianas» (1983), ¿qué calzado llevan las personas recostadas en el pasto?",
+  "a": "Botas de caucho.",
+  "note": "self-contained"
+ },
+ "f_mi_cuerpo_p287_1": {
+  "keep": true,
+  "q": "En la fotografía del ritual de entierro de tumba vacía acompañado de alabaos (Tumaco, 2022), ¿qué flores hay sobre el ataúd y de qué color es el ataúd?",
+  "a": "Claveles rojos sobre un ataúd blanco.",
+  "note": "self-contained"
+ },
+ "f_testimonial_p474_1": {
+  "keep": true,
+  "q": "En la imagen escaneada de un documento del volumen testimonial (página 474), ¿qué tipo de documento es y qué mensaje transmite?",
+  "a": "Es un telegrama que expresa acompañamiento y condolencias «de todo corazón» a una familia.",
+  "note": "generator called it a form or request letter; it is a condolence telegram"
+ },
+ "f_narrativa_p66_2": {
+  "keep": true,
+  "q": "En la portada «¡Villarrica en guerra!» del periódico La Época reproducida en el Informe Final, ¿qué se declaró el 4 de abril de 1955?",
+  "a": "Que en Sumapaz se declaraba zona de operaciones militares en ocho municipios.",
+  "note": "self-contained"
+ },
+ "f_testimonial_p480_1": {
+  "keep": true,
+  "q": "¿Qué muestra la fotografía de «Disparando Cámaras para la Paz» (2002) del volumen testimonial?",
+  "a": "Una casa o rancho de láminas de zinc, elevado sobre pilotes de madera, en una ladera con pasto alto; la foto es en blanco y negro.",
+  "note": "original asked about the weather; asked what the photo shows"
+ },
+ "f_mi_cuerpo_p520_1": {
+  "keep": true,
+  "q": "Según la fotografía «Ser es resistir», ¿dónde y en qué año tuvo lugar el encuentro «Mi cuerpo dice la verdad» en el que participó Rous?",
+  "a": "En Cartagena, Bolívar, en 2018.",
+  "note": "self-contained"
+ },
+ "f_testimonial_p470_1": {
+  "keep": true,
+  "q": "¿Qué muestra la fotografía en blanco y negro de Carlos Saavedra con el colectivo Mafapo en el volumen testimonial?",
+  "a": "A una mujer mayor semienterrada en tierra oscura, con solo la cabeza y los brazos fuera, apoyando la cabeza en la mano.",
+  "note": "original asked about an emotion (subjective); asked what the photo shows"
+ },
+ "f_exilio_p456_1": {
+  "keep": true,
+  "q": "En la fotografía del volumen sobre el exilio de un objeto escogido por una persona exiliada, ¿qué máquina se muestra y para qué sirve?",
+  "a": "Un molino manual con granos de maíz, que sirve para moler maíz y hacer arepas.",
+  "note": "self-contained"
+ },
+ "f_mi_cuerpo_p338_1": {
+  "keep": true,
+  "q": "¿En qué año fue tomada la fotografía de Bolivia Aranguro, mujer buscadora y poeta, publicada en Mi cuerpo es la verdad?",
+  "a": "En 2019.",
+  "note": "self-contained"
+ },
+ "f_mi_cuerpo_p248_1": {
+  "keep": true,
+  "q": "Según la fotografía de Amparo, mujer buscadora, ¿en qué ciudad y en qué año se realizó el Reconocimiento territorial a mujeres y familiares buscadoras de personas desaparecidas?",
+  "a": "En Villavicencio, en 2019.",
+  "note": "asked a checkable caption fact"
+ },
+ "f_sufrir_p263_1": {
+  "keep": true,
+  "q": "En la fotografía de la movilización de campesinos del Catatumbo y del sur del Cesar en 2016, ¿qué dice la pancarta principal?",
+  "a": "«Cuando el campesinado dice movilización, la institucionalidad dice guerra y represión».",
+  "note": "asked the banner text"
+ },
+ "f_sufrir_p122_1": {
+  "keep": true,
+  "q": "En la fotografía de la reunión de miles de campesinos despojados de sus tierras en Urabá, ¿qué lema llevan las pancartas?",
+  "a": "«Tierra y vida».",
+  "note": "asked what the photo shows"
+ },
+ "f_mi_cuerpo_p218_1": {
+  "keep": true,
+  "q": "¿Dónde y en qué año se tomó la fotografía de la mujer campesina participante del Reconocimiento de los impactos a las poblaciones campesinas del Caribe?",
+  "a": "En Sincelejo, Sucre, en 2019.",
+  "note": "asked a checkable caption fact"
+ },
+ "f_sufrir_p105_1": {
+  "keep": true,
+  "q": "En la fotografía de una mujer embera, su bebé y un niño afrocolombiano que esperan ser transportados, ¿dónde están sentados?",
+  "a": "En canoas de madera sobre un río; la mujer, con el bebé en brazos, en una silla plástica dentro de una canoa, y el niño en otra canoa.",
+  "note": "asked what the photo shows"
+ },
+ "f_mi_cuerpo_p539_1": {
+  "keep": true,
+  "q": "En la fotografía sobre la experiencia de las personas LGBTIQ+ en el conflicto armado (Mi cuerpo es la verdad, página 539), ¿qué objeto sostiene la persona fotografiada?",
+  "a": "Una esfera dorada.",
+  "note": "self-contained"
+ },
+ "f_testimonial_p176_1": {
+  "keep": false,
+  "note": "asks whether text is legible; not informative"
+ },
+ "f_testimonial_p453_1": {
+  "keep": true,
+  "q": "¿Qué tipo de ecosistema muestra la fotografía en blanco y negro de la página 453 del volumen testimonial (El libro de las devastaciones y la vida)?",
+  "a": "Un manglar: raíces aéreas de mangle sobre el agua.",
+  "note": "generator said a swamp; it is a mangrove"
+ },
+ "f_mi_cuerpo_p464_1": {
+  "keep": true,
+  "q": "En la fotografía de la página 464 de Mi cuerpo es la verdad, ¿qué hay detrás de la persona y qué lleva consigo?",
+  "a": "Un muro antiguo y deteriorado de ladrillo y piedra; la persona viste de rojo y lleva un ramo de flores negras.",
+  "note": "original answer vague; asked what the photo shows"
+ },
+ "f_mi_cuerpo_p106_1": {
+  "keep": true,
+  "q": "¿Qué muestra la fotografía de la Sierra Nevada de Santa Marta (Magdalena, 2019) publicada en Mi cuerpo es la verdad?",
+  "a": "Un arroyo entre piedras y hojas secas, con muchas mariposas amarillas volando.",
+  "note": "original answer vague; asked what the photo shows"
+ },
+ "f_nna_p306_2": {
+  "keep": true,
+  "q": "¿Qué representa la obra «Prueba de vida» reproducida en el volumen sobre niñas, niños y adolescentes?",
+  "a": "Una pintura en blanco, negro y grises de un grupo de personas sentadas en la selva, con un hombre armado detrás; una de ellas sostiene un papel.",
+  "note": "asked what the image shows"
+ },
+ "f_mi_cuerpo_p467_1": {
+  "keep": true,
+  "q": "En la fotografía de la serie «Sentidos de la memoria para construir paz: La diversidad que camina» (Soledad, Atlántico, 2018), ¿qué vehículo aparece y qué camiseta lleva quien lo conduce?",
+  "a": "Una motocicleta roja; el conductor lleva la camiseta amarilla de la selección Colombia.",
+  "note": "self-contained"
+ },
+ "f_exilio_p360_1": {
+  "keep": true,
+  "q": "¿Qué celebración muestra la fotografía del archivo personal publicada en el volumen sobre el exilio y dónde tuvo lugar?",
+  "a": "La celebración del 20 de julio (día de la independencia de Colombia) en Sherbrooke, Canadá, con un gran grupo de personas, muchas con camisetas amarillas.",
+  "note": "original 'diversity' question vague; asked a checkable fact"
+ },
+ "f_testimonial_p452_1": {
+  "keep": true,
+  "q": "¿Qué ecosistema muestra la fotografía de Ximena Vásquez y la Asociación de Mujeres Afrocolombianas (Amafrocol) en el volumen testimonial?",
+  "a": "Un manglar, con raíces sobre el agua y luz del sol entre los árboles, en blanco y negro.",
+  "note": "original asked about the lighting; asked what the photo shows"
+ },
+ "f_mi_cuerpo_p486_1": {
+  "keep": true,
+  "q": "En la fotografía de la página 486 de Mi cuerpo es la verdad, ¿cuántas personas aparecen y qué tiene de particular una de ellas?",
+  "a": "Cuatro personas de pie en el agua; una de ellas tiene el cuerpo pintado de dorado.",
+  "note": "added the distinctive detail"
+ },
+ "f_sufrir_p338_1": {
+  "keep": true,
+  "q": "En el still del acto simbólico del corto documental «Pueblos en resistencia, por una vida en paz» (2021), ¿qué sostienen en alto las personas?",
+  "a": "Bastones con cintas de colores y sombreros, en un campo con niebla.",
+  "note": "original asked about the background; asked what the photo shows"
+ },
+ "f_testimonial_p166_1": {
+  "keep": true,
+  "q": "¿Qué muestra la fotografía «Luces para Mercy» de Andrés Cardona (2022)?",
+  "a": "Una intervención nocturna con muchas pequeñas luces en forma de corazón en las ramas de un árbol y en el suelo, junto a cruces iluminadas.",
+  "note": "original asked about the atmosphere (subjective)"
+ },
+ "f_testimonial_p156_1": {
+  "keep": true,
+  "q": "¿Con qué técnica está hecha la obra textil de la página 156 del volumen testimonial?",
+  "a": "Bordado y aplicaciones de tela sobre tela (técnica textil).",
+  "note": "self-contained"
+ },
+ "f_sufrir_p224_1": {
+  "keep": true,
+  "q": "En la fotografía de 1989 en el Magdalena Medio, ¿a quién carga en hombros el líder cívico Manuel Angarita?",
+  "a": "Al candidato presidencial del Nuevo Liberalismo, Luis Carlos Galán Sarmiento, en su último recorrido por el Magdalena Medio.",
+  "note": "public political figure named in the caption"
+ },
+ "f_mi_cuerpo_p368_1": {
+  "keep": true,
+  "q": "Según la fotografía de Jussmingrid Sandoval, activista bisexual y defensora de derechos humanos, ¿en qué municipio ha coliderado la implementación de Casas de Paz?",
+  "a": "En Maicao, La Guajira.",
+  "note": "original asked about the background; asked a caption fact about a public activist"
+ },
+ "f_sufrir_p399_1": {
+  "keep": true,
+  "q": "En la fotografía de las manifestaciones de noviembre de 2019 en Bogotá, ¿qué palabra se repite en las alas que lleva una persona?",
+  "a": "«Paz» («Todos queremos la paz», «La paz es tarea de todos»).",
+  "note": "original asked the time of day; asked what the photo shows"
+ },
+ "f_sufrir_p118_1": {
+  "keep": true,
+  "q": "Según la fotografía del éxodo campesino en Barrancabermeja (marzo de 1987), ¿cuántos campesinos llegaron a la ciudad y de qué huían?",
+  "a": "Más de 1.000 campesinos, que huían de las acciones del Batallón Antiaéreo Nueva Granada, cuyos soldados les destruyeron casas y enseres; en la foto caminan cargando bultos con sus pertenencias.",
+  "note": "original asked the 'message' (subjective); asked caption and visible facts"
+ },
+ "f_exilio_p112_1": {
+  "keep": true,
+  "q": "¿Qué objeto muestra la fotografía «Eran unas botas que me habían acompañado…» del volumen sobre el exilio y contra qué está apoyado?",
+  "a": "Un par de botas de caucho negras, apoyadas contra una pared de tablas de madera pintada de azul y rosado.",
+  "note": "self-contained"
+ },
+ "f_mi_cuerpo_p97_1": {
+  "keep": true,
+  "q": "Según la fotografía de Libia en Mi cuerpo es la verdad, ¿dónde creció y qué hizo allí el Ejército?",
+  "a": "Creció en el Páramo de Sumapaz, donde el Ejército hostigó, encarceló y desplazó a los campesinos de su comunidad.",
+  "note": "asked a checkable caption fact"
+ },
+ "f_sufrir_p364_1": {
+  "keep": true,
+  "q": "En la fotografía de campesinos del Catatumbo y del sur del Cesar en una movilización, ¿cómo están dispuestos y qué color destaca en sus pañuelos?",
+  "a": "Forman una larga fila al borde de una carretera; muchos llevan pañuelos o banderas de color naranja.",
+  "note": "original asked about the background; asked what the photo shows"
+ },
+ "f_testimonial_p473_1": {
+  "keep": true,
+  "q": "¿Qué muestra la fotografía del archivo del álbum familiar de Mafapo (2007) en el volumen testimonial?",
+  "a": "Un edificio de ladrillo de varios pisos con rejas blancas en el balcón, sobre una ladera con pasto.",
+  "note": "rephrased"
+ },
+ "f_mi_cuerpo_p269_1": {
+  "keep": true,
+  "q": "¿Qué muestra la fotografía de la Sierra Nevada de Santa Marta (2022) en Mi cuerpo es la verdad?",
+  "a": "Un sendero de piedras que sube entre vegetación densa de selva, con palmas altas.",
+  "note": "rephrased"
+ },
+ "f_exilio_p77_1": {
+  "keep": true,
+  "q": "En el mapa del número de personas refugiadas de origen colombiano en Europa y Oceanía, ¿qué país tiene la cifra señalada y cuál es?",
+  "a": "España, con 34.352 personas.",
+  "note": "self-contained"
+ },
+ "f_mi_cuerpo_p314_1": {
+  "keep": true,
+  "q": "Según la fotografía de Ana, mujer wayuu, en Mi cuerpo es la verdad, ¿con qué sueña y en qué año se tomó la foto?",
+  "a": "Sueña con que otras mujeres puedan vivir como ella, sin conflicto armado en sus territorios; la foto es de 2022.",
+  "note": "asked a fuller caption fact"
+ },
+ "f_sufrir_p332_1": {
+  "keep": true,
+  "q": "¿Qué embarcaciones se ven en la fotografía del puerto de la comunidad de Beté durante la Caravana por la paz en el río Atrato?",
+  "a": "Canoas de madera (una de la Diócesis de Quibdó) y dos barcos más grandes de varios pisos con pancartas, llenos de personas vestidas de blanco.",
+  "note": "self-contained"
+ },
+ "f_testimonial_p157_1": {
+  "keep": true,
+  "q": "En el tejido artístico de Mafapo y Carlos Saavedra (2018), ¿qué rostro aparece bordado y qué le sale de los ojos?",
+  "a": "Un rostro triste, del que salen lágrimas rojas.",
+  "note": "original colour question trivial; asked what the textile shows"
+ },
+ "f_sufrir_p116_1": {
+  "keep": true,
+  "q": "Según la fotografía del «Encuentro por la Verdad: verdades que liberen» (Medellín, junio de 2021), ¿qué se reconocía en ese encuentro y quién habla en la imagen?",
+  "a": "El reconocimiento de responsabilidades de secuestro por las FARC-EP; habla Ingrid Betancourt.",
+  "note": "original asked the photographer; asked the event (public figure named in caption)"
+ },
+ "f_testimonial_p163_1": {
+  "keep": true,
+  "q": "¿Qué tipo de fotografía es «Todas las hojas son del viento», de Víctor Galeano (2019), y cómo se ve?",
+  "a": "Una fotografía de 35 mm refotografiada, con la imagen muy deteriorada (manchas y tonos rojizos) en la que apenas se distinguen personas.",
+  "note": "rephrased"
+ },
+ "f_sufrir_p143_1": {
+  "keep": true,
+  "q": "En la fotografía del acto simbólico para el corto documental «La cultura en medio del silencio» (Caucasia, Antioquia, marzo de 2021), ¿qué lleva el hombre a la orilla del río?",
+  "a": "Un tambor; junto a él hay una canoa de madera en la orilla.",
+  "note": "asked what the photo shows"
+ },
+ "f_sufrir_p19_1": {
+  "keep": true,
+  "q": "En la fotografía del documental «El Atrato es la vida» (Chocó, 2021), ¿qué animal aparece y junto a qué?",
+  "a": "Un colibrí volando junto a una flor roja tropical.",
+  "note": "rephrased"
+ },
+ "f_testimonial_p475_1": {
+  "keep": true,
+  "q": "¿Con qué técnica está hecha la obra de Luis Carlos Tovar de la página 475 del volumen testimonial y de qué color es?",
+  "a": "Es una intervención de archivo con cianotipo, en tonos azules, sobre un telegrama.",
+  "note": "asked technique (caption) and colour"
+ },
+ "f_region_campesinado_p56_1": {
+  "keep": true,
+  "q": "Según el titular del periódico Jornada que lista las delegaciones de la Semana de la Democracia, ¿cuántos delegados venían a la gran convención del pueblo?",
+  "a": "Más de mil delegados.",
+  "note": "original answer said the content was illegible; the headline is legible"
+ },
+ "f_testimonial_p164_1": {
+  "keep": true,
+  "q": "¿Qué muestra la fotografía de Víctor Galeano de la página 164 del volumen testimonial y con qué técnica se hizo?",
+  "a": "Una hoja grande con agujeros, en primer plano y en blanco y negro; fotografía digital (2019).",
+  "note": "rephrased"
+ },
+ "f_mi_cuerpo_p567_1": {
+  "keep": true,
+  "q": "¿Qué fenómeno se ve sobre el mar en la fotografía «El horizonte es arcoíris» (Buenaventura, 2021)?",
+  "a": "Un arcoíris bajo nubes oscuras, sobre el mar y junto a una costa con palmeras.",
+  "note": "original asked about the weather; asked what the photo shows"
+ },
+ "f_region_campesinado_p158_1": {
+  "keep": true,
+  "q": "Según la nota de la revista Semana (15 de agosto de 2002) sobre soldados campesinos, ¿cuántos soldados campesinos decidió reclutar Álvaro Uribe?",
+  "a": "15.000 soldados campesinos.",
+  "note": "self-contained"
+ },
+ "f_testimonial_p479_1": {
+  "keep": false,
+  "note": "dark, unclear photo; trivial question"
+ },
+ "f_testimonial_p168_1": {
+  "keep": true,
+  "q": "¿Qué muestra la fotografía «Una familia rota en Colombia» de Andrés Cardona (2018)?",
+  "a": "Una persona sumergida en el agua oscura de un río, con solo parte del cuerpo visible.",
+  "note": "asked what the photo shows"
+ },
+ "f_mi_cuerpo_p38_1": {
+  "keep": true,
+  "q": "¿Qué muestra la fotografía de la página 38 de Mi cuerpo es la verdad?",
+  "a": "Una mujer de espaldas, con el cabello largo y negro y ropa de colores, caminando por un sendero entre vegetación y cercas, con montañas al fondo.",
+  "note": "rephrased"
+ },
+ "f_mi_cuerpo_p346_1": {
+  "keep": true,
+  "q": "En la fotografía «Ritual de sanación en el mar» de la Red Mariposas de Alas Nuevas Construyendo Futuro (2022), ¿qué hace la mujer?",
+  "a": "Toma agua del mar con las manos y se la echa sobre la cabeza, como parte de un ritual de sanación.",
+  "note": "self-contained"
+ },
+ "f_violaciones_p479_2": {
+  "keep": true,
+  "q": "En el facsímil de las hojas volantes que distribuía el Ejército en las regiones campesinas del Magdalena Medio (1979), ¿qué cantidad de fríjol se permitía y para cuántos hombres?",
+  "a": "Un kilo de fríjol para 15 hombres.",
+  "note": "generator said 20 men; the table says 15; corrected"
+ },
+ "f_mi_cuerpo_p254_1": {
+  "keep": true,
+  "q": "¿Qué espacio organizativo de mujeres negras y afrodescendientes de Buenaventura se menciona en la fotografía de la juntanza de mujeres (2022)?",
+  "a": "La Red Mariposas de Alas Nuevas Construyendo Futuro.",
+  "note": "asked a caption fact"
+ },
+ "f_sufrir_p317_1": {
+  "keep": true,
+  "q": "En la fotografía «De cabeza», del taller de creación literaria «Patas pa arriba» en Rincón del Mar (San Onofre, Sucre), ¿cuántas personas hacen la parada de manos en la playa?",
+  "a": "Cinco personas.",
+  "note": "self-contained"
+ },
+ "f_mi_cuerpo_p566_1": {
+  "keep": true,
+  "q": "¿Qué estructura se ve sobre la línea de palmeras en la fotografía de la página 566 de Mi cuerpo es la verdad?",
+  "a": "Una torre o antena de telecomunicaciones.",
+  "note": "asked a distinctive detail"
+ },
+ "f_mi_cuerpo_p249_1": {
+  "keep": true,
+  "q": "En la fotografía de Amparo, mujer buscadora (Mi cuerpo es la verdad, página 249), ¿qué lleva colgado en el pecho?",
+  "a": "La fotografía de otra mujer en un porta-carné plástico, colgada de un cordón rojo.",
+  "note": "self-contained"
+ },
+ "f_sufrir_p70_1": {
+  "keep": true,
+  "q": "¿Qué se ve en la mano de la mujer guerrillera fotografiada en julio de 2016 por Federico Ríos Escobar?",
+  "a": "Una cicatriz grande en el dorso de la mano.",
+  "note": "asked what the photo shows"
+ },
+ "f_exilio_p259_1": {
+  "keep": true,
+  "q": "¿Qué objetos muestra la fotografía «Zapatos miniatura» (Río de Janeiro, Brasil) del volumen sobre el exilio?",
+  "a": "Dos zapatos en miniatura, uno rojo de tacón y otro dorado, dentro de un plato en forma de corazón sobre un tejido de colores.",
+  "note": "asked what the photo shows"
+ },
+ "f_sufrir_p220_1": {
+  "keep": true,
+  "q": "¿Qué paisaje muestra la fotografía de un grupo de guerrilleros que camina sobre una cascada en la selva chocoana?",
+  "a": "Una cascada en un río rodeada de selva densa; los guerrilleros casi no se ven por su camuflaje.",
+  "note": "self-contained"
+ },
+ "f_mi_cuerpo_p344_1": {
+  "keep": true,
+  "q": "¿Qué flores sostiene la mujer en la fotografía de la página 344 de Mi cuerpo es la verdad?",
+  "a": "Claveles rojos.",
+  "note": "asked a distinctive detail"
+ }
+}

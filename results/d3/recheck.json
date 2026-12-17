@@ -1,0 +1,245 @@
+{
+ "method": "30 random 'correct' grades (EN, seed 7: 12 picture version, 8 Ventana today, 6 Q-A, 4 base model) re-read against the reference answer by Claude (an AI, not a human).",
+ "items": [
+  {
+   "system": "ventana_vision",
+   "qid": "t_region_amazonia_p157",
+   "lang": "en",
+   "judge": "correct",
+   "recheck": "correct",
+   "note": ""
+  },
+  {
+   "system": "ventana_vision",
+   "qid": "t_mi_cuerpo_p282",
+   "lang": "en",
+   "judge": "correct",
+   "recheck": "partly",
+   "note": "generic; does not state the specific claim"
+  },
+  {
+   "system": "ventana_vision",
+   "qid": "f_nna_p171_1",
+   "lang": "en",
+   "judge": "correct",
+   "recheck": "correct",
+   "note": ""
+  },
+  {
+   "system": "ventana_vision",
+   "qid": "f_exilio_p85_1",
+   "lang": "en",
+   "judge": "correct",
+   "recheck": "correct",
+   "note": ""
+  },
+  {
+   "system": "ventana_vision",
+   "qid": "t_hallazgos_p362",
+   "lang": "en",
+   "judge": "correct",
+   "recheck": "correct",
+   "note": ""
+  },
+  {
+   "system": "ventana_vision",
+   "qid": "t_narrativa_p77",
+   "lang": "en",
+   "judge": "correct",
+   "recheck": "partly",
+   "note": "names different limitations (transport, infrastructure) than the page"
+  },
+  {
+   "system": "ventana_vision",
+   "qid": "f_sufrir_p116_1",
+   "lang": "en",
+   "judge": "correct",
+   "recheck": "correct",
+   "note": ""
+  },
+  {
+   "system": "ventana_vision",
+   "qid": "f_region_campesinado_p136_1",
+   "lang": "en",
+   "judge": "correct",
+   "recheck": "partly",
+   "note": "second part wrong: striped areas are municipalities palm reached 2001-2013, not victimization rates"
+  },
+  {
+   "system": "ventana_vision",
+   "qid": "t_narrativa_p566",
+   "lang": "en",
+   "judge": "correct",
+   "recheck": "partly",
+   "note": "generic; misses the rising-concern finding of the Observatory"
+  },
+  {
+   "system": "ventana_vision",
+   "qid": "t_region_narino_p178",
+   "lang": "en",
+   "judge": "correct",
+   "recheck": "partly",
+   "note": "generic; misses the obstruction of popular election of mayors"
+  },
+  {
+   "system": "ventana_vision",
+   "qid": "f_narrativa_p356_1",
+   "lang": "en",
+   "judge": "correct",
+   "recheck": "correct",
+   "note": ""
+  },
+  {
+   "system": "ventana_vision",
+   "qid": "t_narrativa_p513",
+   "lang": "en",
+   "judge": "correct",
+   "recheck": "correct",
+   "note": ""
+  },
+  {
+   "system": "ventana",
+   "qid": "f_region_antioquia_p71_1",
+   "lang": "en",
+   "judge": "correct",
+   "recheck": "correct",
+   "note": ""
+  },
+  {
+   "system": "ventana",
+   "qid": "t_exilio_p484",
+   "lang": "en",
+   "judge": "correct",
+   "recheck": "correct",
+   "note": ""
+  },
+  {
+   "system": "ventana",
+   "qid": "t_hallazgos_p584",
+   "lang": "en",
+   "judge": "correct",
+   "recheck": "partly",
+   "note": "different claim (healing) than the page (unveiling hidden truths)"
+  },
+  {
+   "system": "ventana",
+   "qid": "t_violaciones_p99",
+   "lang": "en",
+   "judge": "correct",
+   "recheck": "correct",
+   "note": ""
+  },
+  {
+   "system": "ventana",
+   "qid": "f_region_pacifico_p187_1",
+   "lang": "en",
+   "judge": "correct",
+   "recheck": "correct",
+   "note": ""
+  },
+  {
+   "system": "ventana",
+   "qid": "f_mi_cuerpo_p396_2",
+   "lang": "en",
+   "judge": "correct",
+   "recheck": "correct",
+   "note": ""
+  },
+  {
+   "system": "ventana",
+   "qid": "t_hallazgos_p707",
+   "lang": "en",
+   "judge": "correct",
+   "recheck": "correct",
+   "note": ""
+  },
+  {
+   "system": "ventana",
+   "qid": "t_exilio_p181",
+   "lang": "en",
+   "judge": "correct",
+   "recheck": "partly",
+   "note": "reverses direction: page says authorities distrusted victims"
+  },
+  {
+   "system": "ventana_qa",
+   "qid": "t_violaciones_p989",
+   "lang": "en",
+   "judge": "correct",
+   "recheck": "partly",
+   "note": "terror/dissent instead of stopping leadership activities"
+  },
+  {
+   "system": "ventana_qa",
+   "qid": "f_violaciones_p65_1",
+   "lang": "en",
+   "judge": "correct",
+   "recheck": "correct",
+   "note": ""
+  },
+  {
+   "system": "ventana_qa",
+   "qid": "f_region_pacifico_p187_1",
+   "lang": "en",
+   "judge": "correct",
+   "recheck": "correct",
+   "note": ""
+  },
+  {
+   "system": "ventana_qa",
+   "qid": "t_narrativa_p166",
+   "lang": "en",
+   "judge": "correct",
+   "recheck": "correct",
+   "note": ""
+  },
+  {
+   "system": "ventana_qa",
+   "qid": "f_narrativa_p66_2",
+   "lang": "en",
+   "judge": "correct",
+   "recheck": "partly",
+   "note": "says Villarrica; the page says Sumapaz, eight municipalities"
+  },
+  {
+   "system": "ventana_qa",
+   "qid": "t_violaciones_p602",
+   "lang": "en",
+   "judge": "correct",
+   "recheck": "wrong",
+   "note": "contradicts page: harassment was not explicitly in the FARC-EP rules"
+  },
+  {
+   "system": "baseline",
+   "qid": "f_mi_cuerpo_p338_1",
+   "lang": "en",
+   "judge": "correct",
+   "recheck": "correct",
+   "note": ""
+  },
+  {
+   "system": "baseline",
+   "qid": "t_narrativa_p566",
+   "lang": "en",
+   "judge": "correct",
+   "recheck": "partly",
+   "note": "generic list; misses the Observatory finding"
+  },
+  {
+   "system": "baseline",
+   "qid": "t_region_caribe_p65",
+   "lang": "en",
+   "judge": "correct",
+   "recheck": "correct",
+   "note": ""
+  },
+  {
+   "system": "baseline",
+   "qid": "t_region_pacifico_p143",
+   "lang": "en",
+   "judge": "correct",
+   "recheck": "correct",
+   "note": ""
+  }
+ ]
+}

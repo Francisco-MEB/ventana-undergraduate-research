@@ -25,8 +25,9 @@ Each report page holds the full write-up, every question and answer with its gra
 | Path | Contents |
 |---|---|
 | `ragas-eval/` | The evaluation. Deliverable 1: scripts `01`–`05`, [REPORT.md](ragas-eval/REPORT.md). Deliverable 2: `06`–`09`, `v2/`, [REPORT_V2.md](ragas-eval/REPORT_V2.md). Deliverable 3: `d3/`, [REPORT_D3.md](ragas-eval/REPORT_D3.md). Setup notes in [ragas-eval/README.md](ragas-eval/README.md). |
+| `results/` | The final questions, answers and grades of each deliverable (see [results/README.md](results/README.md)). |
 | `rise-eval/` | Earlier work: running public benchmarks against Ventana and scoring against the RISE constructs. |
 | `rag-api/` | Ventana's backend. Added experiment switches, all off by default: `RETRIEVAL_MODE=qa` (search question-answer pairs), `VISION=on` (search figures and show the image to the model), and keyword + embedding (hybrid) search. |
 
-**Not in the repository:** API keys (`rag-api/.env`, `ragas-eval/.env`), the archive data, the generated
-questions, answers and scores (`ragas-eval/data/`, rebuilt by the scripts), and the RISE team's private rubric.
+**Not in the repository:** API keys (`rag-api/.env`, `ragas-eval/.env`), the archive data, the intermediate files
+in `ragas-eval/data/` (rebuilt by the scripts; the final results are copied to `results/`), and the RISE team's private rubric.
